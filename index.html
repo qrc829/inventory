@@ -2856,6 +2856,10 @@
             const currentKey = getCurrentStoreKey();
             state.auditHistory = (state.auditHistory || []).filter(h => h.storeKey && h.storeKey !== currentKey);
             scheduleSaveState();
+            if (state.cloudReady && cloudDb && cloudFns && cloudAuth?.currentUser && state.currentUser) {
+                cloudFns.setDoc(getStoreWorkspaceDocRef(), { auditHistory: [], updatedAt: Date.now() }, { merge: true })
+                    .catch(err => reportCloudSyncError(err, '완료 내역 비우기'));
+            }
             renderAuditHistoryList();
             showToast('현재 매장의 완료 내역이 비워졌습니다.');
         }
@@ -4005,9 +4009,9 @@
                             updatedAt: Date.now()
                         }, { mergeFields: ['storeKey', 'activeAudit', 'auditItemsDelta', 'auditParticipants', 'updatedAt'] });
                         return { status: 'ok' };
-                    });
-                } catch (_) {
-                    showToast('클라우드 연결 오류로 실사를 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'error');
+                    }, USER_ACTION_TX_OPTIONS);
+                } catch (err) {
+                    showToast(`클라우드 연결 오류로 실사를 시작하지 못했습니다 (${describeCloudError(err, '실사 시작')}). 잠시 후 다시 시도해 주세요.`, 'error');
                     return false;
                 }
                 if (res && res.status === 'conflict') {
@@ -4239,13 +4243,21 @@
             return cloudFns.doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'store_workspaces', safeDocId);
         }
 
-        async function runStoreWorkspaceTransaction(handler) {
+        // 사용자가 직접 누른 작업(시작·참여·목표 변경·삭제·완료)은 동시 쓰기와 겹쳐도 끝까지 가도록 재시도를 넉넉히
+        const USER_ACTION_TX_OPTIONS = { maxAttempts: 10 };
+
+        async function runStoreWorkspaceTransaction(handler, options) {
             const ref = getStoreWorkspaceDocRef();
             return cloudFns.runTransaction(cloudDb, async tx => {
                 const snap = await tx.get(ref);
                 const remote = snap.exists() ? (snap.data() || {}) : {};
                 return handler(tx, ref, remote, snap.exists());
-            });
+            }, options);
+        }
+
+        function describeCloudError(err, where) {
+            console.warn(`[cloud] ${where} 실패:`, err);
+            return (err && (err.code || err.name)) || 'unknown';
         }
 
         function setButtonBusy(btn, busy, busyText = '처리 중...') {
@@ -4461,9 +4473,9 @@
                         data.auditParticipants = { auditId, members: r.members };
                         tx.set(ref, data, { mergeFields });
                         return { ...r, auditId };
-                    });
-                } catch (_) {
-                    showToast('클라우드 연결 오류로 참여하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'error');
+                    }, USER_ACTION_TX_OPTIONS);
+                } catch (err) {
+                    showToast(`클라우드 연결 오류로 참여하지 못했습니다 (${describeCloudError(err, '실사 참여')}). 잠시 후 다시 시도해 주세요.`, 'error');
                     return false;
                 }
                 if (res.status === 'gone') {
@@ -4573,9 +4585,9 @@
                             updatedAt: Date.now()
                         }, { mergeFields: ['auditParticipants', 'updatedAt'] });
                         return r;
-                    });
-                } catch (_) {
-                    showToast('클라우드 연결 오류로 목표를 변경하지 못했습니다.', 'error');
+                    }, USER_ACTION_TX_OPTIONS);
+                } catch (err) {
+                    showToast(`클라우드 연결 오류로 목표를 변경하지 못했습니다 (${describeCloudError(err, '목표 변경')}).`, 'error');
                     return false;
                 }
                 if (res.status === 'stale') {
@@ -6361,9 +6373,9 @@
                             updatedAt: Date.now()
                         }, { mergeFields: ['activeAudit', 'auditItemsDelta', 'auditParticipants', 'lastAuditEvent', 'updatedAt'] });
                         return { status: 'ok' };
-                    });
-                } catch (_) {
-                    showToast('클라우드 연결 오류로 삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'error');
+                    }, USER_ACTION_TX_OPTIONS);
+                } catch (err) {
+                    showToast(`클라우드 연결 오류로 삭제하지 못했습니다 (${describeCloudError(err, '실사 삭제')}). 잠시 후 다시 시도해 주세요.`, 'error');
                     return false;
                 }
                 if (res.status === 'changed') {
@@ -6408,12 +6420,18 @@
             openModal('modal-confirm-complete-audit');
         }
 
-        function confirmAndCompleteCurrentAudit() {
+        async function confirmAndCompleteCurrentAudit() {
             closeModal('modal-confirm-complete-audit');
-            completeCurrentAudit();
+            const btn = document.getElementById('btn-complete-current-audit');
+            setButtonBusy(btn, true, '완료 처리 중...');
+            try {
+                await completeCurrentAudit();
+            } finally {
+                setButtonBusy(btn, false);
+            }
         }
 
-        function completeCurrentAudit() {
+        async function completeCurrentAudit() {
             if (!state.activeAudit) return;
             const audit = state.activeAudit;
             const completedAt = formatNowTime();
@@ -6453,9 +6471,8 @@
             }
 
             const reportText = lines.join('\n');
-            state.latestReportText = reportText;
 
-            state.auditHistory.unshift({
+            const historyEntry = {
                 storeKey: audit.storeKey || getCurrentStoreKey(),
                 categoryName: audit.categoryName,
                 storeName: audit.storeName,
@@ -6464,11 +6481,54 @@
                 totalItems,
                 diffCount: diffItems.length,
                 reportText
-            });
+            };
+
+            if (isCloudAuditMode()) {
+                const auditKey = getAuditKey(audit);
+                const me = getMyParticipantIdentity();
+                state.localDeletingAuditId = audit.auditId || '';
+                let res = null;
+                try {
+                    res = await runStoreWorkspaceTransaction((tx, ref, remote, exists) => {
+                        if (!exists || !remote.activeAudit) return { status: 'gone' };
+                        if (getAuditKey(remote.activeAudit) !== auditKey) return { status: 'changed' };
+                        const history = [historyEntry, ...(Array.isArray(remote.auditHistory) ? remote.auditHistory : [])].slice(0, 50);
+                        tx.set(ref, {
+                            activeAudit: null,
+                            auditItemsDelta: {},
+                            auditParticipants: null,
+                            auditHistory: history,
+                            lastAuditEvent: { type: 'completed', auditId: audit.auditId || '', categoryName: audit.categoryName, byName: me.name, at: Date.now() },
+                            updatedAt: Date.now()
+                        }, { mergeFields: ['activeAudit', 'auditItemsDelta', 'auditParticipants', 'auditHistory', 'lastAuditEvent', 'updatedAt'] });
+                        return { status: 'ok' };
+                    }, USER_ACTION_TX_OPTIONS);
+                } catch (err) {
+                    showToast(`클라우드 연결 오류로 완료 처리하지 못했습니다 (${describeCloudError(err, '실사 완료')}). 잠시 후 다시 시도해 주세요.`, 'error');
+                    return;
+                }
+                if (res.status !== 'ok') {
+                    if (res.status === 'gone') {
+                        pendingClaimQueue.clear();
+                        closeAuditRelatedModals();
+                        state.activeAudit = null;
+                        saveStateImmediately();
+                    }
+                    refreshDashboardUI();
+                    showView('view-dashboard');
+                    showToast(res.status === 'gone'
+                        ? '이미 다른 근무자가 완료하거나 삭제한 재고조사입니다.'
+                        : '그 사이 다른 근무자가 새 재고조사를 시작해서 완료 처리하지 않았습니다.', 'error');
+                    return;
+                }
+            }
+
+            state.latestReportText = reportText;
+            state.auditHistory.unshift(historyEntry);
             if (state.auditHistory.length > 50) {
                 state.auditHistory = state.auditHistory.slice(0, 50);
             }
-
+            pendingClaimQueue.clear();
             state.activeAudit = null;
             saveStateImmediately();
 
@@ -6811,7 +6871,7 @@
                     if (!docSnap.exists()) {
                         if (docSnap.metadata && docSnap.metadata.fromCache) return;
                         state.cloudHydratedStoreKey = storeKey;
-                        pushCurrentStoreToCloudNow();
+                        pushCurrentStoreToCloudNow({ seed: true });
                         return;
                     }
                     const remote = docSnap.data();
@@ -6835,10 +6895,12 @@
                         const workspaceVisible = !document.getElementById('view-workspace').classList.contains('hidden');
                         let replacedByNewAudit = false;
                         let deletedEvent = null;
+                        let endedBySelf = false;
                         if (remote.activeAudit !== undefined) {
                             const prevAudit = state.activeAudit;
                             if (remote.activeAudit === null) {
                                 const ev = remote.lastAuditEvent;
+                                endedBySelf = Boolean(prevAudit && ev && state.localDeletingAuditId === (ev.auditId || '') && (ev.auditId || '') === (prevAudit.auditId || ''));
                                 if (prevAudit && ev && ev.type === 'deleted' && (ev.auditId || '') === (prevAudit.auditId || '')
                                     && state.localDeletingAuditId !== (ev.auditId || '')) {
                                     deletedEvent = ev; // 이 기기에서 지운 경우는 제외 (중복 안내 방지)
@@ -6861,6 +6923,7 @@
 
                         // 매장 문서에는 사진이 없으므로 사진 저장소(또는 이 기기에 있던 사진)로 다시 채움
                         applyCloudPhotosToState(localPhotosBeforeApply);
+                        lastPushedStoreSignature[storeKey] = JSON.stringify(buildStoreBasePayload(storeKey));
 
                         if (!document.getElementById('modal-join-audit').classList.contains('hidden')) {
                             renderJoinAuditModal(false);
@@ -6877,6 +6940,9 @@
                                 refreshDashboardUI();
                                 showView('view-dashboard');
                                 showToast(`다른 근무자가 새 [${state.activeAudit.categoryName}] 재고조사를 시작했습니다. [참여하기]로 합류해 주세요.`, 'info');
+                            } else if (endedBySelf) {
+                                refreshDashboardUI();
+                                showView('view-dashboard');
                             } else {
                                 refreshDashboardUI();
                                 showView('view-dashboard');
@@ -6899,7 +6965,24 @@
             );
         }
 
-        async function pushSpecificStoreToCloudNow(targetStoreKey) {
+        // 마지막으로 클라우드와 같다고 확인된 매장 기본 데이터(카테고리 등) — 변경 없는 저장을 건너뛰는 데 사용
+        const lastPushedStoreSignature = {};
+
+        function buildStoreBasePayload(targetStoreKey) {
+            return {
+                storeKey: targetStoreKey,
+                categories: (state.storeCategoriesMap[targetStoreKey] || []).map(c => ({
+                    ...c,
+                    items: (c.items || []).map(i => ({ ...i, photo: '' }))
+                })),
+                categoryPresets: state.storeCategoryPresetsMap[targetStoreKey] || [...DEFAULT_CATEGORY_PRESETS]
+            };
+        }
+
+        // 일반 저장은 카테고리 등 '매장 기본 데이터'만 씁니다.
+        // 진행 중 실사(시작·참여·완료·삭제)와 완료 내역은 트랜잭션으로만 바뀌고, 품목 수량은 품목별로 저장됩니다.
+        // (예전에는 기기 전체 사본을 덮어써서, 늦게 도착한 저장이 삭제·완료된 실사를 되살리거나 남의 최신 수량을 덮어쓸 수 있었음)
+        async function pushSpecificStoreToCloudNow(targetStoreKey, opts = {}) {
             if (!state.cloudReady || !cloudDb || !cloudFns || !cloudAuth?.currentUser) return;
             // 구독 중인 매장 문서를 아직 한 번도 받지 못했다면 쓰지 않음
             // (새 기기로 합류한 직원이 빈 로컬 상태로 진행 중인 실사를 지워버리는 현상 방지)
@@ -6918,30 +7001,34 @@
                         items: (auditCore.items || []).map(it => serializeAuditItemForCloud(it, auditCore.auditId))
                     };
                 }
-                const payload = {
-                    storeKey: targetStoreKey,
-                    categories: (state.storeCategoriesMap[targetStoreKey] || []).map(c => ({
-                        ...c,
-                        items: (c.items || []).map(i => ({ ...i, photo: '' }))
-                    })),
-                    categoryPresets: state.storeCategoryPresetsMap[targetStoreKey] || [...DEFAULT_CATEGORY_PRESETS],
-                    activeAudit: auditForCloud,
-                    auditItemsDelta: isTargetActiveAudit ? buildAuditItemsDeltaMap(state.activeAudit) : {},
-                    auditHistory: storeHistory,
-                    updatedAt: Date.now()
-                };
-                if (!isTargetActiveAudit) payload.auditParticipants = null;
+                const basePayload = buildStoreBasePayload(targetStoreKey);
+                const signature = JSON.stringify(basePayload);
+                if (!opts.seed && lastPushedStoreSignature[targetStoreKey] === signature) {
+                    if (targetStoreKey === getCurrentStoreKey()) syncLocalPhotosToCloud();
+                    return;
+                }
+                const payload = { ...basePayload, updatedAt: Date.now() };
+                if (opts.seed) {
+                    // 클라우드에 지점 문서가 아직 없을 때(첫 연결·지점코드 변경)만 이 기기의 실사·완료 내역을 함께 올림
+                    payload.activeAudit = auditForCloud;
+                    payload.auditItemsDelta = isTargetActiveAudit ? buildAuditItemsDeltaMap(state.activeAudit) : {};
+                    payload.auditHistory = storeHistory;
+                    payload.auditParticipants = (isTargetActiveAudit && state.activeAudit.auditId)
+                        ? { auditId: state.activeAudit.auditId, members: state.activeAudit.participants || {} }
+                        : null;
+                }
                 await cloudFns.setDoc(storeDocRef, payload, { merge: true });
+                lastPushedStoreSignature[targetStoreKey] = signature;
                 if (targetStoreKey === getCurrentStoreKey()) syncLocalPhotosToCloud();
             } catch (err) {
                 reportCloudSyncError(err, '매장 데이터 저장');
             }
         }
 
-        function pushCurrentStoreToCloudNow() {
+        function pushCurrentStoreToCloudNow(opts = {}) {
             if (!state.currentUser) return;
             persistCurrentStoreCategories();
-            pushSpecificStoreToCloudNow(getCurrentStoreKey());
+            pushSpecificStoreToCloudNow(getCurrentStoreKey(), opts);
         }
 
         // 앱 시작
