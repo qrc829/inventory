@@ -1611,6 +1611,9 @@
             cloudSubscribedStoreKey: null,
             cloudHydratedStoreKey: null,
             newAuditBaseKey: null,
+            cloudUnsubPhotos: null,
+            cloudPhotoMap: {},
+            cloudPhotosHydratedKey: null,
             isApplyingRemoteCloudUpdate: false
         };
 
@@ -1753,6 +1756,7 @@
                 state.matchedBarcodeItem.photo = photoDataUrl;
                 renderBarcodeMatchPhotoBox(photoDataUrl);
             }
+            pushItemPhotoToCloud(code, photoDataUrl);
             scheduleSaveState();
         }
 
@@ -2338,6 +2342,9 @@
                 return;
             }
 
+            const joiningExistingStore = role === 'manager' &&
+                getRegisteredManagerStores().some(st => buildStoreKey(st.storeName, st.storeCode) === buildStoreKey(storeName, storeCode));
+
             state.users.push({
                 role,
                 userId,
@@ -2360,7 +2367,8 @@
             scheduleSaveState();
             pushUsersToCloudNow();
             if (role === 'manager') {
-                pushSpecificStoreToCloudNow(buildStoreKey(storeName, storeCode));
+                // 지점 문서가 클라우드에 없을 때만 새로 만듦 (기존 지점의 카테고리·진행 중 실사를 빈 값으로 덮어쓰지 않도록)
+                seedStoreDocIfMissing(buildStoreKey(storeName, storeCode));
             }
             closeModal('modal-signup');
 
@@ -2368,7 +2376,9 @@
             document.getElementById('login-password').value = '';
             document.getElementById('login-password').focus();
 
-            if (role === 'manager') {
+            if (role === 'manager' && joiningExistingStore) {
+                showToast(`점주 회원가입 완료! 이미 등록된 '${storeName}' 지점에 합류합니다 (기존 카테고리·실사 유지).`, 'success');
+            } else if (role === 'manager') {
                 showToast(`점주 회원가입 완료! '${storeName}' 지점이 개설되었습니다.`, 'success');
             } else {
                 showToast(`스태프 회원가입 완료! '${storeName}' 점주 카테고리와 자동 동기화됩니다.`, 'success');
@@ -2381,6 +2391,13 @@
                 try { state.cloudUnsubStoreData(); } catch (_) {}
                 state.cloudUnsubStoreData = null;
             }
+            if (state.cloudUnsubPhotos) {
+                try { state.cloudUnsubPhotos(); } catch (_) {}
+                state.cloudUnsubPhotos = null;
+            }
+            state.cloudSubscribedStoreKey = null;
+            state.cloudHydratedStoreKey = null;
+            state.cloudPhotosHydratedKey = null;
             state.pendingLoginSession = null;
             state.currentUser = null;
             state.categories = [];
@@ -6363,6 +6380,7 @@
             if (/admin-restricted-operation|operation-not-allowed/.test(code)) hint = ' — Firebase 콘솔에서 Authentication › 익명 로그인을 사용 설정해 주세요.';
             else if (/permission-denied/.test(code)) hint = ' — Firestore 보안 규칙이 이 앱의 읽기·쓰기를 막고 있습니다.';
             else if (/api-key|invalid-api-key|configuration-not-found/.test(code)) hint = ' — 파일에 넣은 Firebase 설정값을 확인해 주세요.';
+            else if (/invalid-argument|resource-exhausted/.test(code) && /size|exceed|bytes/i.test(String(err && err.message))) hint = ' — 저장 용량(문서당 1MB)을 넘었습니다.';
             showToast(`클라우드 연결 오류(${code})${hint}`, 'error');
         }
         let cloudFns = null;
@@ -6407,6 +6425,126 @@
                 state.cloudReady = false;
                 updateCloudSyncBadgeUI('● 로컬 저장 모드', false);
                 reportCloudSyncError(err, '클라우드 로그인');
+            }
+        }
+
+        // ==========================================
+        // 제품 사진 전용 저장소 (store_item_photos/{지점키__상품코드})
+        //  - Firestore 문서 1개는 최대 1MB → 사진을 매장 문서에 넣으면 약 10장 만에 모든 저장이 거부됨
+        //  - 매장 문서에는 텍스트만, 사진은 품목별 문서로 따로 저장하고 화면에서 다시 채워 넣음
+        // ==========================================
+        function getItemPhotoDocRef(storeKey, code) {
+            return cloudFns.doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'store_item_photos', encodeURIComponent(`${storeKey}__${code}`));
+        }
+
+        function collectLocalItemPhotos() {
+            const map = {};
+            (state.categories || []).forEach(c => (c.items || []).forEach(i => {
+                if (i && i.code && i.photo) map[i.code] = i.photo;
+            }));
+            if (state.activeAudit && state.activeAudit.storeKey === getCurrentStoreKey() && Array.isArray(state.activeAudit.items)) {
+                state.activeAudit.items.forEach(i => {
+                    if (i && i.code && i.photo) map[i.code] = i.photo;
+                });
+            }
+            return map;
+        }
+
+        function fillItemPhotos(items, localPhotos, onlyEmpty = false) {
+            if (!Array.isArray(items)) return;
+            const remoteMap = state.cloudPhotoMap || {};
+            items.forEach(it => {
+                if (!it || !it.code) return;
+                const hasRemote = Object.prototype.hasOwnProperty.call(remoteMap, it.code);
+                if (hasRemote && (!onlyEmpty || !it.photo)) {
+                    it.photo = remoteMap[it.code] || '';
+                } else if (!it.photo && localPhotos && localPhotos[it.code]) {
+                    it.photo = localPhotos[it.code];
+                }
+            });
+        }
+
+        function applyCloudPhotosToState(localPhotos) {
+            (state.categories || []).forEach(c => fillItemPhotos(c.items, localPhotos));
+            if (state.activeAudit) fillItemPhotos(state.activeAudit.items, localPhotos);
+            // 품목 관리 창에서 편집 중인(아직 저장 안 한) 사진은 덮어쓰지 않음
+            if (Array.isArray(state.editingCategoryItems)) fillItemPhotos(state.editingCategoryItems, localPhotos, true);
+        }
+
+        async function pushItemPhotoToCloud(code, photo) {
+            if (!state.cloudReady || !cloudDb || !cloudFns || !cloudAuth?.currentUser || !state.currentUser || !code) return;
+            const storeKey = getCurrentStoreKey();
+            state.cloudPhotoMap[code] = photo || '';
+            try {
+                await cloudFns.setDoc(getItemPhotoDocRef(storeKey, code), { storeKey, code, photo: photo || '', updatedAt: Date.now() });
+            } catch (err) {
+                reportCloudSyncError(err, '사진 저장');
+            }
+        }
+
+        // 로컬에만 있는 사진(새로 찍었거나, 예전에 매장 문서 안에 저장돼 있던 사진)을 사진 저장소로 올림
+        function syncLocalPhotosToCloud() {
+            if (state.cloudPhotosHydratedKey !== getCurrentStoreKey()) return;
+            const local = collectLocalItemPhotos();
+            Object.keys(local).forEach(code => {
+                if (state.cloudPhotoMap[code] !== local[code]) pushItemPhotoToCloud(code, local[code]);
+            });
+        }
+
+        function subscribeStorePhotos(storeKey) {
+            if (state.cloudUnsubPhotos) {
+                try { state.cloudUnsubPhotos(); } catch (_) {}
+                state.cloudUnsubPhotos = null;
+            }
+            state.cloudPhotoMap = {};
+            state.cloudPhotosHydratedKey = null;
+            const col = cloudFns.collection(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'store_item_photos');
+            const q = cloudFns.query(col, cloudFns.where('storeKey', '==', storeKey));
+            state.cloudUnsubPhotos = cloudFns.onSnapshot(
+                q,
+                snap => {
+                    if (storeKey !== getCurrentStoreKey()) return;
+                    const localPhotos = collectLocalItemPhotos();
+                    const map = {};
+                    snap.forEach(d => {
+                        const v = d.data();
+                        if (v && v.code) map[v.code] = v.photo || '';
+                    });
+                    state.cloudPhotoMap = map;
+                    const firstLoad = state.cloudPhotosHydratedKey !== storeKey;
+                    state.cloudPhotosHydratedKey = storeKey;
+                    applyCloudPhotosToState(localPhotos);
+                    state.isApplyingRemoteCloudUpdate = true;
+                    saveStateImmediately();
+                    state.isApplyingRemoteCloudUpdate = false;
+                    if (firstLoad) syncLocalPhotosToCloud();
+                    scheduleAuditUiRefresh();
+                    if (!document.getElementById('modal-category-db').classList.contains('hidden')) renderManageCategoryItemsList();
+                },
+                err => reportCloudSyncError(err, '사진 동기화')
+            );
+        }
+
+        // 점주 가입 시: 지점 문서가 없을 때만 빈 지점을 만듦
+        async function seedStoreDocIfMissing(targetStoreKey) {
+            if (!state.cloudReady || !cloudDb || !cloudFns || !cloudAuth?.currentUser) return;
+            const ref = cloudFns.doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'store_workspaces', encodeURIComponent(targetStoreKey));
+            try {
+                await cloudFns.runTransaction(cloudDb, async tx => {
+                    const snap = await tx.get(ref);
+                    if (snap.exists()) return;
+                    tx.set(ref, {
+                        storeKey: targetStoreKey,
+                        categories: [],
+                        categoryPresets: state.storeCategoryPresetsMap[targetStoreKey] || [...DEFAULT_CATEGORY_PRESETS],
+                        activeAudit: null,
+                        auditItemsDelta: {},
+                        auditHistory: [],
+                        updatedAt: Date.now()
+                    });
+                });
+            } catch (err) {
+                reportCloudSyncError(err, '지점 생성');
             }
         }
 
@@ -6457,7 +6595,7 @@
                 name: it.name,
                 price: Number(it.price) || 0,
                 hasPrice: Boolean(it.hasPrice),
-                photo: it.photo || '',
+                photo: '', // 사진은 store_item_photos 에 따로 저장
                 systemQty: Number(it.systemQty) || 0,
                 actualQty: Number(it.actualQty) || 0,
                 checked: Boolean(it.checked),
@@ -6494,7 +6632,9 @@
                     },
                     updatedAt: Date.now()
                 }, { merge: true });
-            } catch (_) {}
+            } catch (err) {
+                reportCloudSyncError(err, '품목 저장');
+            }
         }
 
         function subscribeCurrentStoreCloudData() {
@@ -6508,6 +6648,7 @@
             const storeDocRef = cloudFns.doc(cloudDb, 'artifacts', cloudAppId, 'public', 'data', 'store_workspaces', safeDocId);
             state.cloudSubscribedStoreKey = storeKey;
             state.cloudHydratedStoreKey = null;
+            subscribeStorePhotos(storeKey);
 
             state.cloudUnsubStoreData = cloudFns.onSnapshot(
                 storeDocRef,
@@ -6522,6 +6663,7 @@
                     if (!remote) return;
 
                     state.isApplyingRemoteCloudUpdate = true;
+                    const localPhotosBeforeApply = collectLocalItemPhotos();
                     try {
                         if (Array.isArray(remote.categories)) {
                             state.storeCategoriesMap[storeKey] = remote.categories;
@@ -6551,6 +6693,9 @@
                                 state.activeAudit = remoteAudit;
                             }
                         }
+
+                        // 매장 문서에는 사진이 없으므로 사진 저장소(또는 이 기기에 있던 사진)로 다시 채움
+                        applyCloudPhotosToState(localPhotosBeforeApply);
 
                         if (!document.getElementById('modal-join-audit').classList.contains('hidden')) {
                             renderJoinAuditModal(false);
@@ -6605,7 +6750,10 @@
                 }
                 const payload = {
                     storeKey: targetStoreKey,
-                    categories: state.storeCategoriesMap[targetStoreKey] || [],
+                    categories: (state.storeCategoriesMap[targetStoreKey] || []).map(c => ({
+                        ...c,
+                        items: (c.items || []).map(i => ({ ...i, photo: '' }))
+                    })),
                     categoryPresets: state.storeCategoryPresetsMap[targetStoreKey] || [...DEFAULT_CATEGORY_PRESETS],
                     activeAudit: auditForCloud,
                     auditItemsDelta: isTargetActiveAudit ? buildAuditItemsDeltaMap(state.activeAudit) : {},
@@ -6614,7 +6762,10 @@
                 };
                 if (!isTargetActiveAudit) payload.auditParticipants = null;
                 await cloudFns.setDoc(storeDocRef, payload, { merge: true });
-            } catch (_) {}
+                if (targetStoreKey === getCurrentStoreKey()) syncLocalPhotosToCloud();
+            } catch (err) {
+                reportCloudSyncError(err, '매장 데이터 저장');
+            }
         }
 
         function pushCurrentStoreToCloudNow() {
