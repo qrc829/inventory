@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>스마트 재고관리 관리자</title>
+    <meta name="theme-color" content="#fbf8fd">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block">
+    <style id="tailwind-prebuilt">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.left-1\/2{left:50%}.left-3{left:.75rem}.top-0{top:0}.top-1\/2{top:50%}.isolate{isolation:isolate}.z-30{z-index:30}.z-\[120\]{z-index:120}.z-\[80\]{z-index:80}.z-\[90\]{z-index:90}.mx-auto{margin-left:auto;margin-right:auto}.-ml-2{margin-left:-.5rem}.-mr-1{margin-right:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.block{display:block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-4{height:1rem}.h-9{height:2.25rem}.max-h-96{max-height:24rem}.max-h-\[92vh\]{max-height:92vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-24{width:6rem}.w-32{width:8rem}.w-4{width:1rem}.w-9{width:2.25rem}.w-\[92\%\]{width:92%}.w-full{width:100%}.min-w-0{min-width:0}.max-w-5xl{max-width:64rem}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-y{resize:vertical}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-3xl{border-top-left-radius:28px;border-top-right-radius:28px}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(255 202 156/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(255 199 192/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(255 159 148/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(239 237 241/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(220 220 230/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(220,220,230,.8)}.border-slate-200\/90{border-color:rgba(220,220,230,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(197 198 208/var(--tw-border-opacity,1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(143 144 154/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(255 227 205/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 244 238/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(227 231 255/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(0 83 219/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(143 254 200/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(0 108 73/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 226 222/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 244 242/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(186 26 26/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(239 237 241/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(251 248 253/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.bg-slate-900\/65{background-color:rgba(27,27,31,.65)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-0{padding:0}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-16{padding-bottom:4rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pl-10{padding-left:2.5rem}.pl-2{padding-left:.5rem}.pr-3{padding-right:.75rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:500}.font-extrabold{font-weight:600}.font-semibold{font-weight:500}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.text-amber-700{--tw-text-opacity:1;color:rgb(117 65 0/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(91 49 0/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(0 68 183/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(0 52 143/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(0 32 97/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(0 89 59/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(0 69 45/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(160 0 12/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(126 0 7/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(84 0 3/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(105 106 115/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(81 82 90/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(59 59 63/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(41 42 45/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(27 27 31/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-blue-600{accent-color:#0053db}.shadow-2xl{--tw-shadow:var(--md-elev-3);--tw-shadow-colored:var(--md-elev-3)}.shadow-2xl,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:var(--md-elev-1);--tw-shadow-colored:var(--md-elev-1)}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(0 68 183/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(0 89 59/var(--tw-bg-opacity,1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(160 0 12/var(--tw-bg-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.disabled\:opacity-40:disabled{opacity:.4}.disabled\:opacity-60:disabled{opacity:.6}@media (min-width:640px){.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:max-w-md{max-width:28rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:28px}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}}</style>
+    <style id="md3-theme">
+        /* ==========================================================
+           Material Design 3 테마 (시드 색 #2563EB → M3 톤 팔레트)
+           색 이름(blue/slate/rose/emerald/amber/indigo)은 Tailwind 설정에서 M3 톤으로 바뀌어 있음
+           ========================================================== */
+        :root {
+            --md-primary: #0053db;
+            --md-on-primary: #ffffff;
+            --md-primary-container: #dbe1ff;
+            --md-on-primary-container: #00174b;
+            --md-secondary-container: #dde1f9;
+            --md-on-secondary-container: #161b2c;
+            --md-surface: #fbf8fd;
+            --md-surface-container-lowest: #ffffff;
+            --md-surface-container-low: #f5f3f7;
+            --md-surface-container: #efedf1;
+            --md-surface-container-high: #e9e7ec;
+            --md-on-surface: #1b1b1f;
+            --md-on-surface-variant: #45464f;
+            --md-outline: #757680;
+            --md-outline-variant: #c5c6d0;
+            --md-inverse-surface: #303034;
+            --md-inverse-on-surface: #f2f0f4;
+            --md-inverse-primary: #b4c5ff;
+            --md-error: #ba1a1a;
+            --md-elev-1: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+            --md-elev-2: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+            --md-elev-3: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+            background-color: var(--md-surface);
+            color: var(--md-on-surface);
+            -webkit-tap-highlight-color: transparent;
+            line-height: 1.5;
+            letter-spacing: 0.01em;
+        }
+        button, input, select, textarea { font-family: inherit; }
+        button { cursor: pointer; border: none; background: transparent; }
+        input, select { outline: none; }
+        img { max-width: 100%; display: block; }
+        .hidden { display: none !important; }
+
+        /* --- 아이콘: Material Symbols Rounded --- */
+        .msr {
+            font-family: 'Material Symbols Rounded';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 20px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+            flex-shrink: 0;
+            overflow: hidden;
+            width: 1em;
+            height: 1em;
+            user-select: none;
+        }
+        .msr.msr-fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .msr.msr-14 { font-size: 14px; }
+        .msr.msr-16 { font-size: 16px; }
+        .msr.msr-18 { font-size: 18px; }
+        .msr.msr-24 { font-size: 24px; }
+        .msr.msr-28 { font-size: 28px; }
+
+        /* --- 상태 레이어 (누름·마우스 올림 시 반투명 덧칠) --- */
+        .press-effect { transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease; isolation: isolate; }
+        .press-effect:not(.absolute):not(.fixed) { position: relative; }
+        .press-effect::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: currentColor;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            pointer-events: none;
+        }
+        @media (hover: hover) { .press-effect:hover::after { opacity: 0.08; } }
+        .press-effect:active::after { opacity: 0.12; }
+        .press-effect:active { transform: scale(0.985); }
+        button:focus-visible, a:focus-visible { outline: 3px solid var(--md-primary); outline-offset: 2px; }
+
+        /* --- 버튼: M3 공통 버튼은 알약형(완전 둥근) 모양 --- */
+        button.press-effect:not(.md-chip):not(.md-seg):not(.md-keep-shape) { border-radius: 9999px; }
+        button:disabled { opacity: 0.38; cursor: not-allowed; }
+
+        /* 아이콘 버튼 (앱바) */
+        .md-icon-btn {
+            height: 40px;
+            min-width: 40px;
+            padding: 0 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: var(--md-on-surface-variant);
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .md-icon-btn .msr { font-size: 22px; }
+        .md-icon-btn-label { display: none; }
+        @media (min-width: 640px) {
+            .md-icon-btn { padding: 0 12px; }
+            .md-icon-btn-label { display: inline; }
+        }
+
+        /* --- 입력칸: M3 외곽선 텍스트 필드 --- */
+        input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),
+        select, textarea {
+            border-radius: 4px !important;
+            border: 1px solid var(--md-outline) !important;
+            background-color: var(--md-surface-container-lowest) !important;
+            color: var(--md-on-surface);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):focus,
+        select:focus, textarea:focus {
+            border-color: var(--md-primary) !important;
+            box-shadow: inset 0 0 0 1px var(--md-primary);
+        }
+        input:disabled, select:disabled {
+            border-color: var(--md-outline-variant) !important;
+            background-color: var(--md-surface-container) !important;
+            color: var(--md-on-surface-variant) !important;
+        }
+        input::placeholder { color: var(--md-on-surface-variant); opacity: 0.7; }
+        input.qty-input.border-2 { border-width: 2px !important; border-color: #a0b6ff !important; }
+        input[type=checkbox], input[type=radio], input[type=range] { accent-color: var(--md-primary); }
+
+        /* --- 필터 칩 --- */
+        .md-chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 32px;
+            padding: 0 14px;
+            border-radius: 8px !important;
+            border: 1px solid var(--md-outline-variant);
+            background: var(--md-surface-container-lowest);
+            color: var(--md-on-surface-variant);
+            font-size: 13px;
+            font-weight: 500;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .md-chip.md-chip-selected {
+            background: var(--md-secondary-container);
+            color: var(--md-on-secondary-container);
+            border-color: transparent;
+            padding-left: 8px;
+        }
+        .md-chip.md-chip-selected::before {
+            content: 'check';
+            font-family: 'Material Symbols Rounded';
+            font-size: 18px;
+            line-height: 1;
+            font-weight: normal;
+            -webkit-font-feature-settings: 'liga';
+            font-feature-settings: 'liga';
+        }
+
+        /* --- 세그먼트 버튼 (점주/스태프 선택 등) --- */
+        .md-seg-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border: 1px solid var(--md-outline);
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        .md-seg {
+            min-height: 40px;
+            padding: 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--md-on-surface);
+            background: transparent;
+            border-radius: 0 !important;
+        }
+        .md-seg + .md-seg { border-left: 1px solid var(--md-outline); }
+        .md-seg.md-seg-selected { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+        .md-seg.md-seg-selected::before {
+            content: 'check';
+            font-family: 'Material Symbols Rounded';
+            font-size: 18px;
+            line-height: 1;
+            font-weight: normal;
+            -webkit-font-feature-settings: 'liga';
+            font-feature-settings: 'liga';
+        }
+
+        /* --- 상단 앱바: 구분선 없이, 스크롤하면 톤이 살짝 짙어짐 --- */
+        header.sticky {
+            background-color: var(--md-surface) !important;
+            border-bottom-color: transparent !important;
+            transition: background-color 0.2s ease;
+        }
+        header.sticky.md-scrolled { background-color: var(--md-surface-container) !important; }
+
+        /* --- 하단 앱바 --- */
+        .md-bottom-bar {
+            background-color: var(--md-surface-container) !important;
+            border-top: none !important;
+            padding-bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+        }
+
+        /* --- 대화상자 · 바텀시트 --- */
+        .fixed.inset-0[class*="bg-slate-900/"] { background-color: rgb(0 0 0 / 0.32) !important; }
+        .fixed.inset-0 > div.bg-white { background-color: var(--md-surface-container-low) !important; }
+        @media (max-width: 639px) {
+            .fixed.inset-0 > div.rounded-t-3xl { position: relative; padding-top: 30px !important; }
+            .fixed.inset-0 > div.rounded-t-3xl::before {
+                content: '';
+                position: absolute;
+                top: 12px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 32px;
+                height: 4px;
+                border-radius: 2px;
+                background: var(--md-on-surface-variant);
+                opacity: 0.4;
+            }
+        }
+
+        /* --- 스낵바 (알림) --- */
+        #toast-container {
+            top: auto !important;
+            bottom: calc(92px + env(safe-area-inset-bottom)) !important;
+        }
+        #toast-container.md-toast-top {
+            top: calc(12px + env(safe-area-inset-top)) !important;
+            bottom: auto !important;
+        }
+        .md-snackbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 48px;
+            padding: 12px 16px;
+            border-radius: 4px;
+            background: var(--md-inverse-surface);
+            color: var(--md-inverse-on-surface);
+            font-size: 14px;
+            line-height: 20px;
+            font-weight: 400;
+            text-align: left;
+            box-shadow: var(--md-elev-3);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            animation: md-snack-in 0.2s ease-out;
+        }
+        .md-snackbar .msr { font-size: 20px; color: var(--md-inverse-primary); }
+        .md-snackbar.md-snackbar-error .msr { color: #ffb4ab; }
+        .md-snackbar.md-snackbar-success .msr { color: #6edca8; }
+        @keyframes md-snack-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+        /* --- 기존 유틸리티 --- */
+        .qty-input::-webkit-outer-spin-button,
+        .qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .qty-input { -moz-appearance: textfield; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        video::-webkit-media-controls,
+        video::-webkit-media-controls-start-playback-button,
+        video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none !important; }
+    </style>
+    <style id="admin-extra">
+        .adm-tab { height: 40px; padding: 0 14px; border-radius: 9999px; font-size: 13px; font-weight: 600; color: rgb(59 59 63); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0; }
+        .adm-tab.adm-tab-on { background: rgb(227 231 255); color: rgb(0 32 97); }
+        .adm-sub { height: 34px; padding: 0 12px; border-radius: 10px; font-size: 12px; font-weight: 600; color: rgb(59 59 63); border: 1px solid rgb(197 198 208); background: #fff; white-space: nowrap; flex-shrink: 0; display: inline-flex; align-items: center; gap: 4px; }
+        .adm-sub.adm-sub-on { background: rgb(0 32 97); border-color: rgb(0 32 97); color: #fff; }
+        .adm-card { background: #fff; border: 1px solid rgb(220 220 230); border-radius: 20px; }
+        .adm-input { width: 100%; height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid rgb(197 198 208); font-size: 14px; font-weight: 500; background: #fff; }
+        .adm-input:focus { outline: 2px solid rgb(52 110 246); outline-offset: -1px; border-color: transparent; }
+        .adm-row { width: 100%; text-align: left; }
+        button.border, button.border-2 { border-style: solid; }
+        .adm-card.md-keep-shape { border-radius: 20px; }
+        .adm-row:hover { background: rgb(251 248 253); }
+        .adm-table th { font-size: 11px; font-weight: 600; color: rgb(105 106 115); text-align: left; padding: 8px 10px; white-space: nowrap; background: rgb(251 248 253); position: sticky; top: 0; }
+        .adm-table th.text-right { text-align: right; }
+        .adm-table td { font-size: 12px; padding: 8px 10px; border-top: 1px solid rgb(239 237 241); vertical-align: top; }
+        .adm-bar { height: 8px; border-radius: 9999px; background: rgb(239 237 241); overflow: hidden; }
+        .adm-bar > span { display: block; height: 100%; background: rgb(0 83 219); border-radius: 9999px; }
+    </style>
+</head>
+<body class="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-slate-50 text-slate-900">
+
+    <div id="toast-container" aria-live="polite" class="fixed left-1/2 -translate-x-1/2 z-[120] flex flex-col gap-2 pointer-events-none w-[92%] max-w-md px-2"></div>
+
+    <!-- 불러오는 중 -->
+    <div id="v-loading" class="flex-1 flex flex-col items-center justify-center gap-3 py-24">
+        <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-900 flex items-center justify-center animate-pulse"><span class="msr msr-28" aria-hidden="true">admin_panel_settings</span></div>
+        <p class="text-xs font-bold text-slate-500">불러오는 중...</p>
+    </div>
+
+    <!-- 로그인 -->
+    <div id="v-login" class="hidden flex-1 flex flex-col justify-center w-full max-w-full sm:max-w-md mx-auto px-4 py-8">
+        <form onsubmit="event.preventDefault(); doLogin();" class="bg-white w-full rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-xl flex flex-col gap-4">
+            <div class="flex flex-col items-center text-center gap-2">
+                <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-900 flex items-center justify-center"><span class="msr msr-28" aria-hidden="true">admin_panel_settings</span></div>
+                <h1 class="text-lg font-extrabold text-slate-900">스마트 재고관리 관리자</h1>
+                <p class="text-xs font-semibold text-slate-500">관리자로 지정된 계정만 이용할 수 있습니다.</p>
+            </div>
+            <div>
+                <label for="login-email" class="block text-[11px] font-bold text-slate-600 mb-1">이메일</label>
+                <input id="login-email" type="email" autocomplete="username" class="adm-input" placeholder="admin@example.com">
+            </div>
+            <div>
+                <label for="login-pw" class="block text-[11px] font-bold text-slate-600 mb-1">비밀번호</label>
+                <input id="login-pw" type="password" autocomplete="current-password" class="adm-input">
+            </div>
+            <p id="login-msg" class="hidden text-xs font-bold text-rose-700"></p>
+            <button id="btn-login" type="submit" class="w-full h-12 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold press-effect">로그인</button>
+            <button type="button" onclick="doForgot()" class="text-xs font-bold text-blue-700 hover:underline">비밀번호를 잊으셨나요?</button>
+        </form>
+    </div>
+
+    <!-- 권한 없음 -->
+    <div id="v-denied" class="hidden flex-1 flex flex-col justify-center w-full max-w-full sm:max-w-md mx-auto px-4 py-8">
+        <div class="bg-white w-full rounded-3xl border border-slate-200/90 p-6 shadow-xl flex flex-col gap-4">
+            <div class="flex flex-col items-center text-center gap-2">
+                <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-800 flex items-center justify-center"><span class="msr msr-28" aria-hidden="true">lock</span></div>
+                <h1 class="text-lg font-extrabold text-slate-900">관리자 권한이 없습니다</h1>
+                <p id="denied-email" class="text-xs font-semibold text-slate-500"></p>
+            </div>
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3">
+                <p class="text-[11px] font-bold text-slate-500 mb-1">내 UID (최고관리자에게 전달하세요)</p>
+                <div class="flex items-center gap-2">
+                    <code id="denied-uid" class="flex-1 min-w-0 text-xs font-mono font-bold text-slate-900 break-all"></code>
+                    <button type="button" onclick="copyText(document.getElementById('denied-uid').textContent)" class="h-9 px-3 rounded-xl border border-slate-400 text-xs font-extrabold press-effect shrink-0">복사</button>
+                </div>
+            </div>
+            <p class="text-xs font-semibold text-slate-600 leading-relaxed">
+                최고관리자가 관리자 페이지의 <b>[관리자]</b> 탭에서 이 UID를 운영자로 지정하면 이용할 수 있습니다.<br>
+                첫 최고관리자는 Firebase 콘솔 → Firestore Database에서 <code class="font-mono">admins</code> 컬렉션에 이 UID로 문서를 만들어 지정합니다.
+            </p>
+            <div class="flex gap-2">
+                <button type="button" onclick="location.reload()" class="flex-1 h-11 rounded-xl bg-blue-600 text-white text-sm font-extrabold press-effect">다시 확인</button>
+                <button type="button" onclick="doLogout()" class="flex-1 h-11 rounded-xl border border-slate-400 text-slate-800 text-sm font-extrabold press-effect">로그아웃</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 관리자 화면 -->
+    <div id="v-app" class="hidden flex-1 flex flex-col w-full">
+        <header class="sticky top-0 z-30 bg-slate-50 border-b border-slate-200/80">
+            <div class="max-w-5xl mx-auto px-4 pt-3 pb-2 flex items-center gap-2">
+                <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-900 flex items-center justify-center shrink-0"><span class="msr msr-24" aria-hidden="true">admin_panel_settings</span></div>
+                <div class="min-w-0 flex-1">
+                    <h1 class="text-base font-extrabold text-slate-900 truncate">관리자 페이지</h1>
+                    <p id="hdr-sub" class="text-[11px] font-semibold text-slate-500 truncate"></p>
+                </div>
+                <span id="hdr-role" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold shrink-0"></span>
+                <button type="button" onclick="reloadAll()" class="w-10 h-10 rounded-full text-slate-700 flex items-center justify-center press-effect shrink-0" aria-label="새로고침" title="새로고침"><span id="hdr-refresh" class="msr msr-24" aria-hidden="true">refresh</span></button>
+                <button type="button" onclick="doLogout()" class="w-10 h-10 rounded-full text-slate-700 flex items-center justify-center press-effect shrink-0" aria-label="로그아웃" title="로그아웃"><span class="msr msr-24" aria-hidden="true">logout</span></button>
+            </div>
+            <nav class="max-w-5xl mx-auto px-3 pb-2 flex items-center gap-1 overflow-x-auto no-scrollbar" aria-label="관리 메뉴">
+                <button type="button" data-tab="dash" onclick="go('dash')" class="adm-tab press-effect"><span class="msr msr-18" aria-hidden="true">dashboard</span>대시보드</button>
+                <button type="button" data-tab="stores" onclick="go('stores')" class="adm-tab press-effect"><span class="msr msr-18" aria-hidden="true">storefront</span>매장</button>
+                <button type="button" data-tab="accounts" onclick="go('accounts')" class="adm-tab press-effect"><span class="msr msr-18" aria-hidden="true">group</span>계정</button>
+                <button type="button" data-tab="logs" onclick="go('logs')" class="adm-tab press-effect"><span class="msr msr-18" aria-hidden="true">history</span>작업 기록</button>
+                <button type="button" data-tab="admins" onclick="go('admins')" class="adm-tab press-effect hidden" id="tab-admins"><span class="msr msr-18" aria-hidden="true">shield_person</span>관리자</button>
+            </nav>
+        </header>
+        <main id="main" class="w-full max-w-5xl mx-auto px-4 py-4 pb-16 flex flex-col gap-4"></main>
+    </div>
+
+    <!-- 확인·입력 창 -->
+    <div id="dlg" class="hidden fixed inset-0 z-[90] bg-slate-900/65 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl flex flex-col gap-3.5 max-h-[92vh] overflow-y-auto">
+            <h3 id="dlg-title" class="text-base font-extrabold text-slate-900"></h3>
+            <p id="dlg-msg" class="text-xs font-semibold text-slate-600 whitespace-pre-wrap leading-relaxed"></p>
+            <div id="dlg-fields" class="flex flex-col gap-3"></div>
+            <p id="dlg-err" class="hidden text-xs font-bold text-rose-700"></p>
+            <div class="flex gap-2">
+                <button id="dlg-cancel" type="button" class="flex-1 h-11 rounded-xl border border-slate-400 text-slate-800 text-sm font-extrabold press-effect">취소</button>
+                <button id="dlg-ok" type="button" class="flex-1 h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold press-effect disabled:opacity-60">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 내용 보기 창 (리포트·공지·계정 작업) -->
+    <div id="sheet" onclick="if(event.target === this) closeSheet()" class="hidden fixed inset-0 z-[80] bg-slate-900/65 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl flex flex-col gap-3.5 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                    <h3 id="sheet-title" class="text-base font-extrabold text-slate-900 break-words"></h3>
+                    <p id="sheet-sub" class="text-[11px] font-semibold text-slate-500 mt-0.5"></p>
+                </div>
+                <button type="button" onclick="closeSheet()" class="w-10 h-10 -mr-1 rounded-full text-slate-600 flex items-center justify-center press-effect shrink-0" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
+            </div>
+            <div id="sheet-body" class="flex flex-col gap-3"></div>
+        </div>
+    </div>
+
+<script>
+// ==========================================
+// 스마트 재고관리 — 마스터 관리자 페이지
+// 최고관리자: 조회 + 정지·해제, 매장 정보 변경, 점주 변경, 역할 변경, 내보내기, 실사 강제 종료, 관리자 지정
+// 운영자: 조회 + 비밀번호 재설정 메일 + 관리자 메모
+// 권한은 화면이 아니라 보안 규칙(firestore.rules)이 서버에서 확인합니다.
+// ==========================================
+const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyD58CLRpimvtH1gY1g4vWXMDoSgHZX2l5E",
+    authDomain: "inventory-2256a.firebaseapp.com",
+    projectId: "inventory-2256a",
+    storageBucket: "inventory-2256a.firebasestorage.app",
+    messagingSenderId: "830099068007",
+    appId: "1:830099068007:web:1d5b453375ba0bca7c30c2"
+};
+const SDK = 'https://www.gstatic.com/firebasejs/11.6.1/';
+const DAY = 86400000;
+let F = null, FA = null, db = null, auth = null;
+
+const A = {
+    me: null,
+    stores: [], storeMap: new Map(), members: [], users: new Map(), admins: [],
+    loadedAt: 0, loading: false,
+    cache: {},        // 매장별: categories · history · notices · audit · note
+    logs: null,
+    ui: { storeQ: '', storeFilter: 'all', storeSort: 'created', accQ: '', accFilter: 'all', logQ: '', stockQ: '', openCat: null }
+};
+
+const ACTION_LABEL = {
+    store_suspend: '매장 정지', store_unsuspend: '매장 정지 해제', store_rename: '매장명 변경', store_code: '매장코드 변경',
+    owner_transfer: '점주 변경', member_role: '역할 변경', member_suspend: '계정 정지', member_unsuspend: '계정 정지 해제',
+    member_remove: '매장에서 내보내기', audit_force_close: '실사 강제 종료', memo: '관리자 메모', password_reset: '비밀번호 재설정 메일',
+    admin_add: '관리자 지정', admin_update: '관리자 등급 변경', admin_remove: '관리자 해제'
+};
+
+// ---------- 공통 도구 ----------
+const $ = id => document.getElementById(id);
+function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+const pad = n => String(n).padStart(2, '0');
+function fmtDate(ts) {
+    ts = Number(ts) || 0;
+    if (!ts) return '-';
+    const d = new Date(ts);
+    return `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}`;
+}
+function fmtDT(ts) {
+    ts = Number(ts) || 0;
+    if (!ts) return '-';
+    const d = new Date(ts);
+    return `${fmtDate(ts)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function dayStart(ts) { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function rel(ts) {
+    ts = Number(ts) || 0;
+    if (!ts) return '기록 없음';
+    const days = Math.round((dayStart(Date.now()) - dayStart(ts)) / DAY);
+    if (days <= 0) return '오늘';
+    if (days === 1) return '어제';
+    if (days < 31) return `${days}일 전`;
+    return fmtDate(ts);
+}
+function num(n) { return (Number(n) || 0).toLocaleString('ko-KR'); }
+function won(n) { return `${num(n)}원`; }
+function errText(e) {
+    const code = (e && e.code) || '';
+    if (/permission-denied/.test(code)) return '권한이 없습니다. 새 firestore.rules가 게시되었는지 확인해 주세요';
+    if (/unavailable|network/.test(code)) return '인터넷 연결을 확인해 주세요';
+    return code || (e && e.message) || '알 수 없는 오류';
+}
+function isSuper() { return Boolean(A.me && A.me.role !== 'operator'); }
+function show(viewId) {
+    ['v-loading', 'v-login', 'v-denied', 'v-app'].forEach(id => $(id).classList.toggle('hidden', id !== viewId));
+}
+function toast(message, type = 'info') {
+    const c = $('toast-container');
+    const t = document.createElement('div');
+    const kind = type === 'error' ? 'error' : type === 'success' ? 'success' : 'info';
+    t.className = `md-snackbar md-snackbar-${kind}`;
+    t.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+    const icon = document.createElement('span');
+    icon.className = 'msr';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = kind === 'error' ? 'error' : kind === 'success' ? 'check_circle' : 'info';
+    const text = document.createElement('span');
+    text.textContent = message;
+    t.appendChild(icon); t.appendChild(text);
+    const dialogOpen = ['dlg', 'sheet'].some(id => !$(id).classList.contains('hidden'));
+    c.classList.toggle('md-toast-top', dialogOpen);
+    c.appendChild(t);
+    while (c.children.length > 3) c.firstElementChild.remove();
+    setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 220); }, kind === 'error' ? 5000 : 3000);
+}
+async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); toast('복사했습니다.', 'success'); }
+    catch (_) { toast('복사하지 못했습니다. 길게 눌러 직접 복사해 주세요.', 'error'); }
+}
+function badge(text, tone) {
+    const cls = {
+        red: 'bg-rose-100 text-rose-800', blue: 'bg-blue-100 text-blue-800', green: 'bg-emerald-100 text-emerald-800',
+        amber: 'bg-amber-100 text-amber-800', gray: 'bg-slate-100 text-slate-700', dark: 'bg-slate-900 text-white'
+    }[tone] || 'bg-slate-100 text-slate-700';
+    return `<span class="px-2 py-0.5 rounded-md ${cls} text-[10px] font-extrabold whitespace-nowrap">${esc(text)}</span>`;
+}
+function roleBadge(m, store) {
+    if (store && m.uid === store.ownerUid) return badge('점주', 'blue');
+    return m.role === 'manager' ? badge('점주(공동)', 'blue') : badge('스태프', 'gray');
+}
+function emptyBox(text) {
+    return `<div class="adm-card px-4 py-8 text-center text-xs font-semibold text-slate-500">${esc(text)}</div>`;
+}
+function sectionTitle(text, extra = '') {
+    return `<div class="flex items-center justify-between gap-2"><h2 class="text-sm font-extrabold text-slate-900">${esc(text)}</h2>${extra}</div>`;
+}
+
+// ---------- 확인·입력 창 ----------
+// fields: [{ id, label, type: 'text'|'textarea'|'select'|'checkbox', value, placeholder, max, options:[{value,label}] }]
+// onConfirm(values) 이 문자열을 돌려주면 오류로 표시하고 창을 유지
+function askDialog({ title, message = '', fields = [], confirmText = '확인', danger = false, onConfirm }) {
+    $('dlg-title').textContent = title;
+    $('dlg-msg').textContent = message;
+    $('dlg-msg').classList.toggle('hidden', !message);
+    $('dlg-err').classList.add('hidden');
+    $('dlg-fields').innerHTML = fields.map(f => {
+        const id = `dlgf-${f.id}`;
+        if (f.type === 'checkbox') {
+            return `<label class="inline-flex items-start gap-2 cursor-pointer select-none"><input id="${id}" type="checkbox" ${f.value ? 'checked' : ''} class="w-4 h-4 mt-0.5 accent-blue-600 shrink-0"><span class="text-xs font-bold text-slate-800">${esc(f.label)}</span></label>`;
+        }
+        const label = `<label for="${id}" class="block text-[11px] font-bold text-slate-600 mb-1">${esc(f.label)}</label>`;
+        if (f.type === 'textarea') {
+            return `<div>${label}<textarea id="${id}" rows="${f.rows || 3}" maxlength="${f.max || 500}" placeholder="${esc(f.placeholder || '')}" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 resize-y">${esc(f.value || '')}</textarea></div>`;
+        }
+        if (f.type === 'select') {
+            return `<div>${label}<select id="${id}" class="adm-input">${(f.options || []).map(o => `<option value="${esc(o.value)}" ${o.value === f.value ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select></div>`;
+        }
+        return `<div>${label}<input id="${id}" type="text" maxlength="${f.max || 100}" value="${esc(f.value || '')}" placeholder="${esc(f.placeholder || '')}" class="adm-input"></div>`;
+    }).join('');
+    const ok = $('dlg-ok');
+    ok.textContent = confirmText;
+    ok.className = `flex-1 h-11 rounded-xl ${danger ? 'bg-rose-600 hover:bg-rose-700' : 'bg-blue-600 hover:bg-blue-700'} text-white text-sm font-extrabold press-effect disabled:opacity-60`;
+    ok.disabled = false;
+    $('dlg').classList.remove('hidden');
+    const first = $('dlg-fields').querySelector('input[type=text],textarea');
+    if (first) setTimeout(() => first.focus(), 50);
+    return new Promise(resolve => {
+        const close = result => {
+            $('dlg').classList.add('hidden');
+            ok.onclick = null; $('dlg-cancel').onclick = null;
+            resolve(result);
+        };
+        $('dlg-cancel').onclick = () => close(false);
+        ok.onclick = async () => {
+            $('dlg-err').classList.add('hidden');
+            const values = {};
+            fields.forEach(f => {
+                const el = $(`dlgf-${f.id}`);
+                values[f.id] = f.type === 'checkbox' ? el.checked : String(el.value || '').trim();
+            });
+            ok.disabled = true;
+            const prev = ok.textContent;
+            ok.textContent = '처리 중...';
+            let err = null;
+            try { err = onConfirm ? await onConfirm(values) : null; }
+            catch (e) { err = `처리하지 못했습니다 (${errText(e)}).`; }
+            ok.disabled = false;
+            ok.textContent = prev;
+            if (err) {
+                $('dlg-err').textContent = err;
+                $('dlg-err').classList.remove('hidden');
+                return;
+            }
+            close(true);
+        };
+    });
+}
+function openSheet(title, sub, html) {
+    $('sheet-title').textContent = title;
+    $('sheet-sub').textContent = sub || '';
+    $('sheet-body').innerHTML = html;
+    $('sheet').classList.remove('hidden');
+}
+function closeSheet() { $('sheet').classList.add('hidden'); }
+
+// ---------- 로그인 ----------
+async function init() {
+    try {
+        const appMod = await import(SDK + 'firebase-app.js');
+        FA = await import(SDK + 'firebase-auth.js');
+        F = await import(SDK + 'firebase-firestore.js');
+        const app = appMod.initializeApp(FIREBASE_CONFIG);
+        auth = FA.getAuth(app);
+        auth.languageCode = 'ko';
+        db = F.getFirestore(app);
+    } catch (e) {
+        show('v-login');
+        loginMsg('Firebase를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.');
+        return;
+    }
+    FA.onAuthStateChanged(auth, onAuth);
+}
+function loginMsg(text) {
+    $('login-msg').textContent = text || '';
+    $('login-msg').classList.toggle('hidden', !text);
+}
+async function doLogin() {
+    const email = $('login-email').value.trim();
+    const pw = $('login-pw').value;
+    if (!email || !pw) { loginMsg('이메일과 비밀번호를 입력해 주세요.'); return; }
+    const btn = $('btn-login');
+    btn.disabled = true; btn.textContent = '로그인 중...';
+    loginMsg('');
+    try {
+        await FA.signInWithEmailAndPassword(auth, email, pw);
+    } catch (e) {
+        const c = (e && e.code) || '';
+        loginMsg(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c) ? '이메일 또는 비밀번호가 올바르지 않습니다.'
+            : /too-many-requests/.test(c) ? '시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.'
+            : /user-disabled/.test(c) ? '사용이 중지된 계정입니다.'
+            : `로그인하지 못했습니다 (${c || '오류'}).`);
+    } finally {
+        btn.disabled = false; btn.textContent = '로그인';
+    }
+}
+async function doForgot() {
+    const email = $('login-email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { loginMsg('이메일 칸에 가입한 이메일을 먼저 입력해 주세요.'); return; }
+    try {
+        await FA.sendPasswordResetEmail(auth, email);
+        toast('비밀번호 재설정 메일을 보냈습니다. 메일함을 확인해 주세요.', 'success');
+    } catch (e) {
+        loginMsg(`메일을 보내지 못했습니다 (${(e && e.code) || '오류'}).`);
+    }
+}
+async function doLogout() {
+    try { await FA.signOut(auth); } catch (_) {}
+    A.me = null;
+    location.hash = '';
+}
+async function onAuth(user) {
+    if (!user) {
+        A.me = null;
+        show('v-login');
+        return;
+    }
+    show('v-loading');
+    let adm = null;
+    try {
+        const s = await F.getDoc(F.doc(db, 'admins', user.uid));
+        adm = s.exists() ? s.data() : null;
+    } catch (e) {
+        adm = null;
+        if (!(e && e.code === 'permission-denied')) toast(`관리자 확인 실패 (${errText(e)})`, 'error');
+    }
+    if (!adm) {
+        $('denied-email').textContent = `로그인 계정: ${user.email || ''}`;
+        $('denied-uid').textContent = user.uid;
+        show('v-denied');
+        return;
+    }
+    A.me = {
+        uid: user.uid,
+        email: user.email || '',
+        role: adm.role === 'operator' ? 'operator' : 'super',
+        name: String(adm.name || '').trim() || (user.email || '관리자').split('@')[0]
+    };
+    $('hdr-role').textContent = isSuper() ? '최고관리자' : '운영자';
+    $('hdr-role').className = `px-2 py-0.5 rounded-full text-[11px] font-extrabold shrink-0 ${isSuper() ? 'bg-slate-900 text-white' : 'bg-blue-100 text-blue-800'}`;
+    $('tab-admins').classList.toggle('hidden', !isSuper());
+    show('v-app');
+    await loadAll();
+    route();
+}
+
+// ---------- 데이터 불러오기 ----------
+async function loadAll() {
+    A.loading = true;
+    $('hdr-refresh').classList.add('animate-pulse');
+    try {
+        const [st, mem, us, ad] = await Promise.all([
+            F.getDocs(F.collection(db, 'stores')),
+            F.getDocs(F.collectionGroup(db, 'members')),
+            F.getDocs(F.collection(db, 'users')),
+            F.getDocs(F.collection(db, 'admins'))
+        ]);
+        A.stores = st.docs.map(d => ({ id: d.id, ...d.data() }));
+        // collection group 'members' 에는 실사 참여자(audits/.../members)도 섞여 있어 매장 소속만 고름
+        A.members = mem.docs.filter(d => {
+            const p = d.ref.parent.parent;
+            return p && p.parent && p.parent.id === 'stores';
+        }).map(d => ({ uid: d.id, storeId: d.ref.parent.parent.id, ...d.data() }));
+        A.users = new Map(us.docs.map(d => [d.id, { uid: d.id, ...d.data() }]));
+        A.admins = ad.docs.map(d => ({ uid: d.id, ...d.data() }));
+        A.loadedAt = Date.now();
+        A.cache = {};
+        A.logs = null;
+        indexStores();
+    } catch (e) {
+        toast(`데이터를 불러오지 못했습니다 (${errText(e)}).`, 'error');
+    } finally {
+        A.loading = false;
+        $('hdr-refresh').classList.remove('animate-pulse');
+    }
+}
+function indexStores() {
+    A.storeMap = new Map(A.stores.map(s => [s.id, s]));
+    const by = new Map();
+    A.members.forEach(m => {
+        if (!by.has(m.storeId)) by.set(m.storeId, []);
+        by.get(m.storeId).push(m);
+    });
+    A.stores.forEach(s => {
+        const ms = (by.get(s.id) || []).sort((a, b) => (a.uid === s.ownerUid ? -1 : b.uid === s.ownerUid ? 1 : 0) || (Number(a.joinedAt) || 0) - (Number(b.joinedAt) || 0));
+        s._members = ms;
+        s._owner = ms.find(m => m.uid === s.ownerUid) || ms.find(m => m.role === 'manager') || null;
+        s._staffCount = ms.filter(m => m.role !== 'manager').length;
+        s._lastActive = ms.reduce((mx, m) => Math.max(mx, Number(m.lastActiveAt) || 0), 0);
+        s._suspended = s.status === 'suspended';
+        s._auditing = Boolean(s.activeAudit && s.activeAudit.auditId);
+    });
+    $('hdr-sub').textContent = `매장 ${num(A.stores.length)}곳 · 계정 ${num(A.members.length)}명 · ${fmtDT(A.loadedAt)} 기준`;
+}
+async function reloadAll() {
+    if (A.loading) return;
+    await loadAll();
+    route();
+    toast('최신 정보로 새로고침했습니다.', 'success');
+}
+async function refreshStore(storeId) {
+    try {
+        const [s, ms] = await Promise.all([
+            F.getDoc(F.doc(db, 'stores', storeId)),
+            F.getDocs(F.collection(db, 'stores', storeId, 'members'))
+        ]);
+        A.stores = A.stores.filter(x => x.id !== storeId);
+        if (s.exists()) A.stores.push({ id: storeId, ...s.data() });
+        A.members = A.members.filter(m => m.storeId !== storeId)
+            .concat(ms.docs.map(d => ({ uid: d.id, storeId, ...d.data() })));
+        if (A.cache[storeId]) delete A.cache[storeId].audit;
+        indexStores();
+    } catch (e) {
+        toast(`매장 정보를 다시 불러오지 못했습니다 (${errText(e)}).`, 'error');
+    }
+}
+function storeCache(storeId) {
+    if (!A.cache[storeId]) A.cache[storeId] = {};
+    return A.cache[storeId];
+}
+
+// ---------- 작업 기록과 함께 저장 ----------
+function newLog(action, info = {}) {
+    return {
+        at: Date.now(), byUid: A.me.uid, byName: A.me.name, action,
+        storeId: info.storeId || '', storeName: info.storeName || '',
+        targetUid: info.targetUid || '', targetName: info.targetName || '',
+        detail: String(info.detail || '').slice(0, 500)
+    };
+}
+// ops: [{ type:'set'|'update'|'delete', ref, data }] — 400개씩 나누어 저장하고, 마지막 묶음에 작업 기록을 함께 넣음
+async function commitOps(ops, log) {
+    const chunks = [];
+    for (let i = 0; i < ops.length; i += 400) chunks.push(ops.slice(i, i + 400));
+    if (!chunks.length) chunks.push([]);
+    for (let i = 0; i < chunks.length; i++) {
+        const b = F.writeBatch(db);
+        chunks[i].forEach(op => {
+            if (op.type === 'set') b.set(op.ref, op.data);
+            else if (op.type === 'update') b.update(op.ref, op.data);
+            else if (op.type === 'delete') b.delete(op.ref);
+        });
+        if (i === chunks.length - 1 && log) b.set(F.doc(F.collection(db, 'adminLogs')), log);
+        await b.commit();
+    }
+    A.logs = null;
+}
+const storeDoc = id => F.doc(db, 'stores', id);
+const memberDoc = (sid, uid) => F.doc(db, 'stores', sid, 'members', uid);
+
+// ---------- 화면 이동 ----------
+function go(h) {
+    if (location.hash === '#' + h) route();
+    else location.hash = h;
+}
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+function route() {
+    if (!A.me) return;
+    const parts = (location.hash.slice(1) || 'dash').split('/').map(decodeURIComponent);
+    const r = parts[0];
+    const tab = r === 'store' ? 'stores' : r;
+    document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('adm-tab-on', b.dataset.tab === tab));
+    closeSheet();
+    if (r === 'stores') renderStores();
+    else if (r === 'store') renderStore(parts[1], parts[2] || 'overview');
+    else if (r === 'accounts') renderAccounts();
+    else if (r === 'logs') renderLogs();
+    else if (r === 'admins' && isSuper()) renderAdmins();
+    else renderDash();
+}
+
+// ---------- 대시보드 ----------
+function statTile(label, value, icon, tone = 'blue', onclick = '') {
+    const iconCls = { blue: 'bg-blue-100 text-blue-900', red: 'bg-rose-100 text-rose-800', green: 'bg-emerald-100 text-emerald-800', amber: 'bg-amber-100 text-amber-800' }[tone];
+    const tag = onclick ? 'button' : 'div';
+    return `<${tag} ${onclick ? `type="button" onclick="${onclick}"` : ''} class="adm-card md-keep-shape p-4 flex items-center gap-3 text-left ${onclick ? 'press-effect hover:border-blue-300' : ''}">
+        <span class="w-10 h-10 rounded-xl ${iconCls} flex items-center justify-center shrink-0"><span class="msr msr-24" aria-hidden="true">${icon}</span></span>
+        <span class="min-w-0"><span class="block text-xl font-extrabold text-slate-900 leading-none">${esc(value)}</span><span class="block text-[11px] font-bold text-slate-500 mt-1">${esc(label)}</span></span>
+    </${tag}>`;
+}
+function storeRowHtml(s, right = '') {
+    const owner = s._owner;
+    return `<button type="button" onclick="go('store/${encodeURIComponent(s.id)}')" class="adm-row md-keep-shape px-4 py-3 flex items-center gap-3 press-effect">
+        <span class="w-9 h-9 rounded-xl ${s._suspended ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-700'} flex items-center justify-center shrink-0"><span class="msr msr-18" aria-hidden="true">${s._suspended ? 'block' : 'storefront'}</span></span>
+        <span class="min-w-0 flex-1">
+            <span class="flex items-center gap-1.5 flex-wrap"><span class="text-sm font-extrabold text-slate-900 truncate">${esc(s.name || '(이름 없음)')}</span>${s._suspended ? badge('정지', 'red') : ''}${s._auditing ? badge('실사 중', 'amber') : ''}</span>
+            <span class="block text-[11px] font-semibold text-slate-500 truncate mt-0.5">${esc(s.joinCode || '-')} · 점주 ${esc(owner ? owner.name || '-' : '-')}${owner && owner.email ? ` (${esc(owner.email)})` : ''}</span>
+        </span>
+        <span class="text-right shrink-0">${right}</span>
+    </button>`;
+}
+function renderDash() {
+    const now = Date.now();
+    const owners = A.members.filter(m => m.role === 'manager');
+    const staff = A.members.filter(m => m.role !== 'manager');
+    const auditing = A.stores.filter(s => s._auditing);
+    const suspended = A.stores.filter(s => s._suspended);
+    const new7 = A.stores.filter(s => (Number(s.createdAt) || 0) > now - 7 * DAY);
+    const newToday = A.stores.filter(s => (Number(s.createdAt) || 0) >= dayStart(now));
+    const active7 = A.members.filter(m => (Number(m.lastActiveAt) || 0) > now - 7 * DAY);
+    const recent = [...A.stores].sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0)).slice(0, 5);
+    const idle = A.stores.filter(s => !s._suspended && s._lastActive && s._lastActive < now - 7 * DAY)
+        .sort((a, b) => a._lastActive - b._lastActive).slice(0, 10);
+    const projectId = FIREBASE_CONFIG.projectId;
+    $('main').innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${statTile('전체 매장', num(A.stores.length), 'storefront', 'blue', "go('stores')")}
+            ${statTile('점주', num(owners.length), 'person', 'blue', "setAccFilter('manager')")}
+            ${statTile('스태프', num(staff.length), 'group', 'blue', "setAccFilter('staff')")}
+            ${statTile('최근 7일 접속 계정', num(active7.length), 'login', 'green')}
+            ${statTile('오늘 신규 매장', num(newToday.length), 'add_business', 'green')}
+            ${statTile('최근 7일 신규 매장', num(new7.length), 'trending_up', 'green')}
+            ${statTile('지금 실사 중', num(auditing.length), 'inventory', 'amber', "setStoreFilter('auditing')")}
+            ${statTile('정지된 매장', num(suspended.length), 'block', 'red', "setStoreFilter('suspended')")}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <section class="flex flex-col gap-2">
+                ${sectionTitle('최근 가입한 매장')}
+                <div class="adm-card overflow-hidden">${recent.length ? recent.map(s => storeRowHtml(s, `<span class="text-[11px] font-bold text-slate-500">${esc(fmtDate(s.createdAt))}</span>`)).join('') : '<p class="px-4 py-6 text-center text-xs font-semibold text-slate-500">아직 매장이 없습니다.</p>'}</div>
+            </section>
+            <section class="flex flex-col gap-2">
+                ${sectionTitle('지금 실사 중인 매장')}
+                <div class="adm-card overflow-hidden">${auditing.length ? auditing.slice(0, 8).map(s => storeRowHtml(s, `<span class="text-[11px] font-bold text-amber-800">${esc(s.activeAudit.categoryName || '')}</span>`)).join('') : '<p class="px-4 py-6 text-center text-xs font-semibold text-slate-500">진행 중인 실사가 없습니다.</p>'}</div>
+            </section>
+            <section class="flex flex-col gap-2">
+                ${sectionTitle('7일 넘게 접속이 없는 매장')}
+                <div class="adm-card overflow-hidden">${idle.length ? idle.map(s => storeRowHtml(s, `<span class="text-[11px] font-bold text-slate-500">${esc(rel(s._lastActive))}</span>`)).join('') : '<p class="px-4 py-6 text-center text-xs font-semibold text-slate-500">해당 매장이 없습니다.</p>'}</div>
+                <p class="text-[10px] font-semibold text-slate-500">마지막 접속은 이번 업데이트 이후 매장 앱에 로그인한 때부터 기록됩니다.</p>
+            </section>
+            <section class="flex flex-col gap-2">
+                ${sectionTitle('Firebase 사용량')}
+                <div class="adm-card p-4 flex flex-col gap-2">
+                    <p class="text-xs font-semibold text-slate-600 leading-relaxed">읽기·쓰기 사용량과 요금은 Firebase 콘솔에서 확인합니다. 무료 한도는 하루 읽기 5만 건, 쓰기 2만 건입니다.</p>
+                    <a href="https://console.firebase.google.com/project/${esc(projectId)}/firestore/usage" target="_blank" rel="noopener" class="h-10 px-3 rounded-xl border border-slate-400 text-xs font-extrabold text-slate-800 inline-flex items-center justify-center gap-1 press-effect"><span class="msr msr-18" aria-hidden="true">open_in_new</span>Firestore 사용량 열기</a>
+                </div>
+            </section>
+        </div>`;
+}
+function setStoreFilter(f) { A.ui.storeFilter = f; go('stores'); }
+function setAccFilter(f) { A.ui.accFilter = f; go('accounts'); }
+
+// ---------- 매장 목록 ----------
+function renderStores() {
+    const filters = [['all', '전체'], ['active', '정상'], ['suspended', '정지'], ['auditing', '실사 중']];
+    $('main').innerHTML = `
+        <div class="flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+                <span class="msr msr-18 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true">search</span>
+                <input id="store-q" type="search" value="${esc(A.ui.storeQ)}" oninput="A.ui.storeQ=this.value; renderStoreList()" placeholder="매장명 · 매장코드 · 점주 이름/이메일" class="adm-input pl-10">
+            </div>
+            <select id="store-sort" onchange="A.ui.storeSort=this.value; renderStoreList()" class="adm-input sm:w-auto">
+                <option value="created" ${A.ui.storeSort === 'created' ? 'selected' : ''}>가입 최신순</option>
+                <option value="active" ${A.ui.storeSort === 'active' ? 'selected' : ''}>최근 접속순</option>
+                <option value="name" ${A.ui.storeSort === 'name' ? 'selected' : ''}>매장명순</option>
+                <option value="staff" ${A.ui.storeSort === 'staff' ? 'selected' : ''}>직원 많은 순</option>
+            </select>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">${filters.map(([k, l]) => `<button type="button" onclick="A.ui.storeFilter='${k}'; renderStores()" class="adm-sub press-effect ${A.ui.storeFilter === k ? 'adm-sub-on' : ''}">${l}</button>`).join('')}</div>
+        <div id="store-list" class="flex flex-col gap-2"></div>`;
+    renderStoreList();
+}
+function renderStoreList() {
+    const q = A.ui.storeQ.trim().toLowerCase();
+    let list = A.stores.filter(s => {
+        if (A.ui.storeFilter === 'active' && s._suspended) return false;
+        if (A.ui.storeFilter === 'suspended' && !s._suspended) return false;
+        if (A.ui.storeFilter === 'auditing' && !s._auditing) return false;
+        if (!q) return true;
+        const hay = [s.name, s.joinCode, ...(s._members || []).filter(m => m.role === 'manager').flatMap(m => [m.name, m.email])].join(' ').toLowerCase();
+        return hay.includes(q);
+    });
+    const sorters = {
+        created: (a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0),
+        active: (a, b) => b._lastActive - a._lastActive,
+        name: (a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ko'),
+        staff: (a, b) => b._members.length - a._members.length
+    };
+    list.sort(sorters[A.ui.storeSort] || sorters.created);
+    const el = $('store-list');
+    if (!el) return;
+    el.innerHTML = `<p class="text-[11px] font-bold text-slate-500">${num(list.length)}곳</p>` + (list.length
+        ? `<div class="adm-card overflow-hidden">${list.map(s => storeRowHtml(s, `
+            <span class="block text-xs font-extrabold text-slate-800">직원 ${num(s._members.length)}명</span>
+            <span class="block text-[10px] font-semibold text-slate-500 mt-0.5">가입 ${esc(fmtDate(s.createdAt))}</span>
+            <span class="block text-[10px] font-semibold text-slate-500">접속 ${esc(rel(s._lastActive))}</span>`)).join('<div class="border-t border-slate-100"></div>')}</div>`
+        : emptyBox('조건에 맞는 매장이 없습니다.'));
+}
+
+// ---------- 매장 상세 ----------
+const STORE_TABS = [['overview', '개요'], ['staff', '직원'], ['stock', '재고'], ['audit', '진행 중 실사'], ['history', '완료 내역'], ['notices', '공지사항']];
+function renderStore(storeId, sub) {
+    const s = A.storeMap.get(storeId);
+    if (!s) {
+        $('main').innerHTML = emptyBox('매장을 찾을 수 없습니다. 새로고침해 주세요.');
+        return;
+    }
+    const owner = s._owner;
+    const sid = encodeURIComponent(s.id);
+    const actions = isSuper() ? `
+        <div class="flex items-center gap-1.5 flex-wrap">
+            ${s._suspended
+                ? `<button type="button" onclick="unsuspendStore('${esc(s.id)}')" class="h-9 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">play_circle</span>정지 해제</button>`
+                : `<button type="button" onclick="suspendStore('${esc(s.id)}')" class="h-9 px-3 rounded-xl border border-rose-300 text-rose-700 text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">block</span>매장 정지</button>`}
+            <button type="button" onclick="renameStore('${esc(s.id)}')" class="h-9 px-3 rounded-xl border border-slate-400 text-slate-800 text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">edit</span>매장명</button>
+            <button type="button" onclick="changeStoreCode('${esc(s.id)}')" class="h-9 px-3 rounded-xl border border-slate-400 text-slate-800 text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">key</span>매장코드</button>
+            <button type="button" onclick="transferOwner('${esc(s.id)}')" class="h-9 px-3 rounded-xl border border-slate-400 text-slate-800 text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">swap_horiz</span>점주 변경</button>
+        </div>` : '';
+    $('main').innerHTML = `
+        <button type="button" onclick="go('stores')" class="self-start h-9 pl-2 pr-3 -ml-2 rounded-full text-slate-700 text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-18" aria-hidden="true">arrow_back</span>매장 목록</button>
+        <div class="adm-card p-4 sm:p-5 flex flex-col gap-3">
+            <div class="flex items-start gap-3">
+                <span class="w-11 h-11 rounded-2xl ${s._suspended ? 'bg-rose-100 text-rose-800' : 'bg-blue-100 text-blue-900'} flex items-center justify-center shrink-0"><span class="msr msr-24" aria-hidden="true">${s._suspended ? 'block' : 'storefront'}</span></span>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center gap-1.5 flex-wrap"><h2 id="store-title" class="text-lg font-extrabold text-slate-900 break-words">${esc(s.name || '(이름 없음)')}</h2>${s._suspended ? badge('정지', 'red') : badge('정상', 'green')}${s._auditing ? badge('실사 중', 'amber') : ''}</div>
+                    <p class="text-xs font-semibold text-slate-500 mt-0.5">매장코드 <b class="font-mono text-slate-800">${esc(s.joinCode || '-')}</b> · 점주 ${esc(owner ? owner.name || '-' : '-')}${owner && owner.email ? ` (${esc(owner.email)})` : ''}</p>
+                    <p class="text-[11px] font-semibold text-slate-500">가입 ${esc(fmtDate(s.createdAt))} · 직원 ${num(s._members.length)}명 · 마지막 접속 ${esc(rel(s._lastActive))}</p>
+                </div>
+            </div>
+            ${s._suspended ? `<div class="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs font-semibold text-rose-900">
+                <b>${esc(fmtDT(s.suspendedAt))}</b> 정지됨${s.suspendReason ? ` · 사유: ${esc(s.suspendReason)}` : ''}<br>점주와 직원 모두 앱을 사용할 수 없습니다. 데이터는 그대로 보관됩니다.</div>` : ''}
+            ${actions}
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">${STORE_TABS.map(([k, l]) => `<button type="button" onclick="go('store/${sid}/${k}')" class="adm-sub press-effect ${sub === k ? 'adm-sub-on' : ''}">${l}${k === 'staff' ? ` ${num(s._members.length)}` : ''}${k === 'audit' && s._auditing ? ' ●' : ''}</button>`).join('')}</div>
+        <div id="store-body" class="flex flex-col gap-3"></div>`;
+    const fn = { overview: renderStoreOverview, staff: renderStoreStaff, stock: renderStoreStock, audit: renderStoreAudit, history: renderStoreHistory, notices: renderStoreNotices }[sub] || renderStoreOverview;
+    fn(s);
+}
+function loadingBox() {
+    return `<div class="adm-card px-4 py-8 text-center text-xs font-semibold text-slate-500 animate-pulse">불러오는 중...</div>`;
+}
+function bodyEl(storeId) {
+    const el = $('store-body');
+    const parts = (location.hash.slice(1) || '').split('/').map(decodeURIComponent);
+    return el && parts[0] === 'store' && parts[1] === storeId ? el : null;
+}
+
+// 개요 + 관리자 메모
+async function renderStoreOverview(s) {
+    const el = $('store-body');
+    const info = [
+        ['매장 ID', `<span class="font-mono">${esc(s.id)}</span>`],
+        ['매장코드', `<span class="font-mono">${esc(s.joinCode || '-')}</span>`],
+        ['가입일', esc(fmtDT(s.createdAt))],
+        ['점주', s._owner ? `${esc(s._owner.name || '-')} · ${esc(s._owner.email || '')}` : '-'],
+        ['점주 / 스태프', `${num(s._members.filter(m => m.role === 'manager').length)}명 / ${num(s._staffCount)}명`],
+        ['카테고리 구성', esc((s.categoryPresets || []).join(', ') || '-')],
+        ['진행 중 실사', s._auditing ? `${esc(s.activeAudit.categoryName || '')} · ${esc(s.activeAudit.startedByName || '')} 시작 (${esc(fmtDT(s.activeAudit.startedAtTs))})` : '없음'],
+        ['최근 실사 종료', s.lastAuditEvent ? `${esc(s.lastAuditEvent.categoryName || '')} · ${s.lastAuditEvent.type === 'completed' ? '완료' : '삭제'} · ${esc(s.lastAuditEvent.byName || '')} (${esc(fmtDT(s.lastAuditEvent.at))})` : '-']
+    ];
+    el.innerHTML = `
+        <div class="adm-card overflow-hidden"><table class="w-full adm-table"><tbody>${info.map(([k, v]) => `<tr><td class="w-32 text-slate-500 font-bold">${k}</td><td class="font-semibold text-slate-900 break-all">${v}</td></tr>`).join('')}</tbody></table></div>
+        <div class="adm-card p-4 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-extrabold text-slate-900">관리자 메모</h3><span id="memo-meta" class="text-[10px] font-semibold text-slate-500"></span></div>
+            <p class="text-[11px] font-semibold text-slate-500">관리자끼리만 보입니다. 매장에는 보이지 않습니다.</p>
+            <textarea id="memo-text" rows="4" maxlength="2000" placeholder="예) 2026.11 전화 문의 — 매장코드 재발급" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 resize-y" disabled></textarea>
+            <button id="btn-memo-save" type="button" onclick="saveMemo('${esc(s.id)}')" class="self-end h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold press-effect disabled:opacity-60" disabled>메모 저장</button>
+        </div>`;
+    const c = storeCache(s.id);
+    if (c.note === undefined) {
+        try {
+            const snap = await F.getDoc(F.doc(db, 'adminNotes', s.id));
+            c.note = snap.exists() ? snap.data() : null;
+        } catch (e) {
+            c.note = null;
+            toast(`메모를 불러오지 못했습니다 (${errText(e)}).`, 'error');
+        }
+    }
+    if (!bodyEl(s.id) || !$('memo-text')) return;
+    $('memo-text').value = (c.note && c.note.text) || '';
+    $('memo-text').disabled = false;
+    $('btn-memo-save').disabled = false;
+    $('memo-meta').textContent = c.note && c.note.updatedAt ? `${c.note.updatedByName || ''} · ${fmtDT(c.note.updatedAt)}` : '';
+}
+async function saveMemo(storeId) {
+    const s = A.storeMap.get(storeId);
+    const text = $('memo-text').value.slice(0, 2000);
+    const btn = $('btn-memo-save');
+    btn.disabled = true;
+    try {
+        const data = { text, updatedAt: Date.now(), updatedBy: A.me.uid, updatedByName: A.me.name };
+        await commitOps([{ type: 'set', ref: F.doc(db, 'adminNotes', storeId), data }],
+            newLog('memo', { storeId, storeName: s ? s.name : '', detail: text.slice(0, 120) }));
+        storeCache(storeId).note = data;
+        $('memo-meta').textContent = `${data.updatedByName} · ${fmtDT(data.updatedAt)}`;
+        toast('메모를 저장했습니다.', 'success');
+    } catch (e) {
+        toast(`메모를 저장하지 못했습니다 (${errText(e)}).`, 'error');
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+// 직원
+function memberStatusBadges(m, s) {
+    let out = roleBadge(m, s);
+    if (m.suspended === true) out += ' ' + badge(m.suspendScope === 'store' ? '매장 정지' : '계정 정지', 'red');
+    return out;
+}
+function renderStoreStaff(s) {
+    const el = $('store-body');
+    if (!s._members.length) { el.innerHTML = emptyBox('직원이 없습니다.'); return; }
+    el.innerHTML = `<div class="adm-card overflow-hidden">${s._members.map(m => `
+        <button type="button" onclick="openAccount('${esc(s.id)}','${esc(m.uid)}')" class="adm-row md-keep-shape px-4 py-3 flex items-center gap-3 press-effect border-b border-slate-100">
+            <span class="w-9 h-9 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center shrink-0"><span class="msr msr-18" aria-hidden="true">${m.role === 'manager' ? 'person' : 'badge'}</span></span>
+            <span class="min-w-0 flex-1">
+                <span class="flex items-center gap-1.5 flex-wrap"><span class="text-sm font-extrabold text-slate-900">${esc(m.name || '(이름 없음)')}</span>${memberStatusBadges(m, s)}</span>
+                <span class="block text-[11px] font-semibold text-slate-500 truncate mt-0.5">${esc(m.email || '-')}</span>
+            </span>
+            <span class="text-right shrink-0">
+                <span class="block text-[10px] font-semibold text-slate-500">가입 ${esc(fmtDate(m.joinedAt))}</span>
+                <span class="block text-[10px] font-semibold text-slate-500">접속 ${esc(rel(m.lastActiveAt))}</span>
+            </span>
+            <span class="msr msr-18 text-slate-400" aria-hidden="true">chevron_right</span>
+        </button>`).join('')}</div>
+        <p class="text-[10px] font-semibold text-slate-500">직원을 누르면 비밀번호 재설정 메일${isSuper() ? ', 역할 변경, 정지, 내보내기' : ''}를 할 수 있습니다.</p>`;
+}
+
+// 재고 (카테고리 품목, 읽기 전용)
+async function loadCategories(storeId) {
+    const c = storeCache(storeId);
+    if (!c.categories) {
+        const snap = await F.getDocs(F.collection(db, 'stores', storeId, 'categories'));
+        c.categories = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (Number(a.sortIndex) || 0) - (Number(b.sortIndex) || 0) || String(a.name).localeCompare(String(b.name), 'ko'));
+    }
+    return c.categories;
+}
+async function renderStoreStock(s) {
+    const el = $('store-body');
+    el.innerHTML = loadingBox();
+    let cats = [];
+    try { cats = await loadCategories(s.id); }
+    catch (e) { if (bodyEl(s.id)) el.innerHTML = emptyBox(`불러오지 못했습니다 (${errText(e)}).`); return; }
+    if (!bodyEl(s.id)) return;
+    const total = cats.reduce((n, c) => n + (c.items || []).length, 0);
+    const noPrice = cats.reduce((n, c) => n + (c.items || []).filter(i => !i.hasPrice && !(Number(i.price) > 0)).length, 0);
+    el.innerHTML = `
+        <div class="grid grid-cols-3 gap-2">
+            ${statTile('카테고리', num(cats.length), 'category')}
+            ${statTile('전체 품목', num(total), 'inventory_2')}
+            ${statTile('판매가 미입력', num(noPrice), 'sell', noPrice ? 'amber' : 'green')}
+        </div>
+        <div class="relative">
+            <span class="msr msr-18 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true">search</span>
+            <input id="stock-q" type="search" value="${esc(A.ui.stockQ)}" oninput="A.ui.stockQ=this.value; renderStockList('${esc(s.id)}')" placeholder="상품명 · 바코드로 찾기 (모든 카테고리)" class="adm-input pl-10">
+        </div>
+        <div id="stock-list" class="flex flex-col gap-2"></div>
+        <p class="text-[10px] font-semibold text-slate-500">관리자 페이지에서 품목은 볼 수만 있습니다. 수정은 매장 점주가 앱에서 합니다.</p>`;
+    renderStockList(s.id);
+}
+function itemTable(items, withCat = false) {
+    const shown = items.slice(0, 500);
+    return `<div class="overflow-x-auto max-h-96 overflow-y-auto"><table class="w-full adm-table"><thead><tr>${withCat ? '<th>카테고리</th>' : ''}<th>바코드</th><th>상품명</th><th class="text-right">판매가</th></tr></thead><tbody>
+        ${shown.map(i => `<tr>${withCat ? `<td class="text-slate-500 font-semibold whitespace-nowrap">${esc(i._cat)}</td>` : ''}<td class="font-mono text-slate-600 whitespace-nowrap">${esc(i.code)}</td><td class="font-semibold text-slate-900">${esc(i.name || '(미입력)')}</td><td class="text-right whitespace-nowrap ${Number(i.price) > 0 ? 'font-semibold' : 'text-amber-700 font-bold'}">${Number(i.price) > 0 ? won(i.price) : '미입력'}</td></tr>`).join('')}
+    </tbody></table></div>${items.length > shown.length ? `<p class="px-3 py-2 text-[11px] font-semibold text-slate-500">처음 ${num(shown.length)}개만 표시합니다. 검색으로 좁혀 보세요.</p>` : ''}`;
+}
+function renderStockList(storeId) {
+    const el = $('stock-list');
+    const cats = (storeCache(storeId).categories) || [];
+    if (!el) return;
+    const q = A.ui.stockQ.trim().toLowerCase();
+    if (q) {
+        const hits = [];
+        cats.forEach(c => (c.items || []).forEach(i => {
+            if (String(i.name || '').toLowerCase().includes(q) || String(i.code || '').toLowerCase().includes(q)) hits.push({ ...i, _cat: c.name });
+        }));
+        el.innerHTML = hits.length ? `<div class="adm-card overflow-hidden"><p class="px-4 pt-3 text-[11px] font-bold text-slate-500">${num(hits.length)}개 찾음</p>${itemTable(hits, true)}</div>` : emptyBox('찾는 품목이 없습니다.');
+        return;
+    }
+    if (!cats.length) { el.innerHTML = emptyBox('카테고리가 없습니다.'); return; }
+    el.innerHTML = cats.map(c => {
+        const open = A.ui.openCat === `${storeId}/${c.id}`;
+        const items = c.items || [];
+        return `<div class="adm-card overflow-hidden">
+            <button type="button" onclick="A.ui.openCat = A.ui.openCat === '${esc(storeId)}/${esc(c.id)}' ? null : '${esc(storeId)}/${esc(c.id)}'; renderStockList('${esc(storeId)}')" class="adm-row md-keep-shape px-4 py-3 flex items-center gap-2 press-effect">
+                <span class="msr msr-18 text-slate-500" aria-hidden="true">${open ? 'expand_less' : 'expand_more'}</span>
+                <span class="flex-1 text-sm font-extrabold text-slate-900">${esc(c.name || '카테고리')}</span>
+                <span class="text-xs font-bold text-slate-600">${num(items.length)}개</span>
+                ${c.lastSynced ? `<span class="text-[10px] font-semibold text-slate-500 hidden sm:inline">시트 ${esc(c.lastSynced)}</span>` : ''}
+            </button>
+            ${open ? (items.length ? itemTable(items) : '<p class="px-4 pb-3 text-xs font-semibold text-slate-500">품목이 없습니다.</p>') : ''}
+        </div>`;
+    }).join('');
+}
+
+// 진행 중 실사
+async function renderStoreAudit(s) {
+    const el = $('store-body');
+    const meta = s._auditing ? s.activeAudit : null;
+    if (!meta) { el.innerHTML = emptyBox('진행 중인 실사가 없습니다.'); return; }
+    el.innerHTML = loadingBox();
+    const c = storeCache(s.id);
+    try {
+        if (!c.audit || c.audit.auditId !== meta.auditId) {
+            const [items, members, cats] = await Promise.all([
+                F.getDocs(F.collection(db, 'stores', s.id, 'audits', meta.auditId, 'items')),
+                F.getDocs(F.collection(db, 'stores', s.id, 'audits', meta.auditId, 'members')),
+                loadCategories(s.id).catch(() => [])
+            ]);
+            c.audit = {
+                auditId: meta.auditId,
+                items: items.docs.map(d => d.data()),
+                members: members.docs.map(d => ({ uid: d.id, ...d.data() })),
+                total: ((cats.find(x => x.id === meta.categoryId) || {}).items || []).length
+            };
+        }
+    } catch (e) {
+        if (bodyEl(s.id)) el.innerHTML = emptyBox(`불러오지 못했습니다 (${errText(e)}).`);
+        return;
+    }
+    if (!bodyEl(s.id)) return;
+    const a = c.audit;
+    const checked = a.items.filter(i => i.checked);
+    const total = Math.max(a.total, a.items.length);
+    const pct = total ? Math.round(checked.length / total * 100) : 0;
+    const diffs = checked.filter(i => (Number(i.actualQty) || 0) !== (Number(i.systemQty) || 0));
+    const recent = [...checked].sort((x, y) => (Number(y.updatedAtTs) || 0) - (Number(x.updatedAtTs) || 0)).slice(0, 15);
+    const workers = a.members.map(m => ({
+        ...m, done: a.items.filter(i => i.checked && i.claimedBy === m.uid).length
+    }));
+    el.innerHTML = `
+        <div class="adm-card p-4 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                    <h3 class="text-sm font-extrabold text-slate-900">${esc(meta.categoryName || '')} 재고조사</h3>
+                    <p class="text-[11px] font-semibold text-slate-500 mt-0.5">${esc(meta.startedByName || '')} 시작 · ${esc(fmtDT(meta.startedAtTs))}</p>
+                </div>
+                ${isSuper() ? `<button type="button" onclick="forceCloseAudit('${esc(s.id)}')" class="h-9 px-3 rounded-xl border border-rose-300 text-rose-700 text-xs font-extrabold inline-flex items-center gap-1 press-effect shrink-0"><span class="msr msr-16" aria-hidden="true">stop_circle</span>강제 종료</button>` : ''}
+            </div>
+            <div>
+                <div class="flex items-center justify-between mb-1"><span class="text-xs font-extrabold text-slate-800">진행률 ${pct}%</span><span class="text-[11px] font-bold text-slate-500">${num(checked.length)} / ${num(total)}종 · 과부족 ${num(diffs.length)}종</span></div>
+                <div class="adm-bar"><span style="width:${pct}%"></span></div>
+            </div>
+            ${meta.notice && meta.notice.text ? `<div class="rounded-2xl bg-amber-50 border border-amber-200 px-3.5 py-2.5"><p class="text-[11px] font-bold text-amber-800 mb-0.5">안내사항</p><p class="text-xs font-semibold text-slate-900 whitespace-pre-wrap break-words">${esc(meta.notice.text)}</p></div>` : ''}
+        </div>
+        <div class="adm-card overflow-hidden">
+            <p class="px-4 pt-3 pb-1 text-xs font-extrabold text-slate-900">참여 근무자 ${num(workers.length)}명</p>
+            ${workers.length ? `<table class="w-full adm-table"><thead><tr><th>이름</th><th class="text-right">목표</th><th class="text-right">실적</th></tr></thead><tbody>${workers.map(w => `<tr><td class="font-semibold">${esc(w.name || '-')}</td><td class="text-right">${w.quota ? num(w.quota) + '종' : '-'}</td><td class="text-right font-extrabold">${num(w.done)}종</td></tr>`).join('')}</tbody></table>` : '<p class="px-4 pb-3 text-xs font-semibold text-slate-500">아직 참여자가 없습니다.</p>'}
+        </div>
+        <div class="adm-card overflow-hidden">
+            <p class="px-4 pt-3 pb-1 text-xs font-extrabold text-slate-900">과부족 품목 ${num(diffs.length)}종</p>
+            ${diffs.length ? `<div class="overflow-x-auto max-h-96 overflow-y-auto"><table class="w-full adm-table"><thead><tr><th>상품명</th><th class="text-right">전산</th><th class="text-right">실사</th><th class="text-right">차이</th><th>입력</th></tr></thead><tbody>${diffs.map(i => {
+                const d = (Number(i.actualQty) || 0) - (Number(i.systemQty) || 0);
+                return `<tr><td class="font-semibold">${esc(i.name || i.code)}</td><td class="text-right">${num(i.systemQty)}</td><td class="text-right">${num(i.actualQty)}</td><td class="text-right font-extrabold ${d < 0 ? 'text-rose-700' : 'text-blue-700'}">${d > 0 ? '+' : ''}${d}</td><td class="text-slate-500 whitespace-nowrap">${esc(i.updatedBy || '')} ${esc(i.updatedAt || '')}</td></tr>`;
+            }).join('')}</tbody></table></div>` : '<p class="px-4 pb-3 text-xs font-semibold text-slate-500">지금까지 모두 일치합니다.</p>'}
+        </div>
+        <div class="adm-card overflow-hidden">
+            <p class="px-4 pt-3 pb-1 text-xs font-extrabold text-slate-900">최근 입력</p>
+            ${recent.length ? `<table class="w-full adm-table"><tbody>${recent.map(i => `<tr><td class="font-semibold">${esc(i.name || i.code)}</td><td class="text-right whitespace-nowrap">전산 ${num(i.systemQty)} / 실사 ${num(i.actualQty)}</td><td class="text-slate-500 whitespace-nowrap">${esc(i.updatedBy || '')} ${esc(i.updatedAt || '')}</td></tr>`).join('')}</tbody></table>` : '<p class="px-4 pb-3 text-xs font-semibold text-slate-500">아직 입력이 없습니다.</p>'}
+        </div>
+        <button type="button" onclick="delete storeCache('${esc(s.id)}').audit; refreshStore('${esc(s.id)}').then(route)" class="self-start h-9 px-3 rounded-xl border border-slate-400 text-slate-800 text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">refresh</span>실사 현황 새로고침</button>`;
+}
+
+// 완료 내역
+async function renderStoreHistory(s) {
+    const el = $('store-body');
+    el.innerHTML = loadingBox();
+    const c = storeCache(s.id);
+    try {
+        if (!c.history) {
+            const snap = await F.getDocs(F.query(F.collection(db, 'stores', s.id, 'auditHistory'), F.orderBy('completedAtTs', 'desc'), F.limit(100)));
+            c.history = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        }
+    } catch (e) {
+        if (bodyEl(s.id)) el.innerHTML = emptyBox(`불러오지 못했습니다 (${errText(e)}).`);
+        return;
+    }
+    if (!bodyEl(s.id)) return;
+    if (!c.history.length) { el.innerHTML = emptyBox('완료된 재고조사가 없습니다.'); return; }
+    el.innerHTML = `<div class="adm-card overflow-hidden">${c.history.map((h, idx) => `
+        <button type="button" onclick="openHistory('${esc(s.id)}', ${idx})" class="adm-row md-keep-shape px-4 py-3 flex items-center gap-3 press-effect border-b border-slate-100">
+            <span class="w-9 h-9 rounded-xl ${h.diffCount ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'} flex items-center justify-center shrink-0"><span class="msr msr-18" aria-hidden="true">${h.diffCount ? 'report' : 'task_alt'}</span></span>
+            <span class="min-w-0 flex-1">
+                <span class="block text-sm font-extrabold text-slate-900">${esc(h.categoryName || '')}</span>
+                <span class="block text-[11px] font-semibold text-slate-500 truncate">${esc(h.completedAt || fmtDT(h.completedAtTs))} · ${esc(h.staffName || '')}</span>
+            </span>
+            <span class="text-right shrink-0"><span class="block text-xs font-extrabold ${h.diffCount ? 'text-rose-700' : 'text-emerald-700'}">과부족 ${num(h.diffCount)}종</span><span class="block text-[10px] font-semibold text-slate-500">전체 ${num(h.totalItems)}종</span></span>
+        </button>`).join('')}</div>`;
+}
+function openHistory(storeId, idx) {
+    const h = ((storeCache(storeId).history) || [])[idx];
+    if (!h) return;
+    openSheet(`${h.categoryName || ''} 재고조사 리포트`, `${h.completedAt || fmtDT(h.completedAtTs)} · ${h.staffName || ''}`,
+        `<pre class="rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-xs font-semibold text-slate-900 whitespace-pre-wrap break-words leading-relaxed">${esc(h.reportText || '(리포트 없음)')}</pre>
+         <button type="button" onclick="copyText(${esc(JSON.stringify(h.reportText || ''))})" class="h-11 rounded-xl border border-slate-400 text-slate-800 text-xs font-extrabold inline-flex items-center justify-center gap-1 press-effect"><span class="msr msr-18" aria-hidden="true">content_copy</span>리포트 복사</button>`);
+}
+
+// 공지사항
+async function renderStoreNotices(s) {
+    const el = $('store-body');
+    el.innerHTML = loadingBox();
+    const c = storeCache(s.id);
+    try {
+        if (!c.notices) {
+            const snap = await F.getDocs(F.query(F.collection(db, 'stores', s.id, 'notices'), F.orderBy('createdAt', 'desc'), F.limit(50)));
+            c.notices = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        }
+    } catch (e) {
+        if (bodyEl(s.id)) el.innerHTML = emptyBox(`불러오지 못했습니다 (${errText(e)}).`);
+        return;
+    }
+    if (!bodyEl(s.id)) return;
+    if (!c.notices.length) { el.innerHTML = emptyBox('매장 공지사항이 없습니다.'); return; }
+    el.innerHTML = `<div class="adm-card overflow-hidden">${c.notices.map((n, idx) => `
+        <button type="button" onclick="openNotice('${esc(s.id)}', ${idx})" class="adm-row md-keep-shape px-4 py-3 flex items-center gap-2 press-effect border-b border-slate-100">
+            ${n.pinned ? '<span class="msr msr-18 msr-fill text-amber-700 shrink-0" aria-label="상단 고정">push_pin</span>' : ''}
+            <span class="min-w-0 flex-1"><span class="block text-sm font-extrabold text-slate-900 truncate">${esc(n.title || '')}</span><span class="block text-[11px] font-semibold text-slate-500">${esc(n.authorName || '')} · ${esc(fmtDT(n.createdAt))}</span></span>
+        </button>`).join('')}</div>`;
+}
+function openNotice(storeId, idx) {
+    const n = ((storeCache(storeId).notices) || [])[idx];
+    if (!n) return;
+    openSheet(n.title || '공지', `${n.authorName || ''} · ${fmtDT(n.createdAt)}${Number(n.updatedAt) > Number(n.createdAt) + 1000 ? ` · 수정 ${fmtDT(n.updatedAt)}` : ''}`,
+        `<div class="rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3.5 text-sm font-semibold text-slate-900 whitespace-pre-wrap break-words leading-relaxed">${esc(n.body || '')}</div>`);
+}
+
+// ---------- 계정 (모든 매장의 점주·스태프) ----------
+function allAccounts() {
+    const rows = A.members.map(m => ({ ...m, store: A.storeMap.get(m.storeId) || null }));
+    const memberKeys = new Set(A.members.map(m => m.uid));
+    // 매장에서 내보내져 소속이 없는 계정
+    A.users.forEach(u => {
+        if (!memberKeys.has(u.uid)) rows.push({ uid: u.uid, name: u.name, email: u.email, storeId: '', role: '', store: null, orphan: true, joinedAt: u.createdAt });
+    });
+    return rows;
+}
+function renderAccounts() {
+    const filters = [['all', '전체'], ['manager', '점주'], ['staff', '스태프'], ['suspended', '정지'], ['orphan', '소속 없음']];
+    $('main').innerHTML = `
+        <div class="relative">
+            <span class="msr msr-18 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true">search</span>
+            <input id="acc-q" type="search" value="${esc(A.ui.accQ)}" oninput="A.ui.accQ=this.value; renderAccountList()" placeholder="이름 · 이메일 · 매장명" class="adm-input pl-10">
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">${filters.map(([k, l]) => `<button type="button" onclick="A.ui.accFilter='${k}'; renderAccounts()" class="adm-sub press-effect ${A.ui.accFilter === k ? 'adm-sub-on' : ''}">${l}</button>`).join('')}</div>
+        <div id="acc-list" class="flex flex-col gap-2"></div>`;
+    renderAccountList();
+}
+function renderAccountList() {
+    const q = A.ui.accQ.trim().toLowerCase();
+    const f = A.ui.accFilter;
+    const list = allAccounts().filter(r => {
+        if (f === 'manager' && r.role !== 'manager') return false;
+        if (f === 'staff' && (!r.role || r.role === 'manager')) return false;
+        if (f === 'suspended' && r.suspended !== true) return false;
+        if (f === 'orphan' && !r.orphan) return false;
+        if (!q) return true;
+        return [r.name, r.email, r.store && r.store.name].join(' ').toLowerCase().includes(q);
+    }).sort((a, b) => (Number(b.joinedAt) || 0) - (Number(a.joinedAt) || 0));
+    const el = $('acc-list');
+    if (!el) return;
+    const shown = list.slice(0, 300);
+    el.innerHTML = `<p class="text-[11px] font-bold text-slate-500">${num(list.length)}명${list.length > shown.length ? ` (처음 ${num(shown.length)}명 표시 — 검색으로 좁혀 보세요)` : ''}</p>` + (shown.length ? `<div class="adm-card overflow-hidden">${shown.map(r => `
+        <button type="button" onclick="openAccount('${esc(r.storeId)}','${esc(r.uid)}')" class="adm-row md-keep-shape px-4 py-3 flex items-center gap-3 press-effect border-b border-slate-100">
+            <span class="min-w-0 flex-1">
+                <span class="flex items-center gap-1.5 flex-wrap"><span class="text-sm font-extrabold text-slate-900">${esc(r.name || '(이름 없음)')}</span>${r.orphan ? badge('소속 없음', 'gray') : memberStatusBadges(r, r.store)}</span>
+                <span class="block text-[11px] font-semibold text-slate-500 truncate mt-0.5">${esc(r.email || '-')}${r.store ? ` · ${esc(r.store.name || '')}` : ''}</span>
+            </span>
+            <span class="text-right shrink-0"><span class="block text-[10px] font-semibold text-slate-500">가입 ${esc(fmtDate(r.joinedAt))}</span><span class="block text-[10px] font-semibold text-slate-500">접속 ${esc(rel(r.lastActiveAt))}</span></span>
+        </button>`).join('')}</div>` : emptyBox('조건에 맞는 계정이 없습니다.'));
+}
+function findAccount(storeId, uid) {
+    if (storeId) return A.members.find(m => m.storeId === storeId && m.uid === uid) || null;
+    const u = A.users.get(uid);
+    return u ? { uid, name: u.name, email: u.email, orphan: true, storeId: '' } : null;
+}
+function openAccount(storeId, uid) {
+    const m = findAccount(storeId, uid);
+    if (!m) { toast('계정을 찾을 수 없습니다. 새로고침해 주세요.', 'error'); return; }
+    const s = storeId ? A.storeMap.get(storeId) : null;
+    const isOwner = s && s.ownerUid === uid;
+    const btn = (label, icon, onclick, tone = 'normal', disabled = false, note = '') => `
+        <button type="button" ${disabled ? 'disabled' : `onclick="${onclick}"`} class="w-full h-12 px-4 rounded-xl ${tone === 'danger' ? 'border border-rose-300 text-rose-700' : tone === 'primary' ? 'bg-blue-600 text-white' : 'border border-slate-400 text-slate-800'} text-sm font-extrabold inline-flex items-center gap-2 press-effect disabled:opacity-40">
+            <span class="msr msr-18" aria-hidden="true">${icon}</span><span class="flex-1 text-left">${label}</span>${note ? `<span class="text-[10px] font-semibold">${esc(note)}</span>` : ''}
+        </button>`;
+    const a = `'${esc(storeId)}','${esc(uid)}'`;
+    let actions = '';
+    if (m.email) actions += btn('비밀번호 재설정 메일 보내기', 'lock_reset', `sendReset(${a})`);
+    if (s) actions += btn('매장 보기', 'storefront', `go('store/${encodeURIComponent(s.id)}/staff')`);
+    if (isSuper() && s) {
+        if (m.role === 'manager') actions += btn('스태프로 변경', 'arrow_downward', `setRole(${a},'staff')`, 'normal', isOwner, isOwner ? '점주 변경 먼저' : '');
+        else actions += btn('점주(공동 관리)로 변경', 'arrow_upward', `setRole(${a},'manager')`);
+        if (m.suspended === true) actions += btn('계정 정지 해제', 'play_circle', `unsuspendMember(${a})`, 'normal', m.suspendScope === 'store', m.suspendScope === 'store' ? '매장 정지 중' : '');
+        else actions += btn('계정 정지', 'block', `suspendMember(${a})`, 'danger');
+        actions += btn('매장에서 내보내기', 'person_remove', `removeMember(${a})`, 'danger', isOwner, isOwner ? '점주는 불가' : '');
+    }
+    const info = [
+        ['이메일', esc(m.email || '-')],
+        ['매장', s ? esc(s.name || '') : '소속 없음'],
+        ['역할', s ? (isOwner ? '점주' : m.role === 'manager' ? '점주(공동 관리)' : '스태프') : '-'],
+        ['가입일', esc(fmtDT(m.joinedAt))],
+        ['마지막 접속', esc(m.lastActiveAt ? fmtDT(m.lastActiveAt) : '기록 없음')],
+        ['상태', m.suspended === true ? `<b class="text-rose-700">${m.suspendScope === 'store' ? '매장 정지' : '계정 정지'}</b>${m.suspendReason ? ` · ${esc(m.suspendReason)}` : ''}` : (m.orphan ? '매장에서 내보내짐' : '정상')],
+        ['UID', `<span class="font-mono text-[11px] break-all">${esc(uid)}</span>`]
+    ];
+    openSheet(m.name || '(이름 없음)', '', `
+        <div class="rounded-2xl border border-slate-200 overflow-hidden"><table class="w-full adm-table"><tbody>${info.map(([k, v]) => `<tr><td class="w-24 text-slate-500 font-bold">${k}</td><td class="font-semibold text-slate-900">${v}</td></tr>`).join('')}</tbody></table></div>
+        <div class="flex flex-col gap-2">${actions}</div>
+        ${m.orphan ? '<p class="text-[11px] font-semibold text-slate-500">소속 없는 계정은 로그인하면 매장 만들기·합류 화면이 나옵니다. 계정 자체 삭제는 Firebase 콘솔 → Authentication에서 합니다.</p>' : ''}`);
+}
+
+// ---------- 최고관리자 작업 ----------
+async function sendReset(storeId, uid) {
+    const m = findAccount(storeId, uid);
+    if (!m || !m.email) return;
+    const s = storeId ? A.storeMap.get(storeId) : null;
+    await askDialog({
+        title: '비밀번호 재설정 메일',
+        message: `${m.name || ''} (${m.email}) 님에게 비밀번호를 새로 정하는 메일을 보냅니다.\n관리자는 비밀번호를 볼 수 없고, 본인이 메일의 링크에서 직접 정합니다.`,
+        confirmText: '메일 보내기',
+        onConfirm: async () => {
+            await FA.sendPasswordResetEmail(auth, m.email);
+            await commitOps([], newLog('password_reset', { storeId, storeName: s ? s.name : '', targetUid: uid, targetName: m.name, detail: m.email }));
+            toast('비밀번호 재설정 메일을 보냈습니다.', 'success');
+        }
+    });
+}
+async function suspendStore(storeId) {
+    const s = A.storeMap.get(storeId);
+    if (!s) return;
+    await askDialog({
+        title: `'${s.name}' 매장 정지`,
+        message: '정지하면 이 매장의 점주와 직원 모두 앱을 사용할 수 없고, 새 직원도 합류할 수 없습니다.\n재고 데이터는 지워지지 않으며 정지를 해제하면 그대로 다시 쓸 수 있습니다.',
+        fields: [{ id: 'reason', label: '정지 사유 (매장 화면에 표시됩니다)', type: 'textarea', max: 300, placeholder: '예) 이용료 미납' }],
+        confirmText: '매장 정지', danger: true,
+        onConfirm: async v => {
+            const now = Date.now();
+            const ops = [{ type: 'update', ref: storeDoc(storeId), data: { status: 'suspended', suspendReason: v.reason, suspendedAt: now, suspendedBy: A.me.uid } }];
+            s._members.filter(m => m.suspended !== true).forEach(m => ops.push({ type: 'update', ref: memberDoc(storeId, m.uid), data: { suspended: true, suspendScope: 'store', suspendedAt: now } }));
+            // 매장 문서는 마지막 묶음에 넣어 직원 정지가 먼저 끝나게 함
+            ops.push(ops.shift());
+            await commitOps(ops, newLog('store_suspend', { storeId, storeName: s.name, detail: v.reason }));
+            await refreshStore(storeId);
+            route();
+            toast('매장을 정지했습니다.', 'success');
+        }
+    });
+}
+async function unsuspendStore(storeId) {
+    const s = A.storeMap.get(storeId);
+    if (!s) return;
+    await askDialog({
+        title: `'${s.name}' 매장 정지 해제`,
+        message: '점주와 직원이 다시 앱을 사용할 수 있습니다.\n개별로 계정 정지한 직원은 그대로 정지 상태로 남습니다.',
+        confirmText: '정지 해제',
+        onConfirm: async () => {
+            const ops = [];
+            s._members.filter(m => m.suspended === true && m.suspendScope === 'store')
+                .forEach(m => ops.push({ type: 'update', ref: memberDoc(storeId, m.uid), data: { suspended: false, suspendScope: null, suspendReason: '', suspendedAt: null } }));
+            ops.push({ type: 'update', ref: storeDoc(storeId), data: { status: 'active', suspendReason: '', suspendedAt: null, suspendedBy: null } });
+            await commitOps(ops, newLog('store_unsuspend', { storeId, storeName: s.name }));
+            await refreshStore(storeId);
+            route();
+            toast('매장 정지를 해제했습니다.', 'success');
+        }
+    });
+}
+async function renameStore(storeId) {
+    const s = A.storeMap.get(storeId);
+    if (!s) return;
+    await askDialog({
+        title: '매장명 변경',
+        fields: [{ id: 'name', label: '새 매장명', value: s.name || '', max: 40 }],
+        confirmText: '변경',
+        onConfirm: async v => {
+            if (!v.name) return '매장명을 입력해 주세요.';
+            if (v.name === s.name) return '지금과 같은 이름입니다.';
+            await commitOps([{ type: 'update', ref: storeDoc(storeId), data: { name: v.name, updatedAt: Date.now() } }],
+                newLog('store_rename', { storeId, storeName: v.name, detail: `${s.name} → ${v.name}` }));
+            await refreshStore(storeId);
+            route();
+            toast('매장명을 바꿨습니다.', 'success');
+        }
+    });
+}
+function generateStoreCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const buf = new Uint32Array(8);
+    crypto.getRandomValues(buf);
+    const s = Array.from(buf, x => chars[x % chars.length]).join('');
+    return `${s.slice(0, 4)}-${s.slice(4)}`;
+}
+async function changeStoreCode(storeId) {
+    const s = A.storeMap.get(storeId);
+    if (!s) return;
+    await askDialog({
+        title: '매장코드 변경',
+        message: `지금 코드: ${s.joinCode || '-'}\n바꾸면 옛 코드로는 더 이상 합류할 수 없습니다. 이미 합류한 직원은 영향이 없습니다.\n코드가 외부에 알려졌을 때 사용하세요.`,
+        fields: [{ id: 'code', label: '새 매장코드 (영문 대문자·숫자·하이픈 6~20자)', value: generateStoreCode(), max: 20 }],
+        confirmText: '변경',
+        onConfirm: async v => {
+            const code = v.code.toUpperCase().replace(/\s+/g, '');
+            if (!/^[A-Z0-9-]{6,20}$/.test(code)) return '영문 대문자·숫자·하이픈으로 6~20자를 입력해 주세요.';
+            if (code === s.joinCode) return '지금과 같은 코드입니다.';
+            const ex = await F.getDoc(F.doc(db, 'joinCodes', code));
+            if (ex.exists()) return '이미 다른 매장이 쓰는 코드입니다. 다른 코드를 입력해 주세요.';
+            const ops = [{ type: 'set', ref: F.doc(db, 'joinCodes', code), data: { storeId, storeName: s.name || '' } }];
+            if (s.joinCode) ops.push({ type: 'delete', ref: F.doc(db, 'joinCodes', s.joinCode) });
+            ops.push({ type: 'update', ref: storeDoc(storeId), data: { joinCode: code, updatedAt: Date.now() } });
+            await commitOps(ops, newLog('store_code', { storeId, storeName: s.name, detail: `${s.joinCode || '-'} → ${code}` }));
+            await refreshStore(storeId);
+            route();
+            toast(`매장코드를 ${code} 로 바꿨습니다. 점주에게 알려 주세요.`, 'success');
+        }
+    });
+}
+async function transferOwner(storeId) {
+    const s = A.storeMap.get(storeId);
+    if (!s) return;
+    const candidates = s._members.filter(m => m.uid !== s.ownerUid && m.suspended !== true);
+    if (!candidates.length) { toast('점주로 지정할 다른 직원이 없습니다. 먼저 새 점주가 매장코드로 합류해야 합니다.', 'error'); return; }
+    const old = s._owner;
+    await askDialog({
+        title: '점주 변경',
+        message: `지금 점주: ${old ? `${old.name || ''} (${old.email || ''})` : '-'}\n새 점주는 매장 정보·카테고리·직원 관리 등 점주 권한을 갖습니다.`,
+        fields: [
+            { id: 'uid', label: '새 점주', type: 'select', value: candidates[0].uid, options: candidates.map(m => ({ value: m.uid, label: `${m.name || '(이름 없음)'} · ${m.email || ''}` })) },
+            { id: 'demote', label: '기존 점주는 스태프로 변경', type: 'checkbox', value: true }
+        ],
+        confirmText: '점주 변경',
+        onConfirm: async v => {
+            const next = candidates.find(m => m.uid === v.uid);
+            if (!next) return '새 점주를 선택해 주세요.';
+            const ops = [
+                { type: 'update', ref: memberDoc(storeId, next.uid), data: { role: 'manager' } },
+                { type: 'update', ref: storeDoc(storeId), data: { ownerUid: next.uid, updatedAt: Date.now() } }
+            ];
+            if (v.demote && old && old.uid !== next.uid) ops.push({ type: 'update', ref: memberDoc(storeId, old.uid), data: { role: 'staff' } });
+            await commitOps(ops, newLog('owner_transfer', { storeId, storeName: s.name, targetUid: next.uid, targetName: next.name,
+                detail: `${old ? old.name || old.uid : '-'} → ${next.name || next.uid}${v.demote ? ' (기존 점주 스태프로)' : ''}` }));
+            await refreshStore(storeId);
+            route();
+            toast(`${next.name || '새 점주'} 님을 점주로 지정했습니다.`, 'success');
+        }
+    });
+}
+async function setRole(storeId, uid, role) {
+    const s = A.storeMap.get(storeId);
+    const m = findAccount(storeId, uid);
+    if (!s || !m) return;
+    if (role === 'staff' && s.ownerUid === uid) { toast('점주는 스태프로 바꿀 수 없습니다. [점주 변경]으로 다른 사람을 먼저 점주로 지정해 주세요.', 'error'); return; }
+    await askDialog({
+        title: role === 'manager' ? '점주(공동 관리)로 변경' : '스태프로 변경',
+        message: role === 'manager'
+            ? `${m.name || ''} 님이 점주와 같은 관리 권한(카테고리·직원·공지 관리 등)을 갖습니다.\n매장의 대표 점주는 바뀌지 않습니다.`
+            : `${m.name || ''} 님의 관리 권한을 없애고 스태프로 바꿉니다.`,
+        confirmText: '변경',
+        onConfirm: async () => {
+            await commitOps([{ type: 'update', ref: memberDoc(storeId, uid), data: { role } }],
+                newLog('member_role', { storeId, storeName: s.name, targetUid: uid, targetName: m.name, detail: role === 'manager' ? '스태프 → 점주(공동)' : '점주(공동) → 스태프' }));
+            await refreshStore(storeId);
+            route();
+            toast('역할을 바꿨습니다.', 'success');
+        }
+    });
+}
+async function suspendMember(storeId, uid) {
+    const s = A.storeMap.get(storeId);
+    const m = findAccount(storeId, uid);
+    if (!s || !m) return;
+    await askDialog({
+        title: `${m.name || ''} 계정 정지`,
+        message: '이 사람만 앱을 사용할 수 없게 됩니다. 매장의 다른 직원은 그대로 사용합니다.',
+        fields: [{ id: 'reason', label: '정지 사유 (본인 화면에 표시됩니다)', type: 'textarea', max: 300, placeholder: '예) 퇴사' }],
+        confirmText: '계정 정지', danger: true,
+        onConfirm: async v => {
+            await commitOps([{ type: 'update', ref: memberDoc(storeId, uid), data: { suspended: true, suspendScope: 'account', suspendReason: v.reason, suspendedAt: Date.now() } }],
+                newLog('member_suspend', { storeId, storeName: s.name, targetUid: uid, targetName: m.name, detail: v.reason }));
+            await refreshStore(storeId);
+            route();
+            toast('계정을 정지했습니다.', 'success');
+        }
+    });
+}
+async function unsuspendMember(storeId, uid) {
+    const s = A.storeMap.get(storeId);
+    const m = findAccount(storeId, uid);
+    if (!s || !m) return;
+    if (m.suspendScope === 'store' || s._suspended) { toast('매장 전체가 정지된 상태입니다. 매장 정지를 해제해 주세요.', 'error'); return; }
+    await askDialog({
+        title: `${m.name || ''} 계정 정지 해제`,
+        confirmText: '정지 해제',
+        onConfirm: async () => {
+            await commitOps([{ type: 'update', ref: memberDoc(storeId, uid), data: { suspended: false, suspendScope: null, suspendReason: '', suspendedAt: null } }],
+                newLog('member_unsuspend', { storeId, storeName: s.name, targetUid: uid, targetName: m.name }));
+            await refreshStore(storeId);
+            route();
+            toast('계정 정지를 해제했습니다.', 'success');
+        }
+    });
+}
+async function removeMember(storeId, uid) {
+    const s = A.storeMap.get(storeId);
+    const m = findAccount(storeId, uid);
+    if (!s || !m) return;
+    if (s.ownerUid === uid) { toast('점주는 내보낼 수 없습니다. [점주 변경]을 먼저 해 주세요.', 'error'); return; }
+    await askDialog({
+        title: `${m.name || ''} 님을 매장에서 내보내기`,
+        message: `'${s.name}' 매장에서 내보냅니다. 계정은 남아 있어 매장코드로 다시 합류할 수 있습니다.\n다시 합류하지 못하게 하려면 [계정 정지]를 쓰거나 매장코드를 바꾸세요.`,
+        confirmText: '내보내기', danger: true,
+        onConfirm: async () => {
+            await commitOps([{ type: 'delete', ref: memberDoc(storeId, uid) }],
+                newLog('member_remove', { storeId, storeName: s.name, targetUid: uid, targetName: m.name, detail: m.email || '' }));
+            await refreshStore(storeId);
+            route();
+            toast('매장에서 내보냈습니다.', 'success');
+        }
+    });
+}
+async function forceCloseAudit(storeId) {
+    const s = A.storeMap.get(storeId);
+    const meta = s && s.activeAudit;
+    if (!meta || !meta.auditId) return;
+    await askDialog({
+        title: '진행 중인 실사 강제 종료',
+        message: `[${meta.categoryName || ''}] 재고조사를 강제로 종료합니다.\n지금까지 입력한 실사 수량은 완료 내역에 남지 않습니다. 실사가 꼬여서 매장에서 끝낼 수 없을 때만 사용하세요.`,
+        confirmText: '강제 종료', danger: true,
+        onConfirm: async () => {
+            const now = Date.now();
+            const ops = [{ type: 'update', ref: storeDoc(storeId), data: { activeAudit: null, lastAuditEvent: { type: 'deleted', auditId: meta.auditId, categoryName: meta.categoryName || '', byName: '서비스 관리자', at: now }, updatedAt: now } }];
+            const aSnap = await F.getDoc(F.doc(db, 'stores', storeId, 'audits', meta.auditId));
+            if (aSnap.exists()) ops.push({ type: 'update', ref: aSnap.ref, data: { status: 'deleted', endedAt: now } });
+            await commitOps(ops, newLog('audit_force_close', { storeId, storeName: s.name, detail: meta.categoryName || '' }));
+            await refreshStore(storeId);
+            route();
+            toast('실사를 강제 종료했습니다.', 'success');
+        }
+    });
+}
+
+// ---------- 작업 기록 ----------
+async function renderLogs() {
+    $('main').innerHTML = `
+        <div class="relative">
+            <span class="msr msr-18 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true">search</span>
+            <input id="log-q" type="search" value="${esc(A.ui.logQ)}" oninput="A.ui.logQ=this.value; renderLogList()" placeholder="관리자 · 매장 · 대상 · 내용" class="adm-input pl-10">
+        </div>
+        <p class="text-[11px] font-semibold text-slate-500">관리자가 한 작업이 자동으로 남습니다. 기록은 누구도 고치거나 지울 수 없습니다. 최근 300건까지 보여 줍니다.</p>
+        <div id="log-list">${loadingBox()}</div>`;
+    if (!A.logs) {
+        try {
+            const snap = await F.getDocs(F.query(F.collection(db, 'adminLogs'), F.orderBy('at', 'desc'), F.limit(300)));
+            A.logs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        } catch (e) {
+            if ($('log-list')) $('log-list').innerHTML = emptyBox(`불러오지 못했습니다 (${errText(e)}).`);
+            return;
+        }
+    }
+    renderLogList();
+}
+function renderLogList() {
+    const el = $('log-list');
+    if (!el || !A.logs) return;
+    const q = A.ui.logQ.trim().toLowerCase();
+    const list = A.logs.filter(l => !q || [l.byName, ACTION_LABEL[l.action] || l.action, l.storeName, l.targetName, l.detail].join(' ').toLowerCase().includes(q));
+    el.innerHTML = list.length ? `<div class="adm-card overflow-hidden overflow-x-auto"><table class="w-full adm-table"><thead><tr><th>일시</th><th>관리자</th><th>작업</th><th>매장 · 대상</th><th>내용</th></tr></thead><tbody>${list.map(l => `
+        <tr><td class="whitespace-nowrap text-slate-600">${esc(fmtDT(l.at))}</td><td class="whitespace-nowrap font-semibold">${esc(l.byName || '')}</td><td class="whitespace-nowrap font-extrabold">${esc(ACTION_LABEL[l.action] || l.action)}</td><td class="font-semibold">${esc(l.storeName || '')}${l.targetName ? ` · ${esc(l.targetName)}` : ''}</td><td class="text-slate-600 break-words">${esc(l.detail || '')}</td></tr>`).join('')}</tbody></table></div>` : emptyBox('작업 기록이 없습니다.');
+}
+
+// ---------- 관리자 지정 (최고관리자 전용) ----------
+function renderAdmins() {
+    const list = [...A.admins].sort((a, b) => (a.uid === A.me.uid ? -1 : b.uid === A.me.uid ? 1 : 0) || (Number(a.addedAt) || 0) - (Number(b.addedAt) || 0));
+    const nameOf = a => a.name || (A.users.get(a.uid) || {}).name || (a.uid === A.me.uid ? A.me.name : '') || '(이름 없음)';
+    const emailOf = a => a.email || (A.users.get(a.uid) || {}).email || (a.uid === A.me.uid ? A.me.email : '');
+    $('main').innerHTML = `
+        ${sectionTitle(`관리자 ${num(list.length)}명`, `<button type="button" onclick="addAdmin()" class="h-9 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">person_add</span>관리자 추가</button>`)}
+        <div class="adm-card overflow-hidden">${list.map(a => {
+            const role = a.role === 'operator' ? 'operator' : 'super';
+            const mine = a.uid === A.me.uid;
+            return `<div class="px-4 py-3 flex items-center gap-3 border-b border-slate-100">
+                <span class="w-9 h-9 rounded-full ${role === 'super' ? 'bg-slate-900 text-white' : 'bg-blue-100 text-blue-900'} flex items-center justify-center shrink-0"><span class="msr msr-18" aria-hidden="true">${role === 'super' ? 'shield_person' : 'support_agent'}</span></span>
+                <span class="min-w-0 flex-1">
+                    <span class="flex items-center gap-1.5 flex-wrap"><span class="text-sm font-extrabold text-slate-900">${esc(nameOf(a))}</span>${role === 'super' ? badge('최고관리자', 'dark') : badge('운영자', 'blue')}${mine ? badge('나', 'gray') : ''}</span>
+                    <span class="block text-[11px] font-semibold text-slate-500 truncate mt-0.5">${esc(emailOf(a) || a.uid)}${a.addedAt ? ` · ${esc(fmtDate(a.addedAt))} 지정` : ''}</span>
+                </span>
+                ${mine ? '' : `<button type="button" onclick="changeAdminRole('${esc(a.uid)}')" class="h-9 px-3 rounded-xl border border-slate-400 text-slate-800 text-xs font-extrabold press-effect shrink-0">등급</button>
+                <button type="button" onclick="removeAdmin('${esc(a.uid)}')" class="h-9 px-3 rounded-xl border border-rose-300 text-rose-700 text-xs font-extrabold press-effect shrink-0">해제</button>`}
+            </div>`;
+        }).join('')}</div>
+        <div class="adm-card p-4 flex flex-col gap-2 text-xs font-semibold text-slate-600 leading-relaxed">
+            <p class="text-sm font-extrabold text-slate-900">등급별 권한</p>
+            <p><b class="text-slate-900">최고관리자</b> — 모든 조회와 매장·계정 정지/해제, 매장명·매장코드 변경, 점주 변경, 역할 변경, 내보내기, 실사 강제 종료, 관리자 지정</p>
+            <p><b class="text-slate-900">운영자</b> — 모든 매장·계정·재고·실사 조회, 비밀번호 재설정 메일, 관리자 메모 (정지·변경·삭제는 불가)</p>
+            <p class="text-[11px] text-slate-500">추가할 사람은 먼저 계정이 있어야 합니다. 그 사람이 이 관리자 페이지에 로그인하면 'UID'가 보이니 받아서 입력하거나, 매장 앱에 가입한 사람이면 이메일로 찾을 수 있습니다. 자기 자신의 등급은 바꿀 수 없습니다.</p>
+        </div>`;
+}
+function resolveAdminTarget(input) {
+    const v = input.trim();
+    if (!v) return null;
+    if (v.includes('@')) {
+        const lower = v.toLowerCase();
+        const u = [...A.users.values()].find(x => String(x.email || '').toLowerCase() === lower);
+        if (u) return { uid: u.uid, name: u.name || '', email: u.email || '' };
+        const m = A.members.find(x => String(x.email || '').toLowerCase() === lower);
+        return m ? { uid: m.uid, name: m.name || '', email: m.email || '' } : null;
+    }
+    if (!/^[A-Za-z0-9]{10,128}$/.test(v)) return null;
+    const u = A.users.get(v);
+    return { uid: v, name: (u && u.name) || '', email: (u && u.email) || '' };
+}
+async function addAdmin() {
+    await askDialog({
+        title: '관리자 추가',
+        fields: [
+            { id: 'who', label: '이메일 (매장 앱 가입자) 또는 UID', placeholder: 'name@example.com 또는 UID', max: 128 },
+            { id: 'name', label: '표시할 이름 (선택)', max: 50 },
+            { id: 'role', label: '등급', type: 'select', value: 'operator', options: [{ value: 'operator', label: '운영자 — 조회·메모·비밀번호 재설정 메일' }, { value: 'super', label: '최고관리자 — 모든 권한' }] }
+        ],
+        confirmText: '추가',
+        onConfirm: async v => {
+            const t = resolveAdminTarget(v.who);
+            if (!t) return v.who.includes('@') ? '이 이메일로 가입한 매장 앱 사용자를 찾지 못했습니다. 그 사람의 UID를 받아 입력해 주세요.' : '이메일 또는 UID를 정확히 입력해 주세요.';
+            if (t.uid === A.me.uid) return '나 자신은 추가할 수 없습니다.';
+            if (A.admins.some(a => a.uid === t.uid)) return '이미 관리자입니다.';
+            const data = { role: v.role === 'super' ? 'super' : 'operator', name: (v.name || t.name).slice(0, 50), email: (t.email || (v.who.includes('@') ? v.who : '')).slice(0, 120), addedBy: A.me.uid, addedAt: Date.now() };
+            await commitOps([{ type: 'set', ref: F.doc(db, 'admins', t.uid), data }],
+                newLog('admin_add', { targetUid: t.uid, targetName: data.name || data.email, detail: data.role === 'super' ? '최고관리자' : '운영자' }));
+            A.admins.push({ uid: t.uid, ...data });
+            renderAdmins();
+            toast('관리자를 추가했습니다.', 'success');
+        }
+    });
+}
+async function changeAdminRole(uid) {
+    const a = A.admins.find(x => x.uid === uid);
+    if (!a) return;
+    const cur = a.role === 'operator' ? 'operator' : 'super';
+    await askDialog({
+        title: '관리자 등급 변경',
+        fields: [{ id: 'role', label: '등급', type: 'select', value: cur, options: [{ value: 'operator', label: '운영자' }, { value: 'super', label: '최고관리자' }] }],
+        confirmText: '변경',
+        onConfirm: async v => {
+            if (v.role === cur) return '지금과 같은 등급입니다.';
+            const data = { role: v.role, name: String(a.name || '').slice(0, 50), email: String(a.email || '').slice(0, 120), addedBy: A.me.uid, addedAt: Number(a.addedAt) || Date.now() };
+            await commitOps([{ type: 'set', ref: F.doc(db, 'admins', uid), data }],
+                newLog('admin_update', { targetUid: uid, targetName: a.name || a.email || uid, detail: v.role === 'super' ? '운영자 → 최고관리자' : '최고관리자 → 운영자' }));
+            Object.assign(a, data);
+            renderAdmins();
+            toast('등급을 바꿨습니다.', 'success');
+        }
+    });
+}
+async function removeAdmin(uid) {
+    const a = A.admins.find(x => x.uid === uid);
+    if (!a) return;
+    await askDialog({
+        title: '관리자 해제',
+        message: `${a.name || a.email || uid} 님의 관리자 권한을 없앱니다. 계정 자체는 그대로 남습니다.`,
+        confirmText: '해제', danger: true,
+        onConfirm: async () => {
+            await commitOps([{ type: 'delete', ref: F.doc(db, 'admins', uid) }],
+                newLog('admin_remove', { targetUid: uid, targetName: a.name || a.email || uid }));
+            A.admins = A.admins.filter(x => x.uid !== uid);
+            renderAdmins();
+            toast('관리자 권한을 해제했습니다.', 'success');
+        }
+    });
+}
+
+window.addEventListener('scroll', () => {
+    document.querySelectorAll('header.sticky').forEach(h => h.classList.toggle('md-scrolled', window.scrollY > 4));
+}, { passive: true });
+init();
+</script>
+</body>
+</html>
