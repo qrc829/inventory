@@ -3,6 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        // 아이폰·아이패드는 글자가 작은 입력칸을 누르면 화면을 자동 확대함 → 막기 (두 손가락 확대는 iOS가 계속 허용)
+        (function () {
+            try {
+                var ua = navigator.userAgent || '';
+                var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                if (!ios) return;
+                var m = document.querySelector('meta[name="viewport"]');
+                if (m) m.setAttribute('content', 'width=device-width, initial-scale=1.0, maximum-scale=1.0');
+            } catch (e) {}
+        })();
+    </script>
     <title>스마트 재고관리 beta</title>
     <meta name="theme-color" content="#fbf8fd">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1773,6 +1785,16 @@
                 </div>
 
                 <div class="pt-2.5 border-t border-blue-200/80 flex flex-col gap-2.5">
+                    <div id="audit-voice-box" class="hidden flex flex-col gap-1.5">
+                        <button id="btn-audit-voice" type="button" onclick="auditVoiceToggle()" class="w-full h-11 rounded-xl bg-white text-blue-700 border border-blue-300 text-sm font-extrabold flex items-center justify-center gap-1.5 press-effect">
+                            <span class="msr msr-20" aria-hidden="true">mic</span><span data-label>말로 입력</span>
+                        </button>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button id="btn-audit-voice-auto" type="button" onclick="auditVoiceAutoToggle()" class="px-2.5 py-1 rounded-full bg-white border border-slate-300 text-[11px] font-extrabold text-slate-700 press-effect">자동 묻기 켜짐</button>
+                            <button id="btn-audit-voice-prompt" type="button" onclick="auditVoicePromptCycle()" class="px-2.5 py-1 rounded-full bg-white border border-slate-300 text-[11px] font-extrabold text-slate-700 press-effect">음성 안내: 짧게</button>
+                        </div>
+                        <p id="audit-voice-line" class="text-[11px] font-bold text-slate-600 min-h-[1rem]"></p>
+                    </div>
                     <div class="grid grid-cols-2 gap-2.5">
                         <div>
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">전산재고</label>
@@ -5611,6 +5633,7 @@
             stopBarcodeCameraStream();
             closeModal('modal-barcode-scanner');
             if (typeof rcvVoiceStop === 'function') rcvVoiceStop();
+            if (typeof auditVoiceStop === 'function') auditVoiceStop();
             const rcvBox = document.getElementById('barcode-receiving-result');
             if (rcvBox) { rcvBox.className = 'hidden'; rcvBox.innerHTML = ''; }
             const titleEl = document.getElementById('barcode-modal-title');
@@ -6622,6 +6645,7 @@
                 return;
             }
 
+            auditVoiceStop();
             const item = findAuditItemByBarcode(cleanCode);
 
             if (item) {
@@ -6657,6 +6681,7 @@
                 if (fromScan && !item.photo) {
                     openFrontProductPhotoPrompt(item);
                 }
+                auditVoiceAfterScan(item, fromScan);
             } else {
                 state.matchedBarcodeItem = null;
                 matchCard.classList.add('hidden');
@@ -6715,7 +6740,312 @@
             actInput.value = nextVal;
         }
 
+        // ==========================================
+        // 재고실사 말로 입력: 스캔하면 "신라면, 전산재고 몇 개예요?" → "실재고도 5개 맞아요?"
+        // 대답은 '네' 또는 수량. 끝나면 자동 저장하고 촬영 대기로
+        // ==========================================
+        const auditVoice = {
+            supported: Boolean(window.SpeechRecognition || window.webkitSpeechRecognition),
+            step: null, code: null, rec: null, timer: null, waitTimer: null, heard: '', sysVal: 0, misses: 0, pausedCamera: false, busy: false
+        };
+        function auditVoiceAutoOn() {
+            try { return localStorage.getItem('auditVoiceAuto') !== '0'; } catch (_) { return true; }
+        }
+        function auditVoiceActive() { return Boolean(auditVoice.step); }
+        function auditVoiceLine(html, tone) {
+            const el = document.getElementById('audit-voice-line');
+            if (!el) return;
+            el.innerHTML = html;
+            el.className = 'text-[11px] font-bold min-h-[1rem] ' + (tone === 'warn' ? 'text-amber-800' : tone === 'ok' ? 'text-emerald-800' : 'text-slate-600');
+        }
+        function auditVoiceRenderUi() {
+            const box = document.getElementById('audit-voice-box');
+            if (!box) return;
+            box.classList.toggle('hidden', !auditVoice.supported);
+            const btn = document.getElementById('btn-audit-voice');
+            if (btn) {
+                const on = auditVoiceActive();
+                btn.classList.toggle('bg-rose-600', on); btn.classList.toggle('text-white', on);
+                btn.classList.toggle('bg-white', !on); btn.classList.toggle('text-blue-700', !on);
+                const lab = btn.querySelector('[data-label]');
+                if (lab) lab.textContent = on ? (auditVoice.busy ? '묻는 중… (누르면 멈춤)' : '듣는 중… (누르면 멈춤)') : '말로 입력';
+                const ic = btn.querySelector('.msr');
+                if (ic) ic.textContent = on ? (auditVoice.busy ? 'volume_up' : 'graphic_eq') : 'mic';
+            }
+            const auto = document.getElementById('btn-audit-voice-auto');
+            if (auto) auto.textContent = `자동 묻기 ${auditVoiceAutoOn() ? '켜짐' : '꺼짐'}`;
+            const pr = document.getElementById('btn-audit-voice-prompt');
+            if (pr) {
+                pr.classList.toggle('hidden', !(typeof rcvSpeech !== 'undefined' && rcvSpeech.supported));
+                pr.textContent = `음성 안내: ${RCV_PROMPT_LABEL[rcvPromptMode()]}`;
+            }
+        }
+        function auditVoiceAutoToggle() {
+            const next = !auditVoiceAutoOn();
+            try { localStorage.setItem('auditVoiceAuto', next ? '1' : '0'); } catch (_) {}
+            auditVoiceRenderUi();
+            auditVoiceLine(next ? '바코드를 찍으면 전산재고부터 물어봅니다.' : '자동 묻기를 껐습니다. 필요할 때 [말로 입력]을 누르세요.');
+        }
+        // 짧게 → 자세히 → 끔(글자로만 안내). 입고 검수와 같은 설정을 씀
+        function auditVoicePromptCycle() {
+            const next = { short: 'long', long: 'off', off: 'short' }[rcvPromptMode()];
+            try { localStorage.setItem('rcvVoicePrompt', next); } catch (_) {}
+            rcvSpeakUnlock();
+            auditVoiceRenderUi();
+            const it = state.matchedBarcodeItem;
+            if (next === 'off') auditVoiceLine('음성 안내를 껐습니다. 질문은 글자로만 보여 줍니다.');
+            else { const t = auditVoiceText('sys', it, next); auditVoiceLine(`🔈 이렇게 묻습니다: “${escapeHtml(t)}”`); rcvSpeak(t); }
+        }
+        function auditVoiceText(step, it, mode) {
+            const name = rcvSpokenName(it && it.name) || '이 상품';
+            const long = mode === 'long';
+            if (step === 'sys') return long ? `${name}, 전산재고 수량을 말해 주세요.` : `${name}, 전산재고 몇 개예요?`;
+            if (step === 'act') return long ? `실재고도 ${auditVoice.sysVal}개가 맞나요? 맞으면 네, 다르면 수량을 말해 주세요.` : `실재고도 ${auditVoice.sysVal}개 맞아요?`;
+            return long ? '실재고 수량을 말해 주세요.' : '실재고 몇 개예요?';
+        }
+        const AUDIT_HINT = {
+            sys: '🎤 전산재고를 말해 주세요 (예: “다섯 개”, “12”)',
+            act: '🎤 같으면 “네”, 다르면 수량을 말해 주세요',
+            actnum: '🎤 실재고를 말해 주세요 (예: “세 개”)'
+        };
+        // 실재고 확인 대답: "네/맞아요" → 같음, "네 개/5개/다섯" → 수량, "아니요" → 다시 묻기, "아니 세 개" → 3
+        function auditParseConfirm(raw) {
+            let s = String(raw || '').toLowerCase().replace(/[\s.,!?~]+/g, '');
+            if (!s) return null;
+            if (/\d/.test(s) || /(개|게)/.test(s)) { const n = rcvParseSpokenQty(s); if (n != null) return { n }; }
+            const no = s.match(/^(아니요|아니에요|아니야|아닙니다|아니|아뇨|아녀|틀려요|틀려|틀립니다|틀렸어요|달라요|달라|다릅니다|다르다|다름|노)/);
+            if (no) { const rest = s.slice(no[0].length).replace(/^(요|에요)/, ''); const n = rest ? rcvParseSpokenQty(rest) : null; return n != null ? { n } : { no: true }; }
+            if (/^(네|예|넹|넵|내|응|엉|어|맞|같|똑같|동일|그래|그렇|그럼|오케이|ok|okay|좋아|확인|일치)/.test(s)) return { yes: true };
+            const n = rcvParseSpokenQty(s);
+            return n != null ? { n } : null;
+        }
+        function auditVoiceCurrentItem() {
+            const it = state.matchedBarcodeItem;
+            return it && it.code === auditVoice.code ? it : null;
+        }
+        function auditVoiceCardOpen() {
+            const card = document.getElementById('barcode-match-result');
+            const modal = document.getElementById('modal-barcode-scanner');
+            return Boolean(card && !card.classList.contains('hidden') && modal && !modal.classList.contains('hidden') && auditVoiceCurrentItem());
+        }
+        function auditPhotoPromptOpen() {
+            return ['modal-front-photo-prompt', 'modal-front-camera-capture'].some(id => { const m = document.getElementById(id); return m && !m.classList.contains('hidden'); });
+        }
+        // 스캔 직후: 자동 묻기가 켜져 있으면 시작 (제품사진 안내창이 떠 있으면 닫힌 뒤에)
+        function auditVoiceAfterScan(item, fromScan) {
+            auditVoiceRenderUi();
+            auditVoiceLine(auditVoice.supported ? (auditVoiceAutoOn() && fromScan ? '' : '[말로 입력]을 누르면 전산재고부터 물어봅니다.') : '');
+            if (!fromScan || !auditVoice.supported || !auditVoiceAutoOn() || !item) return;
+            auditVoice.code = item.code;
+            const started = Date.now();
+            const tryStart = () => {
+                auditVoice.waitTimer = null;
+                if (!auditVoiceCardOpen() || auditVoiceActive()) return;
+                if (auditPhotoPromptOpen()) {
+                    if (Date.now() - started < 180000) auditVoice.waitTimer = setTimeout(tryStart, 500);
+                    return;
+                }
+                auditVoiceBegin({ auto: true });
+            };
+            auditVoice.waitTimer = setTimeout(tryStart, 150);
+        }
+        function auditVoiceToggle() {
+            rcvSpeakUnlock();
+            if (auditVoiceActive()) {
+                // 묻는 중에 누르면 안내를 건너뛰고 바로 듣기, 듣는 중에 누르면 멈춤
+                if (auditVoice.busy) { rcvSpeakCancel(); auditVoice.busy = false; auditVoiceListen(); return; }
+                auditVoiceStop(); auditVoiceLine('말로 입력을 멈췄습니다.'); return;
+            }
+            auditVoiceBegin({ auto: false });
+        }
+        function auditVoiceBegin(opts = {}) {
+            const it = state.matchedBarcodeItem;
+            if (!it || !auditVoice.supported) return;
+            auditVoiceStop();
+            Object.assign(auditVoice, { code: it.code, misses: 0, sysVal: 0, auto: Boolean(opts.auto) });
+            const st = document.getElementById('barcode-status-text');
+            if (st) st.textContent = '🎤 재고 묻는 중… 끝나면 촬영 대기';
+            auditVoiceAsk('sys');
+        }
+        function auditVoiceAsk(step, pre) {
+            const it = auditVoiceCurrentItem();
+            if (!it) { auditVoiceStop(); return; }
+            auditVoice.step = step;
+            const text = (pre ? pre + ' ' : '') + auditVoiceText(step, it, rcvPromptMode());
+            if (rcvSpeech.supported && rcvPromptMode() !== 'off') {
+                auditVoice.busy = true;
+                auditVoiceRenderUi();
+                auditVoiceLine(`🔈 “${escapeHtml(text)}”`);
+                rcvSpeak(text, () => { if (auditVoice.step === step && auditVoice.busy) { auditVoice.busy = false; auditVoiceListen(); } });
+            } else {
+                auditVoice.busy = false;
+                auditVoiceListen();
+            }
+        }
+        function auditVoiceListen() {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const step = auditVoice.step;
+            if (!SR || !step || !auditVoiceCardOpen()) { auditVoiceStop(); return; }
+            let rec;
+            try {
+                rec = new SR();
+                rec.lang = 'ko-KR'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 5;
+            } catch (_) { auditVoiceStop(); auditVoiceLine('음성 입력을 시작하지 못했습니다.', 'warn'); return; }
+            auditVoice.rec = rec; auditVoice.heard = '';
+            let done = false;
+            const handle = (alts, isFinal) => {
+                if (done || auditVoice.rec !== rec) return;
+                const r = auditVoiceDecide(step, alts);
+                if (!r) {
+                    if (isFinal) { done = true; auditVoiceEndRec(rec); auditVoiceMiss(`“${escapeHtml(alts[0] || '')}” — 알아듣지 못했습니다.`); }
+                    return;
+                }
+                done = true;
+                auditVoiceEndRec(rec);
+                auditVoiceAnswer(step, r, alts[0] || '');
+            };
+            rec.onresult = ev => {
+                const finals = [], interim = [];
+                for (let i = ev.resultIndex; i < ev.results.length; i++) {
+                    const res = ev.results[i], alts = [];
+                    for (let k = 0; k < res.length; k++) alts.push(String(res[k].transcript || '').trim());
+                    (res.isFinal ? finals : interim).push(...alts);
+                }
+                if (interim.length) { auditVoice.heard = interim[0]; auditVoiceLine(`🎤 “${escapeHtml(interim[0])}”…`); }
+                if (finals.length) handle(finals, true);
+            };
+            rec.onerror = ev => {
+                if (auditVoice.rec !== rec) return;
+                const err = ev && ev.error;
+                // 카메라와 마이크를 함께 못 쓰는 기기: 듣는 동안만 카메라를 멈추고 다시 시도
+                if (err === 'audio-capture' && !auditVoice.pausedCamera && state.inlineVideoStream) {
+                    done = true; auditVoiceEndRec(rec);
+                    stopBarcodeCameraStream(); auditVoice.pausedCamera = true;
+                    setTimeout(() => { if (auditVoice.step === step) auditVoiceListen(); }, 250);
+                    return;
+                }
+                if (err === 'not-allowed' || err === 'service-not-allowed') {
+                    done = true; auditVoiceStop();
+                    auditVoiceLine(auditVoice.auto ? '자동 듣기가 막혀 있습니다. [말로 입력]을 눌러 주세요. (마이크 허용·받아쓰기 켜기 필요)' : '마이크 사용이 막혀 있습니다. 브라우저의 마이크 허용과 휴대폰 설정의 받아쓰기를 켜 주세요.', 'warn');
+                    return;
+                }
+                if (err === 'network') { done = true; auditVoiceStop(); auditVoiceLine('음성인식은 인터넷 연결이 필요합니다.', 'warn'); }
+            };
+            rec.onend = () => {
+                if (auditVoice.rec !== rec) return;
+                if (!done && auditVoice.heard) { handle([auditVoice.heard], true); if (done) return; }
+                if (!done) { done = true; auditVoiceEndRec(rec); auditVoiceMiss('말소리가 들리지 않았습니다.'); }
+            };
+            try { rec.start(); } catch (_) {
+                auditVoice.rec = null; auditVoiceStop();
+                auditVoiceLine(auditVoice.auto ? '자동 듣기를 시작하지 못했습니다. [말로 입력]을 눌러 주세요.' : '음성 입력을 시작하지 못했습니다.', 'warn');
+                return;
+            }
+            auditVoice.timer = setTimeout(() => {
+                if (auditVoice.rec !== rec) return;
+                try { rec.stop(); } catch (_) {}
+                auditVoice.timer = setTimeout(() => { if (auditVoice.rec === rec && !done) { done = true; auditVoiceEndRec(rec); auditVoiceMiss('말소리가 들리지 않았습니다.'); } }, 1500);
+            }, 7000);
+            auditVoiceRenderUi();
+            auditVoiceLine(AUDIT_HINT[step]);
+        }
+        function auditVoiceEndRec(rec) {
+            if (auditVoice.timer) { clearTimeout(auditVoice.timer); auditVoice.timer = null; }
+            if (auditVoice.rec === rec) auditVoice.rec = null;
+            try { rec.onresult = rec.onerror = rec.onend = null; rec.abort(); } catch (_) {}
+        }
+        function auditVoiceDecide(step, alts) {
+            for (const a of alts) {
+                if (step === 'act') { const r = auditParseConfirm(a); if (r) return r; }
+                else { const n = rcvParseSpokenQty(a); if (n != null) return { n }; }
+            }
+            return null;
+        }
+        // 못 알아들으면 한 번 더 묻고, 그래도 안 되면 멈춤 (입력칸은 그대로)
+        function auditVoiceMiss(why) {
+            const step = auditVoice.step;
+            if (!step) return;
+            auditVoice.misses++;
+            if (auditVoice.misses <= 1 && auditVoiceCardOpen()) {
+                auditVoiceLine(`<span class="text-amber-800">${why} 다시 말해 주세요.</span>`);
+                auditVoiceAsk(step, '다시 말해 주세요.');
+                return;
+            }
+            auditVoiceStop();
+            auditVoiceLine(`${why} 직접 입력하거나 [말로 입력]을 눌러 주세요.`, 'warn');
+        }
+        function auditVoiceAnswer(step, r, heard) {
+            const sysIn = document.getElementById('barcode-match-sys-input');
+            const actIn = document.getElementById('barcode-match-act-input');
+            if (!sysIn || !actIn || !auditVoiceCardOpen()) { auditVoiceStop(); return; }
+            auditVoice.misses = 0;
+            if (step === 'sys') {
+                const n = Math.max(0, Math.min(99999, r.n));
+                auditVoice.sysVal = n;
+                sysIn.value = n; actIn.value = n;
+                auditVoiceLine(`🎤 “${escapeHtml(heard)}” → 전산 <b>${n}개</b>`, 'ok');
+                auditVoiceAsk('act');
+                return;
+            }
+            if (r.no) { auditVoiceAsk('actnum'); return; }
+            const act = r.yes ? auditVoice.sysVal : Math.max(0, Math.min(99999, r.n));
+            actIn.value = act;
+            auditVoiceFinish(heard, act);
+        }
+        // 다 들었으면 저장하고 촬영 대기로. 같은 상품이 카메라에 남아 있어도 다시 묻지 않음 (다른 바코드나 [촬영]은 바로)
+        function auditVoiceFinish(heard, act) {
+            const it = auditVoiceCurrentItem();
+            const code = it && it.code;
+            const sys = auditVoice.sysVal;
+            auditVoice.pausedCamera = false;   // 카메라는 저장 후 촬영 대기로 돌아가며 다시 켜짐
+            auditVoiceStop();
+            if (!code) return;
+            saveScannedMatchQuantities();
+            setBarcodeAutoIgnore(code, 0, true);
+            if (rcvSpeech.supported && rcvPromptMode() !== 'off') rcvSpeak(sys === act ? '저장했어요.' : `실재고 ${act}개, 저장했어요.`);
+            showToast(`🎤 “${heard}” → 전산 ${sys} · 실사 ${act} 저장`, 'success');
+        }
+        // 멈추기 (입력한 값은 그대로 둠)
+        function auditVoiceStop() {
+            if (auditVoice.waitTimer) { clearTimeout(auditVoice.waitTimer); auditVoice.waitTimer = null; }
+            if (auditVoice.timer) { clearTimeout(auditVoice.timer); auditVoice.timer = null; }
+            const rec = auditVoice.rec; auditVoice.rec = null;
+            if (rec) { try { rec.onresult = rec.onerror = rec.onend = null; rec.abort(); } catch (_) {} }
+            const was = Boolean(auditVoice.step);
+            if (auditVoice.busy) { auditVoice.busy = false; rcvSpeakCancel(); }
+            auditVoice.step = null;
+            if (auditVoice.pausedCamera) {
+                auditVoice.pausedCamera = false;
+                const modal = document.getElementById('modal-barcode-scanner');
+                if (modal && !modal.classList.contains('hidden') && state.barcodeScannerMode === 'workspace') {
+                    startLiveBarcodeCamera();   // (켜면서 무시 목록을 지우므로 그 뒤에 다시 설정)
+                    if (auditVoice.code) setBarcodeAutoIgnore(auditVoice.code, 0, true);
+                }
+            }
+            if (was) {
+                auditVoiceRenderUi();
+                const st = document.getElementById('barcode-status-text');
+                if (st && /재고 묻는 중/.test(st.textContent)) st.textContent = '✏️ 수량을 확인하고 [저장]을 눌러 주세요';
+            }
+        }
+        // 카드의 입력칸이나 버튼을 직접 만지면 말로 입력은 멈춤
+        (function () {
+            const stopIfCard = e => {
+                if (!auditVoiceActive()) return;
+                const t = e.target;
+                if (!t || !t.closest) return;
+                if (t.closest('#barcode-match-result') && !t.closest('#audit-voice-box')) auditVoiceStop();
+            };
+            document.addEventListener('pointerdown', stopIfCard, true);
+            document.addEventListener('focusin', stopIfCard, true);
+            // 아이폰은 사용자가 누른 순간에 한 번 말해 둬야 그 뒤 자동 안내가 나옴
+            const unlock = () => { try { rcvSpeakUnlock(); } catch (_) {} if (rcvSpeech.unlocked) { document.removeEventListener('touchend', unlock, true); document.removeEventListener('click', unlock, true); } };
+            document.addEventListener('touchend', unlock, true);
+            document.addEventListener('click', unlock, true);
+        })();
+
         function saveScannedMatchQuantities() {
+            auditVoiceStop();
             const pending = state.matchedBarcodeItem;
             if (!pending) return;
             const item = (state.activeAudit && state.activeAudit.items.find(i => i.code === pending.code)) || pending;
