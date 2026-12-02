@@ -1769,10 +1769,6 @@
                 </div>
             </div>
 
-            <button id="barcode-shot-btn" type="button" onclick="captureBarcodeShot()" style="touch-action: manipulation;" class="w-full h-12 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 press-effect md-keep-shape">
-                <span class="msr msr-24" aria-hidden="true">photo_camera</span><span data-label>바코드 촬영</span>
-            </button>
-
             <div class="flex items-center gap-2">
                 <input id="barcode-manual-input" type="text" inputmode="numeric" onkeydown="if(event.key==='Enter') lookupBarcodeManual()" placeholder="바코드 번호 입력 (예: 88011851)" class="flex-1 h-11 px-3.5 rounded-xl border border-slate-300 text-sm font-mono font-extrabold text-slate-900 focus:outline-none focus:border-blue-500">
                 <button type="button" onclick="lookupBarcodeManual()" class="h-11 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shrink-0 press-effect">
@@ -2171,6 +2167,11 @@
             return `${num.toLocaleString('ko-KR')}원`;
         }
 
+        // 상품명다운지: 숫자·단위(500ml, 72g, 12입…)를 빼고 한글 2자 이상 또는 영문 3자 이상
+        function plausibleProductName(name) {
+            const t = String(name || '').replace(/\d+(?:\.\d+)?\s*(?:ml|l|g|kg|mg|입|개|매|p|ea|구|롤|봉|캔|병|번들)?/gi, '').replace(/[^가-힣A-Za-z]/g, '');
+            return /[가-힣].*[가-힣]/.test(t) || /[A-Za-z]{3,}/.test(t);
+        }
         function isPlaceholderItemName(name) {
             const clean = String(name || '').trim();
             return !clean || clean.startsWith('미입력 상품 (');
@@ -6302,15 +6303,19 @@
             if (el) el.textContent = BARCODE_READY_TEXT;
         }
         // code를 자동 인식에서 잠시(ms) 또는 다른 바코드를 볼 때까지(sticky) 무시
+        // sticky라도 그 바코드가 카메라에서 3초 넘게 안 보였다가 다시 보이면 = 상품을 치웠다 다시 비춘 것 → 다시 셈
+        const BARCODE_AWAY_MS = 3000;
         function setBarcodeAutoIgnore(code, ms = 0, sticky = false) {
-            state.barcodeAutoIgnore = code ? { code: normalizeBarcodeString(code), until: Date.now() + (ms || 0), sticky: Boolean(sticky) } : null;
+            state.barcodeAutoIgnore = code ? { code: normalizeBarcodeString(code), until: Date.now() + (ms || 0), sticky: Boolean(sticky), seen: Date.now() } : null;
         }
         function isBarcodeAutoIgnored(code) {
             const g = state.barcodeAutoIgnore;
             if (!g) return false;
             const c = normalizeBarcodeString(code);
             if (c !== g.code && c.replace(/^0+/, '') !== g.code.replace(/^0+/, '')) { state.barcodeAutoIgnore = null; return false; }
-            if (g.sticky || Date.now() < g.until) return true;
+            const now = Date.now();
+            if (g.sticky && g.seen && now - g.seen > BARCODE_AWAY_MS) { state.barcodeAutoIgnore = null; return false; }
+            if (g.sticky || now < g.until) { g.seen = now; return true; }
             state.barcodeAutoIgnore = null;
             return false;
         }
@@ -6434,6 +6439,7 @@
 
         function startRealtimeBarcodeDetectionLoop() {
             if (state.barcodeScanTimer) clearInterval(state.barcodeScanTimer);
+            if (state.barcodeAutoIgnore) state.barcodeAutoIgnore.seen = Date.now();
             const canvas = document.getElementById('barcode-capture-canvas');
             const canvasCtx = canvas.getContext('2d', { willReadFrequently: true });
             const video = document.getElementById('barcode-hidden-video');
@@ -7677,6 +7683,7 @@
                 const code = normalizeBarcodeString(it.code);
                 const name = String(it.name || '').trim();
                 if (!PRODUCT_CODE_RE.test(code) || isPlaceholderItemName(name)) return;
+                if (!plausibleProductName(name)) return;
                 byCode.set(code, { code, name: name.slice(0, 100), ...cleanMasterPrice(it) });
             });
             const list = [...byCode.values()].slice(0, 5000);
@@ -7693,6 +7700,8 @@
                 ...i, createdBy: uid, createdStoreId: cloud.storeId, createdAt: now, updatedBy: uid, updatedAt: now
             }));
             const toPrice = list.filter(i => { const e = existing.get(i.code); return e && !e.hasPrice && i.hasPrice; }).slice(0, 300);
+            // 공용 DB 이름이 "ml"처럼 잘못 들어간 상품은 확인된 이름으로 고침 (처음 등록한 사람·관리자만 허용됨, 안 되면 조용히 넘어감)
+            const toRename = list.filter(i => { const e = existing.get(i.code); return e && e.name !== i.name && !plausibleProductName(e.name); }).slice(0, 300);
             list.forEach(i => { if (existing.has(i.code)) out.known.push(i.code); });
 
             for (let i = 0; i < toCreate.length; i += 400) {
@@ -7717,6 +7726,11 @@
                     .then(() => masterCacheSet(i.code, { ...existing.get(i.code), price: i.price, hasPrice: true }))
             ));
             out.priced = priceRes.filter(r => r.status === 'fulfilled').length;
+            const renameRes = await Promise.allSettled(toRename.map(i =>
+                cloudFns.updateDoc(productRef(i.code), { name: i.name, updatedBy: uid, updatedAt: now })
+                    .then(() => masterCacheSet(i.code, { ...existing.get(i.code), name: i.name }))
+            ));
+            out.renamed = renameRes.filter(r => r.status === 'fulfilled').length;
             if (!silent && (out.created > 0 || out.priced > 0)) {
                 const parts = [];
                 if (out.created) parts.push(`새 상품 ${out.created}종`);
@@ -8587,6 +8601,11 @@
             const isMoney = s => /^\d{1,3}([,.]\d{3})+$/.test(s);
 
             // 칸 테두리가 글자로 읽힌 것(|, [, ] 등)과 앞뒤 공백 정리
+            // 상품명다운지: 숫자·단위(500ml, 72g, 12입…)를 빼고 한글 2자 이상 또는 영문 3자 이상
+            function looksLikeName(s) {
+                const t = String(s || '').replace(/\d+(?:\.\d+)?\s*(?:ml|l|g|kg|mg|입|개|매|p|ea|구|롤|봉|캔|병|번들)?/gi, '').replace(/[^가-힣A-Za-z]/g, '');
+                return /[가-힣].*[가-힣]/.test(t) || /[A-Za-z]{3,}/.test(t);
+            }
             function cleanName(s) {
                 return String(s || '').replace(/([가-힣])[.·,'`](?=[가-힣])/g, '$1').replace(/^[\s|\[\]Iㅣl!]+(?=\S)/, '').replace(/[\s|\[\]ㅣ!]+$/, '').replace(/\s*\)\s*/, ')').replace(/\s{2,}/g, ' ').trim().slice(0, 60);
             }
@@ -8703,8 +8722,9 @@
                     // 상품명: 코드 오른쪽부터 첫 숫자 칸 앞까지
                     const nameToks = [];
                     for (const t of same) { if (t.k !== 'name') break; nameToks.push(t); }
-                    const ocrName = cleanName(nameToks.map(t => t.raw).join(' '));
-                    const nameScore = nameToks.length ? Math.min(...nameToks.map(t => t.m == null ? t.s : t.m)) : 0;
+                    const ocrName0 = cleanName(nameToks.map(t => t.raw).join(' '));
+                    const ocrName = looksLikeName(ocrName0) ? ocrName0 : '';   // "ml"처럼 이름 조각만 읽힌 경우는 버림
+                    const nameScore = ocrName && nameToks.length ? Math.min(...nameToks.map(t => t.m == null ? t.s : t.m)) : 0;
                     const leftTok = toks.filter(t => t !== ct && /^\d{1,4}$/.test(t.t) && Math.abs(t.cy - ct.cy) < 0.6 * H && t.r < ct.l + 0.3 * H && t.r > ct.l - 3 * H).sort((x, y) => y.r - x.r)[0];
                     return {
                         code: ct.t,
@@ -8734,7 +8754,7 @@
                 const firstRowY = rows.length ? rows[0].cy : Infinity;
                 const head = toks.filter(t => t.cy < firstRowY);
                 const slipBarcode = (head.find(t => /^\d{16,22}$/.test(t.t)) || {}).t || '';
-                const slipNo = (head.find(t => /^\d{10,12}$/.test(t.t)) || {}).t || '';
+                const slipNo = (head.find(t => /^\d{11,12}$/.test(t.t)) || {}).t || '';   // 10자리는 사업자번호라 뺌
                 const dates = head.filter(t => /^20\d{2}-\d{2}-\d{2}$/.test(t.t)).sort((x, y) => x.cx - y.cx).map(t => t.t);
                 // 바닥글: 합계와 페이지
                 const foot = toks.filter(t => t.cy > lastRowY + 2 * H);
@@ -9151,13 +9171,13 @@
             const want = new Set(codes);
             (state.categories || []).forEach(c => (c.items || []).forEach(it => {
                 const code = normalizeBarcodeString(it && it.code);
-                if (want.has(code) && !out.has(code) && !isPlaceholderItemName(String(it.name || '').trim())) out.set(code, String(it.name).trim());
+                if (want.has(code) && !out.has(code) && !isPlaceholderItemName(String(it.name || '').trim()) && plausibleProductName(it.name)) out.set(code, String(it.name).trim());
             }));
-            const need = [...want].filter(c => !out.has(c) && PRODUCT_CODE_RE.test(c));
+            const need = [...want].filter(c => !out.has(c) && PRODUCT_CODE_RE.test(c));   // 매장 이름이 이상하면(예: "ml") 공용 DB에서 다시 찾음
             if (need.length && productMasterReady()) {
                 try {
                     const m = await fetchMasterProductsBulk(need);
-                    m.forEach((v, k) => { if (v && v.name && !isPlaceholderItemName(v.name)) out.set(k, v.name); });
+                    m.forEach((v, k) => { if (v && v.name && !isPlaceholderItemName(v.name) && plausibleProductName(v.name)) out.set(k, v.name); });
                 } catch (err) { console.warn('[입고] 상품명 조회 실패', err); }
             }
             return out;
@@ -9918,8 +9938,9 @@
                     if (!PRODUCT_CODE_RE.test(code) || !(Number(r.qty) > 0)) return;
                     const cur = map.get(code) || { code, name: '', nameSrc: '', nameScore: 0, expectedQty: 0, price: 0, slipRefs: [], order: ++order };
                     cur.expectedQty += Math.min(9999, Number(r.qty) || 0);
-                    if (r.name && (!cur.name || (cur.nameSrc === 'ocr' && r.nameSrc !== 'ocr') || (cur.nameSrc === 'ocr' && r.nameSrc === 'ocr' && Number(r.nameScore) > cur.nameScore))) {
-                        cur.name = String(r.name).slice(0, 100); cur.nameSrc = r.nameSrc || ''; cur.nameScore = Number(r.nameScore) || 0;
+                    const rScore = r.ok ? 1 : (Number(r.nameScore) || 0);
+                    if (r.name && (!cur.name || (cur.nameSrc === 'ocr' && r.nameSrc !== 'ocr') || (cur.nameSrc === 'ocr' && r.nameSrc === 'ocr' && rScore > cur.nameScore))) {
+                        cur.name = String(r.name).slice(0, 100); cur.nameSrc = r.nameSrc || ''; cur.nameScore = rScore;
                     }
                     if (!cur.price && Number(r.price) > 0) cur.price = Math.round(Number(r.price));
                     if (!cur.slipRefs.includes(ref) && cur.slipRefs.length < 40) cur.slipRefs.push(ref);
