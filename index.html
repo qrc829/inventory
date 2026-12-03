@@ -9342,6 +9342,7 @@
             } else {
                 rcv.lastPack = null;
                 rcvRenderUnknown(code);
+                rcvTryCommonPack(code);   // 공용 DB 박스 연결이 있으면 바로 적용
             }
             if (manualInput && !fromScan) manualInput.value = '';
             restart();
@@ -10143,18 +10144,56 @@
         // ==========================================
         const rcvPackUi = { box: '', sel: null, list: [], undo: null, apply: false, timer: null };
         function rcvPacks() { const p = cloud.store && cloud.store.packs; return p && typeof p === 'object' ? p : {}; }
+        // 공용 DB 박스 연결(productPacks/{박스}) — 매장에 연결이 없을 때 사용. box → { pack|null, at }
+        const rcvCommonPacks = new Map();
         function rcvPackFor(code) {
             const box = normalizeBarcodeString(code);
             const p = rcvPacks()[box];
-            if (!p || !p.unit || !(Number(p.qty) > 0)) return null;
-            return { box, unit: normalizeBarcodeString(p.unit), qty: Math.min(9999, Math.floor(Number(p.qty))), name: String(p.name || '') };
+            if (p && p.unit && Number(p.qty) > 0) return { box, unit: normalizeBarcodeString(p.unit), qty: Math.min(9999, Math.floor(Number(p.qty))), name: String(p.name || '') };
+            const c = rcvCommonPacks.get(box);
+            return c && c.pack ? { ...c.pack } : null;
+        }
+        async function rcvFetchCommonPack(code) {
+            const box = normalizeBarcodeString(code);
+            if (!PRODUCT_CODE_RE.test(box) || typeof productMasterReady === 'function' && !productMasterReady()) return null;
+            const hit = rcvCommonPacks.get(box);
+            if (hit && Date.now() - hit.at < (hit.pack ? 10 * 60 * 1000 : 60 * 1000)) return hit.pack;
+            let pack = null;
+            try {
+                const snap = await cloudFns.getDoc(cloudFns.doc(cloudDb, 'productPacks', box));
+                const d = snap.exists() ? snap.data() : null;
+                if (d && PRODUCT_CODE_RE.test(String(d.unit || '')) && Number(d.qty) > 0 && d.unit !== box)
+                    pack = { box, unit: normalizeBarcodeString(d.unit), qty: Math.min(9999, Math.floor(Number(d.qty))), name: String(d.name || ''), common: true };
+            } catch (_) { return null; }   // 보안 규칙을 아직 게시하지 않은 경우 등: 조용히 넘어감
+            rcvCommonPacks.set(box, { pack, at: Date.now() });
+            return pack;
+        }
+        // 스캔한 바코드가 전표에도, 매장 박스 연결에도 없으면 공용 DB에서 박스 연결을 찾아 바로 적용
+        async function rcvTryCommonPack(code) {
+            const pack = await rcvFetchCommonPack(code);
+            if (!pack || !rcvScannerOpenForReceiving() || normalizeBarcodeString(rcv.lastScan.code) !== pack.box || !rcvEditable()) return;
+            if (document.getElementById('modal-pack-link').classList.contains('hidden') === false) return;
+            rcvPackApply(pack, null);
+        }
+        // 매장에서 연결하면 공용 DB에도 쌓음 (이미 있으면 그대로)
+        async function rcvShareCommonPack(box, entry) {
+            try {
+                const ref = cloudFns.doc(cloudDb, 'productPacks', box);
+                const snap = await cloudFns.getDoc(ref);
+                if (snap.exists()) return false;
+                const now = Date.now(), uid = myUid();
+                const doc = { box, unit: entry.unit, qty: entry.qty, name: String(entry.name || '').slice(0, 100), createdBy: uid, createdStoreId: cloud.storeId, createdAt: now, updatedBy: uid, updatedAt: now };
+                await cloudFns.setDoc(ref, doc);
+                rcvCommonPacks.set(box, { pack: { box, unit: doc.unit, qty: doc.qty, name: doc.name, common: true }, at: now });
+                return true;
+            } catch (_) { return false; }
         }
         function rcvPackNoteFor(it) {
             const lp = rcv.lastPack;
             if (!lp || !it || lp.unit !== it.code || Date.now() - lp.at > 10 * 60 * 1000) return '';
             return `<div class="flex items-center gap-2 rounded-xl bg-white border border-amber-300 px-2.5 py-1.5">
                     <span class="msr msr-20 text-amber-700" aria-hidden="true">package_2</span>
-                    <p class="flex-1 min-w-0 text-[11px] font-extrabold text-slate-800">박스 바코드 · 1박스 = ${lp.qty}개 → <span class="text-amber-800">+${lp.qty}</span></p>
+                    <p class="flex-1 min-w-0 text-[11px] font-extrabold text-slate-800">박스 바코드${lp.common ? ' (공용 DB)' : ''} · 1박스 = ${lp.qty}개 → <span class="text-amber-800">+${lp.qty}</span></p>
                     <button type="button" onclick="rcvOpenPackLink('${escapeHtml(lp.box)}', true)" class="h-8 px-2.5 rounded-lg border border-slate-300 bg-white text-[11px] font-extrabold text-slate-700 press-effect md-keep-shape border-solid">바꾸기</button>
                 </div>`;
         }
@@ -10194,7 +10233,7 @@
             if (!unitIt) { rcv.lastPack = null; rcvRenderPackMissing(pack); return; }
             const got = (Number(unitIt.checkedQty) || 0) - undoSame + pack.qty;
             rcvAdjust(unitIt.code, pack.qty - undoSame);
-            rcv.lastPack = { box: pack.box, unit: unitIt.code, qty: pack.qty, at: Date.now() };
+            rcv.lastPack = { box: pack.box, unit: unitIt.code, qty: pack.qty, at: Date.now(), common: Boolean(pack.common) };
             rcvRenderScanBox(unitIt, got, '');
         }
         function rcvScannerOpenForReceiving() {
@@ -10218,7 +10257,7 @@
             document.getElementById('pack-box-code').textContent = box;
             document.getElementById('pack-qty').value = cur ? cur.qty : '';
             document.getElementById('pack-search').value = '';
-            document.getElementById('btn-pack-unlink').classList.toggle('hidden', !cur);
+            document.getElementById('btn-pack-unlink').classList.toggle('hidden', !cur || Boolean(cur.common));   // 공용 DB 연결은 관리자 페이지에서 지움
             document.getElementById('pack-title').textContent = cur ? '박스 바코드 연결 바꾸기' : '박스 바코드 연결';
             rcvPackRender();
             openModal('modal-pack-link');
@@ -10314,6 +10353,7 @@
                 const entry = { unit: sel.code, qty, name: String(name || '').slice(0, 60), byName: rcvMyName(), at: Date.now() };
                 await cloudFns.updateDoc(storeRef(), { [`packs.${box}`]: entry });
                 if (cloud.store) cloud.store.packs = { ...rcvPacks(), [box]: entry };
+                rcvShareCommonPack(box, entry);
             } catch (err) {
                 reportCloudSyncError(err, '박스 바코드 연결');
                 return;
