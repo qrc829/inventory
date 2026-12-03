@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.04-5';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.04-6';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -1927,7 +1927,7 @@
                             <label class="block text-[11px] font-bold text-slate-600 mb-1">전산재고</label>
                             <div class="flex items-center gap-1">
                                 <button type="button" onclick="adjustScannedMatchSystemQty(-1)" class="w-9 h-10 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 font-extrabold text-base flex items-center justify-center press-effect">−</button>
-                                <input id="barcode-match-sys-input" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0" oninput="onScannedMatchSystemInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveScannedMatchQuantities();}" class="qty-input flex-1 min-w-0 h-10 rounded-xl bg-white border border-slate-200 text-center text-sm font-extrabold text-slate-900">
+                                <input id="barcode-match-sys-input" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0" oninput="onScannedMatchSystemInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();auditSaveByHand();}" class="qty-input flex-1 min-w-0 h-10 rounded-xl bg-white border border-slate-200 text-center text-sm font-extrabold text-slate-900">
                                 <button type="button" onclick="adjustScannedMatchSystemQty(1)" class="w-9 h-10 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 font-extrabold text-base flex items-center justify-center press-effect">+</button>
                             </div>
                         </div>
@@ -1935,12 +1935,12 @@
                             <label class="block text-[11px] font-bold text-blue-600 mb-1">실사재고</label>
                             <div class="flex items-center gap-1">
                                 <button type="button" onclick="adjustScannedMatchActualQty(-1)" class="w-9 h-10 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 font-extrabold text-base flex items-center justify-center press-effect">−</button>
-                                <input id="barcode-match-act-input" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0" onkeydown="if(event.key==='Enter'){event.preventDefault();saveScannedMatchQuantities();}" class="qty-input flex-1 min-w-0 h-10 rounded-xl bg-white border-2 border-blue-300 text-center text-sm font-extrabold text-blue-600">
+                                <input id="barcode-match-act-input" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0" onkeydown="if(event.key==='Enter'){event.preventDefault();auditSaveByHand();}" class="qty-input flex-1 min-w-0 h-10 rounded-xl bg-white border-2 border-blue-300 text-center text-sm font-extrabold text-blue-600">
                                 <button type="button" onclick="adjustScannedMatchActualQty(1)" class="w-9 h-10 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-base flex items-center justify-center press-effect">+</button>
                             </div>
                         </div>
                     </div>
-                    <button type="button" onclick="saveScannedMatchQuantities()" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-base font-extrabold press-effect">
+                    <button type="button" id="btn-barcode-match-save" onclick="auditSaveByHand()" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-base font-extrabold press-effect">
                         저장
                     </button>
                 </div>
@@ -7451,6 +7451,17 @@
             backToBarcodeShotReady();
         }
 
+        // [저장] 버튼·키보드 [완료]로 저장 → "저장했어요" 소리로 알려 줌 (음성 안내 끔이면 조용히)
+        function auditSaveByHand() {
+            rcvSpeakUnlock();
+            const it = state.matchedBarcodeItem;
+            if (!it) return;
+            const val = id => Math.max(0, parseInt((document.getElementById(id) || {}).value, 10) || 0);
+            const sys = val('barcode-match-sys-input'), act = val('barcode-match-act-input');
+            saveScannedMatchQuantities();
+            if (rcvSpeech.supported && rcvPromptMode() !== 'off')
+                rcvSpeak(rcvPromptMode() === 'long' ? `전산재고 ${sys}개, 실재고 ${act}개, 저장했어요.` : '저장했어요.');
+        }
         function registerScannedNewBarcode() {
             const code = document.getElementById('barcode-unreg-code').textContent.trim();
             if (state.barcodeScannerMode === 'manage-new') {
@@ -11389,7 +11400,7 @@
                 if (typeof auditVoiceActive === 'function' && auditVoiceActive()) return;
                 if (!state.matchedBarcodeItem || !state.matchEdited) return;
                 if (Date.now() - (state.matchTouchAt || 0) < 800) return;        // 카드 버튼을 누른 경우
-                saveScannedMatchQuantities();                                   // 키보드 [완료] = 입력 끝 → 저장하고 다음 스캔
+                auditSaveByHand();                                              // 키보드 [완료] = 입력 끝 → 저장하고 다음 스캔 (저장했어요 안내)
             }, 350);
         }, true);
 
