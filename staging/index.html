@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.04-7';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.04-8';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -1934,9 +1934,9 @@
                         <div>
                             <label class="block text-[11px] font-bold text-blue-600 mb-1">실사재고</label>
                             <div class="flex items-center gap-1">
-                                <button type="button" onclick="adjustScannedMatchActualQty(-1)" class="w-9 h-10 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 font-extrabold text-base flex items-center justify-center press-effect">−</button>
+                                <button type="button" onclick="adjustScannedMatchActualQty(-10)" aria-label="실재고 10개 빼기" class="w-11 h-10 shrink-0 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-800 font-extrabold text-sm flex items-center justify-center press-effect">−10</button>
                                 <input id="barcode-match-act-input" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0" onkeydown="if(event.key==='Enter'){event.preventDefault();auditSaveByHand();}" class="qty-input flex-1 min-w-0 h-10 rounded-xl bg-white border-2 border-blue-300 text-center text-sm font-extrabold text-blue-600">
-                                <button type="button" onclick="adjustScannedMatchActualQty(1)" class="w-9 h-10 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-base flex items-center justify-center press-effect">+</button>
+                                <button type="button" onclick="adjustScannedMatchActualQty(10)" aria-label="실재고 10개 더하기" class="w-11 h-10 shrink-0 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm flex items-center justify-center press-effect">+10</button>
                             </div>
                         </div>
                     </div>
