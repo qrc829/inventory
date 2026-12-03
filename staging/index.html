@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.04-10';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.04-11';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -6600,6 +6600,102 @@
             }
             return '';
         }
+        // 카메라에 초점 다시 맞추기 요청 (지원하는 폰만 · 아이폰 사파리는 자동 초점에 맡김)
+        function requestBarcodeRefocus() {
+            try {
+                const track = state.inlineVideoStream && state.inlineVideoStream.getVideoTracks()[0];
+                if (!track || !track.applyConstraints || !track.getCapabilities) return;
+                const caps = track.getCapabilities() || {};
+                const modes = Array.isArray(caps.focusMode) ? caps.focusMode : [];
+                const adv = {};
+                if (modes.includes('single-shot')) adv.focusMode = 'single-shot';
+                else if (modes.includes('continuous')) adv.focusMode = 'continuous';
+                if ('pointsOfInterest' in caps) adv.pointsOfInterest = [{ x: 0.5, y: 0.5 }];
+                if (Object.keys(adv).length) track.applyConstraints({ advanced: [adv] }).catch(() => {});
+            } catch (_) {}
+        }
+        // 초록 상자 부분의 선명도 (막대 경계가 또렷할수록 큼)
+        function barcodeFrameSharpness(video, small, sctx) {
+            const W = video.videoWidth, H = video.videoHeight;
+            const cw = Math.floor(W * 0.82), ch = Math.floor(H * 0.46);
+            sctx.drawImage(video, Math.floor((W - cw) / 2), Math.floor((H - ch) / 2), cw, ch, 0, 0, small.width, small.height);
+            const d = sctx.getImageData(0, 0, small.width, small.height).data;
+            const w = small.width, h = small.height;
+            let sum = 0, n = 0;
+            for (let y = 0; y < h; y += 2) {
+                let prev = -1;
+                for (let x = 0; x < w; x++) {
+                    const i = (y * w + x) * 4;
+                    const g = (d[i] * 3 + d[i + 1] * 6 + d[i + 2]) / 10;
+                    if (prev >= 0) { const df = g - prev; sum += df * df; n++; }
+                    prev = g;
+                }
+            }
+            return n ? sum / n : 0;
+        }
+        // 빠른 확인용 (초록 상자 부분만 · 한두 번만 시도) — 못 읽으면 바로 초점 맞추기로 넘어감
+        async function decodeBarcodeQuick(src) {
+            const W = src.width, H = src.height;
+            if (!W || !H) return '';
+            let code = await decodeCanvasWithNative(createNativeBarcodeDetector(), src);
+            if (code) return code;
+            const Z = await ensureZXingLoaded().catch(() => null);
+            if (!Z) return '';
+            const reader = createZXingDecoder(Z);
+            const cw = Math.floor(W * 0.82), ch = Math.floor(H * 0.46);
+            const cx = Math.floor((W - cw) / 2), cy = Math.floor((H - ch) / 2);
+            for (const [sx, sy, sw, sh, m] of [[cx, cy, cw, ch, 1600], [0, 0, W, H, 1100]]) {
+                const k = Math.min(1, m / Math.max(sw, sh));
+                const c = document.createElement('canvas');
+                c.width = Math.max(1, Math.round(sw * k)); c.height = Math.max(1, Math.round(sh * k));
+                c.getContext('2d', { willReadFrequently: true }).drawImage(src, sx, sy, sw, sh, 0, 0, c.width, c.height);
+                try { code = decodeCanvasWithZXing(Z, reader, c); } finally { releaseCanvas(c); }
+                if (code) return code;
+            }
+            return '';
+        }
+        async function focusAndCaptureBarcode(video, statusEl) {
+            const label = document.querySelector('#barcode-shot-btn [data-label]');
+            const grab = (into) => {
+                const c = into || document.createElement('canvas');
+                if (c.width !== video.videoWidth || c.height !== video.videoHeight) { c.width = video.videoWidth; c.height = video.videoHeight; }
+                c.getContext('2d', { willReadFrequently: true }).drawImage(video, 0, 0, c.width, c.height);
+                return c;
+            };
+            const camOk = () => video.readyState >= 2 && video.videoWidth > 0 && !document.getElementById('modal-barcode-scanner').classList.contains('hidden');
+            crashGuard.shots++;
+            // 1) 지금 화면이 또렷하면 바로 읽음
+            flashBarcodeShot();
+            if (statusEl) statusEl.textContent = '🔍 찍은 화면에서 바코드 찾는 중...';
+            let frame = grab();
+            let code = '';
+            try { code = await decodeBarcodeQuick(frame); } catch (_) {}
+            if (code || !camOk()) { releaseCanvas(frame); return code; }
+            // 2) 초점 맞추기: 약 1초 동안 화면을 보며 가장 선명한 장면을 골라 다시 읽음
+            requestBarcodeRefocus();
+            if (label) label.textContent = '초점 맞추는 중…';
+            if (statusEl) statusEl.textContent = '🎯 초점 맞추는 중… 그대로 들고 계세요';
+            const small = document.createElement('canvas');
+            small.width = 320; small.height = Math.max(40, Math.round(320 * (video.videoHeight * 0.46) / (video.videoWidth * 0.82)));
+            const sctx = small.getContext('2d', { willReadFrequently: true });
+            let best = -1, flat = 0;
+            const t0 = Date.now();
+            try {
+                while (Date.now() - t0 < 1300 && camOk()) {
+                    await new Promise(r => setTimeout(r, 110));
+                    if (!camOk()) break;
+                    const s = barcodeFrameSharpness(video, small, sctx);
+                    if (s > best * 1.03) { best = s; grab(frame); flat = 0; }
+                    else if (++flat >= 3 && Date.now() - t0 >= 500) break;   // 더 또렷해지지 않으면 그만
+                }
+            } finally { releaseCanvas(small); }
+            if (!camOk()) { releaseCanvas(frame); return ''; }
+            flashBarcodeShot();
+            if (label) label.textContent = '찾는 중…';
+            if (statusEl) statusEl.textContent = '🔍 가장 또렷한 장면에서 바코드 찾는 중...';
+            try { code = await decodeBarcodeStill(frame); } catch (_) {} finally { releaseCanvas(frame); }
+            return code;
+        }
         async function captureBarcodeShot() {
             scanSoundUnlock();
             if (state.barcodeShotBusy || barcodeShotCoolingDown()) return;
@@ -6615,17 +6711,8 @@
             setBarcodeShotBusy(true);
             const hadLoop = Boolean(state.barcodeScanTimer);
             if (state.barcodeScanTimer) { clearInterval(state.barcodeScanTimer); state.barcodeScanTimer = null; }
-            flashBarcodeShot();
-            if (statusEl) statusEl.textContent = '🔍 찍은 화면에서 바코드 찾는 중...';
             let code = '';
-            try {
-                const frame = document.createElement('canvas');
-                frame.width = video.videoWidth;
-                frame.height = video.videoHeight;
-                frame.getContext('2d', { willReadFrequently: true }).drawImage(video, 0, 0, frame.width, frame.height);
-                crashGuard.shots++;
-                try { code = await decodeBarcodeStill(frame); } finally { releaseCanvas(frame); }
-            } catch (_) {}
+            try { code = await focusAndCaptureBarcode(video, statusEl); } catch (_) {}
             const stillOpen = !document.getElementById('modal-barcode-scanner').classList.contains('hidden');
             state.barcodeShotBusy = false;
             setBarcodeShotBusy(false);
@@ -6640,7 +6727,7 @@
                 processScannedOrEnteredCode(code, true);
             } else {
                 playScanMissFeedback();
-                if (statusEl) statusEl.textContent = '⚠️ 바코드를 못 찾음 — 15~20cm 떨어져 다시 [촬영]';
+                if (statusEl) statusEl.textContent = '⚠️ 초점이 안 맞아 못 읽었어요 — 15~20cm 떨어져 흔들리지 않게 다시 [촬영]';
                 if (hadLoop && !state.barcodeScanTimer && state.inlineVideoStream && state.inlineVideoStream.active) startRealtimeBarcodeDetectionLoop();
             }
         }
