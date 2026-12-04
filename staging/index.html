@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.05-1';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.05-2';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -10644,7 +10644,9 @@
                     <button type="button" onclick="rcvVoiceAutoToggle('${code}')" class="${chip(auto)}" aria-label="스캔 후 자동으로 듣기">자동 듣기 ${auto ? '켜짐' : '꺼짐'}</button>
                     ${auto && rcvSpeech.supported ? `<button type="button" onclick="rcvPromptCycle('${code}')" class="${chip(pm !== 'off')}" aria-label="스캔 후 음성 안내 바꾸기">음성 안내: ${RCV_PROMPT_LABEL[pm]}</button>` : ''}
                 </div>
-                <p id="rcv-voice-line" class="text-[11px] font-bold text-slate-600 min-h-[1rem]">${voiceHtml || (listening ? '🎤 수량을 말해 주세요 (예: “열두 개”, “12”)' : '총 몇 개인지 말하면 그 수량으로 입력됩니다.')}</p>` : '';
+                <p id="rcv-voice-line" class="text-[11px] font-bold text-slate-600 min-h-[1rem]">${voiceHtml || (exp > 0 && !rcvVoice.countOnly
+                    ? (listening ? `🎤 맞으면 “네”, 다르면 수량을 말해 주세요 (전표 ${exp}개)` : `전표 ${exp}개가 맞으면 “네”, 다르면 총 몇 개인지 말해 주세요.`)
+                    : (listening ? '🎤 수량을 말해 주세요 (예: “열두 개”, “12”)' : '총 몇 개인지 말하면 그 수량으로 입력됩니다.'))}</p>` : '';
             rcvPageOpen(it, got);
             const msgTone = got === exp ? 'text-emerald-700' : got > exp ? 'text-indigo-700' : 'text-blue-700';
             box.className = `rounded-2xl border-2 ${tone} p-3.5 flex flex-col gap-2.5`;
@@ -10751,6 +10753,8 @@
         }
         function rcvPromptText(it, mode) {
             const name = rcvSpokenName(it && it.name) || '이 상품';
+            const exp = Number(it && it.expectedQty) || 0;
+            if (exp > 0) return mode === 'long' ? `${name}, 전표 수량은 ${exp}개입니다. 입고 수량이 ${exp}개 맞습니까?` : `${name}, ${exp}개 맞습니까?`;
             return mode === 'long' ? `${name}, 입고 수량을 말해 주세요.` : `${name}, 몇 개예요?`;
         }
         // 아이폰은 사용자가 누른 순간에 한 번 말해 둬야 그 뒤 자동 안내가 나옴
@@ -10788,7 +10792,7 @@
             const mode = rcvPromptMode();
             if (!rcvSpeech.supported || mode === 'off') return false;
             const text = rcvPromptText(it, mode);
-            Object.assign(rcvVoice, { prompting: true, code: it.code, target: 'scan' });
+            Object.assign(rcvVoice, { prompting: true, code: it.code, target: 'scan', countOnly: false });
             rcvVoiceRefreshUi();
             rcvVoiceLine(`🔈 “${escapeHtml(text)}”`);
             rcvSpeak(text, () => { rcvVoice.prompting = false; then(); rcvScheduleReady(); });
@@ -10851,7 +10855,8 @@
             const target = opts.target === 'detail' ? 'detail' : 'scan';
             const it = target === 'scan' ? rcvFindItem(code) : null;
             if (target === 'scan' && !it) return;
-            Object.assign(rcvVoice, { target, code: it ? it.code : null, heard: '', done: false, retried: Boolean(opts.retry) });
+            Object.assign(rcvVoice, { target, code: it ? it.code : null, heard: '', done: false, retried: Boolean(opts.retry), countOnly: Boolean(opts.countOnly) });
+            const askExp = target === 'scan' && !opts.countOnly ? (Number(it.expectedQty) || 0) : 0;
             let rec;
             try {
                 rec = new SR();
@@ -10863,14 +10868,28 @@
             rcvVoice.rec = rec;
             const finish = (alts, isFinal) => {
                 if (rcvVoice.done || rcvVoice.rec !== rec) return;
-                const n = alts.map(rcvParseSpokenQty).find(v => v != null);
+                let n = null, yes = false, no = false;
+                if (askExp > 0) {
+                    for (const a of alts) {
+                        const r = auditParseConfirm(a);
+                        if (!r) continue;
+                        if (r.yes) { yes = true; n = askExp; } else if (r.no) no = true; else n = r.n;
+                        break;
+                    }
+                } else n = alts.map(rcvParseSpokenQty).find(v => v != null);
+                if (no) {
+                    rcvVoice.done = true;
+                    rcvVoiceStop();
+                    rcvVoiceAskCount(it, alts[0] || '아니요');
+                    return;
+                }
                 if (n == null) {
-                    if (isFinal) rcvVoiceLine(`<span class="text-amber-800">“${escapeHtml(alts[0] || '')}” — 숫자를 못 알아들었습니다. 다시 말해 주세요.</span>`);
+                    if (isFinal) rcvVoiceLine(`<span class="text-amber-800">“${escapeHtml(alts[0] || '')}” — ${askExp > 0 ? '못 알아들었습니다. “네” 또는 수량으로' : '숫자를 못 알아들었습니다.'} 다시 말해 주세요.</span>`);
                     return;
                 }
                 rcvVoice.done = true;
                 rcvVoiceStop();
-                rcvVoiceApply(n, alts[0] || String(n));
+                rcvVoiceApply(n, alts[0] || String(n), { yes });
             };
             rec.onresult = ev => {
                 const finals = [], interim = [];
@@ -10926,9 +10945,21 @@
                 rcvVoice.timer = setTimeout(() => { if (rcvVoice.rec === rec) rcvVoiceStop(); }, 1500);
             }, 7000);
             rcvVoiceRefreshUi();
-            rcvVoiceLine('🎤 수량을 말해 주세요 (예: “열두 개”, “12”)');
+            rcvVoiceLine(askExp > 0 ? `🎤 맞으면 “네”, 다르면 수량을 말해 주세요 (전표 ${askExp}개)` : '🎤 수량을 말해 주세요 (예: “열두 개”, “12”)');
         }
-        function rcvVoiceApply(n, heard) {
+        // "아니요" → "그럼 몇 개예요?" 묻고 수량만 들음
+        function rcvVoiceAskCount(it, heard) {
+            if (!it) return;
+            const go = () => { if (rcv.scanBox && rcv.scanBox.code === it.code) rcvVoiceStart(it.code, { auto: true, countOnly: true }); else rcvScheduleReady(); };
+            rcvPauseDetect();
+            if (rcvSpeech.supported && rcvPromptMode() !== 'off') {
+                Object.assign(rcvVoice, { prompting: true, code: it.code, target: 'scan', countOnly: true });
+                rcvVoiceRefreshUi();
+                rcvVoiceLine(`🎤 “${escapeHtml(heard)}” → 🔈 “그럼 몇 개예요?”`);
+                rcvSpeak('그럼 몇 개예요?', () => { rcvVoice.prompting = false; go(); });
+            } else go();
+        }
+        function rcvVoiceApply(n, heard, o = {}) {
             const qty = Math.max(0, Math.min(9999, n));
             if (rcvVoice.target === 'detail') {
                 const el = document.getElementById('rcv-item-qty');
@@ -10947,7 +10978,12 @@
             rcv.lastScan = { code: rcv.lastScan.code || it.code, at: Date.now(), hold: 2500 };
             if (typeof setBarcodeAutoIgnore === 'function') setBarcodeAutoIgnore(rcv.lastScan.code, 0, true);
             playScanBeepFeedback();
-            rcvRenderScanBox(it, qty, `🎤 “${escapeHtml(heard)}” → <b>${qty}개</b>로 입력했습니다`);
+            const exp = Number(it.expectedQty) || 0;
+            const verdict = qty === exp ? '통과되었습니다.' : qty < exp ? `${qty}개, 전표보다 ${exp - qty}개 적어요.` : `${qty}개, 전표보다 ${qty - exp}개 많아요.`;
+            rcvRenderScanBox(it, qty, o.yes
+                ? `🎤 “${escapeHtml(heard)}” → <b>✅ 통과 (${qty}개)</b> · 다음 상품을 찍어 주세요`
+                : `🎤 “${escapeHtml(heard)}” → <b>${qty}개</b>로 입력했습니다${exp > 0 ? ` · ${escapeHtml(verdict.replace(/\.$/, ''))}` : ''}`);
+            if (exp > 0 && rcvSpeech.supported && rcvPromptMode() !== 'off') rcvSpeak(verdict);
             rcvPageAfterVoice(it.code);
             const line = document.getElementById('rcv-voice-line');
             if (line) line.className = 'text-[11px] font-extrabold text-emerald-800 min-h-[1rem]';
