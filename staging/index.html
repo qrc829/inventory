@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.05-2';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.05-3';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -10605,7 +10605,9 @@
                 rcvAdjust(it.code, 1);
                 rcvRenderScanBox(it, got, '');
                 if (!fromScan) playScanBeepFeedback();
-                if (rcvVoice.supported && rcvVoiceAutoOn()) {
+                if (got === 1 && (Number(it.expectedQty) || 0) === 1) {
+                    rcvAutoPass(it, got, '전표 1개');
+                } else if (rcvVoice.supported && rcvVoiceAutoOn()) {
                     waitVoice = true;
                     rcvPauseDetect();
                     const c = it.code;
@@ -11556,6 +11558,18 @@
             rcvAdjust(unitIt.code, pack.qty - undoSame);
             rcv.lastPack = { box: pack.box, unit: unitIt.code, qty: pack.qty, at: Date.now(), common: Boolean(pack.common) };
             rcvRenderScanBox(unitIt, got, '');
+            const exp = Number(unitIt.expectedQty) || 0;
+            if (exp > 0 && got === exp) rcvAutoPass(unitIt, got, `박스 1개 = ${pack.qty}개`);
+        }
+        // 묻지 않고 바로 통과 → "통과되었습니다" → 잠시 뒤 다음 스캔 준비
+        function rcvAutoPass(it, got, why) {
+            rcvVoiceStop();
+            rcv.lastScan = { code: rcv.lastScan.code || it.code, at: Date.now(), hold: 2500 };
+            if (typeof setBarcodeAutoIgnore === 'function') setBarcodeAutoIgnore(rcv.lastScan.code, 0, true);
+            rcvRenderScanBox(it, got, `<b class="text-emerald-800">✅ 통과 (${escapeHtml(why)})</b> · 다음 상품을 찍어 주세요`);
+            if (rcvSpeech.supported && rcvPromptMode() !== 'off') rcvSpeak('통과되었습니다.');
+            rcvPageAfterVoice(it.code);
+            rcvScheduleReady();
         }
         // ── 입고 검수: 스캔한 상품 페이지 ──
         const rcvPage = { code: '', lastGot: null, dirty: false, closeTimer: null };
