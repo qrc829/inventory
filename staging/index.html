@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.05-6';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.06-1';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -41,7 +41,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block">
     <!-- Tailwind CSS v3.4.17 사전 빌드본 · Material Design 3 색·글꼴·모양 토큰 적용 (클래스를 새로 추가하면 다시 빌드해야 합니다) -->
-    <style id="tailwind-prebuilt">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-0{bottom:0}.bottom-2{bottom:.5rem}.bottom-2\.5{bottom:.625rem}.left-0{left:0}.left-1{left:.25rem}.left-1\/2{left:50%}.left-2{left:.5rem}.left-2\.5{left:.625rem}.left-3{left:.75rem}.right-0{right:0}.right-1{right:.25rem}.right-1\.5{right:.375rem}.right-2{right:.5rem}.right-2\.5{right:.625rem}.right-3{right:.75rem}.top-0{top:0}.top-1{top:.25rem}.top-1\/2{top:50%}.isolate{isolation:isolate}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[110\]{z-index:110}.z-\[115\]{z-index:115}.z-\[118\]{z-index:118}.z-\[120\]{z-index:120}.z-\[130\]{z-index:130}.z-\[80\]{z-index:80}.z-\[85\]{z-index:85}.z-\[86\]{z-index:86}.z-\[90\]{z-index:90}.z-\[95\]{z-index:95}.z-\[96\]{z-index:96}.mx-auto{margin-left:auto;margin-right:auto}.-ml-1{margin-left:-.25rem}.-ml-2{margin-left:-.5rem}.-mr-1{margin-right:-.25rem}.-mt-1{margin-top:-.25rem}.-mt-1\.5{margin-top:-.375rem}.-mt-2{margin-top:-.5rem}.mb-0{margin-bottom:0}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.ml-auto{margin-left:auto}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.contents{display:contents}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.h-0{height:0}.h-0\.5{height:.125rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-24{height:6rem}.h-28{height:7rem}.h-32{height:8rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-52{height:13rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[46\%\]{height:46%}.h-\[62vh\]{height:62vh}.h-full{height:100%}.max-h-64{max-height:16rem}.max-h-72{max-height:18rem}.max-h-96{max-height:24rem}.max-h-\[50vh\]{max-height:50vh}.max-h-\[88vh\]{max-height:88vh}.max-h-\[92vh\]{max-height:92vh}.max-h-\[94vh\]{max-height:94vh}.max-h-\[95vh\]{max-height:95vh}.max-h-\[96vh\]{max-height:96vh}.min-h-14{min-height:3.5rem}.min-h-\[13rem\]{min-height:13rem}.min-h-\[1rem\]{min-height:1rem}.min-h-\[52px\]{min-height:52px}.min-h-\[80px\]{min-height:80px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-24{width:6rem}.w-32{width:8rem}.w-4{width:1rem}.w-40{width:10rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[6\.5rem\]{width:6.5rem}.w-\[7\.5rem\]{width:7.5rem}.w-\[82\%\]{width:82%}.w-\[92\%\]{width:92%}.w-full{width:100%}.min-w-0{min-width:0}.max-w-2xl{max-width:42rem}.max-w-\[45\%\]{max-width:45%}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.-translate-x-1{--tw-translate-x:-0.25rem}.-translate-x-1,.-translate-x-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-y-1{--tw-translate-y:-0.25rem}.-translate-y-1,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-y{resize:vertical}.list-none{list-style-type:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(239 237 241/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.overscroll-contain{overscroll-behavior:contain}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.rounded-b-3xl{border-bottom-right-radius:28px;border-bottom-left-radius:28px}.rounded-t-3xl{border-top-left-radius:28px;border-top-right-radius:28px}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-solid{border-style:solid}.border-dashed{border-style:dashed}.\!border-blue-600{--tw-border-opacity:1!important;border-color:rgb(0 83 219/var(--tw-border-opacity,1))!important}.border-amber-200{--tw-border-opacity:1;border-color:rgb(255 202 156/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(253 165 76/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(212 131 45/var(--tw-border-opacity,1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(174 101 11/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(227 231 255/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(199 211 255/var(--tw-border-opacity,1))}.border-blue-200\/90{border-color:rgba(199,211,255,.9)}.border-blue-300{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.border-blue-400{--tw-border-opacity:1;border-color:rgb(106 145 255/var(--tw-border-opacity,1))}.border-blue-400\/85{border-color:rgba(106,145,255,.85)}.border-blue-500{--tw-border-opacity:1;border-color:rgb(52 110 246/var(--tw-border-opacity,1))}.border-blue-800{--tw-border-opacity:1;border-color:rgb(0 52 143/var(--tw-border-opacity,1))}.border-blue-800\/40{border-color:rgba(0,52,143,.4)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(123 233 181/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(94 205 154/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(53 169 121/var(--tw-border-opacity,1))}.border-emerald-700{--tw-border-opacity:1;border-color:rgb(0 89 59/var(--tw-border-opacity,1))}.border-indigo-300{--tw-border-opacity:1;border-color:rgb(211 173 205/var(--tw-border-opacity,1))}.border-orange-200{--tw-border-opacity:1;border-color:rgb(254 215 170/var(--tw-border-opacity,1))}.border-orange-200\/70{border-color:hsla(32,98%,83%,.7)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(255 199 192/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(255 159 148/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(239 237 241/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(220 220 230/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(220,220,230,.8)}.border-slate-200\/90{border-color:rgba(220,220,230,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(197 198 208/var(--tw-border-opacity,1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(143 144 154/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(41 42 45/var(--tw-border-opacity,1))}.border-l-amber-500{--tw-border-opacity:1;border-left-color:rgb(174 101 11/var(--tw-border-opacity,1))}.border-l-blue-500{--tw-border-opacity:1;border-left-color:rgb(52 110 246/var(--tw-border-opacity,1))}.border-l-emerald-500{--tw-border-opacity:1;border-left-color:rgb(0 136 93/var(--tw-border-opacity,1))}.border-l-indigo-500{--tw-border-opacity:1;border-left-color:rgb(142 108 138/var(--tw-border-opacity,1))}.border-l-rose-500{--tw-border-opacity:1;border-left-color:rgb(222 55 48/var(--tw-border-opacity,1))}.border-l-slate-300{--tw-border-opacity:1;border-left-color:rgb(197 198 208/var(--tw-border-opacity,1))}.\!bg-blue-600{--tw-bg-opacity:1!important;background-color:rgb(0 83 219/var(--tw-bg-opacity,1))!important}.bg-\[\#f4f5fa\]{--tw-bg-opacity:1;background-color:rgb(244 245 250/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(255 227 205/var(--tw-bg-opacity,1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(255 202 156/var(--tw-bg-opacity,1))}.bg-amber-200\/70{background-color:rgba(255,202,156,.7)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 244 238/var(--tw-bg-opacity,1))}.bg-amber-50\/50{background-color:rgba(255,244,238,.5)}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(141 79 0/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(227 231 255/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(246 245 255/var(--tw-bg-opacity,1))}.bg-blue-50\/20{background-color:rgba(246,245,255,.2)}.bg-blue-50\/25{background-color:rgba(246,245,255,.25)}.bg-blue-50\/30{background-color:rgba(246,245,255,.3)}.bg-blue-50\/40{background-color:rgba(246,245,255,.4)}.bg-blue-50\/60{background-color:rgba(246,245,255,.6)}.bg-blue-50\/70{background-color:rgba(246,245,255,.7)}.bg-blue-50\/80{background-color:rgba(246,245,255,.8)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(0 83 219/var(--tw-bg-opacity,1))}.bg-blue-700{--tw-bg-opacity:1;background-color:rgb(0 68 183/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(143 254 200/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(219 255 232/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(0 136 93/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(0 108 73/var(--tw-bg-opacity,1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(0 89 59/var(--tw-bg-opacity,1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(255 223 248/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(255 243 249/var(--tw-bg-opacity,1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 226 222/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 244 242/var(--tw-bg-opacity,1))}.bg-rose-50\/40{background-color:hsla(9,100%,97%,.4)}.bg-rose-50\/70{background-color:hsla(9,100%,97%,.7)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(222 55 48/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(186 26 26/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(239 237 241/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(220 220 230/var(--tw-bg-opacity,1))}.bg-slate-200\/80{background-color:rgba(220,220,230,.8)}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(197 198 208/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(251 248 253/var(--tw-bg-opacity,1))}.bg-slate-50\/60{background-color:rgba(251,248,253,.6)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(41 42 45/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.bg-slate-900\/55{background-color:rgba(27,27,31,.55)}.bg-slate-900\/60{background-color:rgba(27,27,31,.6)}.bg-slate-900\/65{background-color:rgba(27,27,31,.65)}.bg-slate-900\/70{background-color:rgba(27,27,31,.7)}.bg-slate-900\/75{background-color:rgba(27,27,31,.75)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(19 19 22/var(--tw-bg-opacity,1))}.bg-slate-950\/70{background-color:rgba(19,19,22,.7)}.bg-slate-950\/75{background-color:rgba(19,19,22,.75)}.bg-slate-950\/80{background-color:rgba(19,19,22,.8)}.bg-slate-950\/85{background-color:rgba(19,19,22,.85)}.bg-slate-950\/90{background-color:rgba(19,19,22,.9)}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0{padding-bottom:0}.pb-0\.5{padding-bottom:.125rem}.pb-10{padding-bottom:2.5rem}.pb-14{padding-bottom:3.5rem}.pb-2{padding-bottom:.5rem}.pb-28{padding-bottom:7rem}.pb-3{padding-bottom:.75rem}.pb-32{padding-bottom:8rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-10{padding-left:2.5rem}.pl-2{padding-left:.5rem}.pl-3{padding-left:.75rem}.pl-3\.5{padding-left:.875rem}.pl-7{padding-left:1.75rem}.pl-8{padding-left:2rem}.pr-0{padding-right:0}.pr-0\.5{padding-right:.125rem}.pr-14{padding-right:3.5rem}.pr-3{padding-right:.75rem}.pr-4{padding-right:1rem}.pr-7{padding-right:1.75rem}.pr-8{padding-right:2rem}.pt-0{padding-top:0}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-\[17px\]{font-size:17px}.text-\[26px\]{font-size:26px}.text-\[28px\]{font-size:28px}.text-\[40px\]{font-size:40px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:500}.font-extrabold{font-weight:600}.font-medium,.font-semibold{font-weight:500}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.\!text-white{--tw-text-opacity:1!important;color:rgb(255 255 255/var(--tw-text-opacity,1))!important}.text-amber-700{--tw-text-opacity:1;color:rgb(117 65 0/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(91 49 0/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(60 31 0/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(45 22 0/var(--tw-text-opacity,1))}.text-blue-200{--tw-text-opacity:1;color:rgb(199 211 255/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(0 83 219/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(0 68 183/var(--tw-text-opacity,1))}.text-blue-700\/80{color:rgba(0,68,183,.8)}.text-blue-800{--tw-text-opacity:1;color:rgb(0 52 143/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(0 32 97/var(--tw-text-opacity,1))}.text-blue-950{--tw-text-opacity:1;color:rgb(0 23 75/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(94 205 154/var(--tw-text-opacity,1))}.text-emerald-50{--tw-text-opacity:1;color:rgb(219 255 232/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(0 108 73/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(0 89 59/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(0 69 45/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(0 44 27/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(98 68 95/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(78 50 76/var(--tw-text-opacity,1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(54 28 53/var(--tw-text-opacity,1))}.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12/var(--tw-text-opacity,1))}.text-orange-800{--tw-text-opacity:1;color:rgb(154 52 18/var(--tw-text-opacity,1))}.text-orange-900{--tw-text-opacity:1;color:rgb(124 45 18/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(222 55 48/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(186 26 26/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(160 0 12/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(126 0 7/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(84 0 3/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(239 237 241/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(197 198 208/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(105 106 115/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(81 82 90/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(59 59 63/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(41 42 45/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(27 27 31/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-blue-600{accent-color:#0053db}.accent-rose-600{accent-color:#ba1a1a}.opacity-40{opacity:.4}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.shadow-2xl{--tw-shadow:var(--md-elev-3);--tw-shadow-colored:var(--md-elev-3);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xs,.shadow-md{--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000}.shadow-2xs,.shadow-md,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:var(--md-elev-1);--tw-shadow-colored:var(--md-elev-1)}.shadow-xs{--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-amber-300{--tw-ring-opacity:1;--tw-ring-color:rgb(253 165 76/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.grayscale{--tw-grayscale:grayscale(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.placeholder\:text-slate-400::-moz-placeholder{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.first\:border-t-0:first-child{border-top-width:0}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(117 65 0/var(--tw-bg-opacity,1))}.hover\:bg-blue-200:hover{--tw-bg-opacity:1;background-color:rgb(199 211 255/var(--tw-bg-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(0 68 183/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(0 89 59/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 226 222/var(--tw-bg-opacity,1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(160 0 12/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(239 237 241/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(220 220 230/var(--tw-bg-opacity,1))}.hover\:bg-slate-300\/80:hover{background-color:rgba(197,198,208,.8)}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(251 248 253/var(--tw-bg-opacity,1))}.hover\:text-blue-600:hover{--tw-text-opacity:1;color:rgb(0 83 219/var(--tw-text-opacity,1))}.hover\:text-blue-700:hover{--tw-text-opacity:1;color:rgb(0 68 183/var(--tw-text-opacity,1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(81 82 90/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(52 110 246/var(--tw-border-opacity,1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:opacity-40:disabled{opacity:.4}.disabled\:opacity-60:disabled{opacity:.6}.group[open] .group-open\:rotate-180{--tw-rotate:180deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:max-w-2xl{max-width:42rem}.sm\:max-w-md{max-width:28rem}.sm\:flex-none{flex:none}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:28px}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:pb-6{padding-bottom:1.5rem}.sm\:pl-0{padding-left:0}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:max-w-3xl{max-width:48rem}}</style>
+    <style id="tailwind-prebuilt">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-0{bottom:0}.bottom-2{bottom:.5rem}.bottom-2\.5{bottom:.625rem}.left-0{left:0}.left-1{left:.25rem}.left-1\/2{left:50%}.left-2{left:.5rem}.left-2\.5{left:.625rem}.left-3{left:.75rem}.right-0{right:0}.right-1{right:.25rem}.right-1\.5{right:.375rem}.right-2{right:.5rem}.right-2\.5{right:.625rem}.right-3{right:.75rem}.top-0{top:0}.top-1{top:.25rem}.top-1\/2{top:50%}.isolate{isolation:isolate}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[110\]{z-index:110}.z-\[115\]{z-index:115}.z-\[118\]{z-index:118}.z-\[120\]{z-index:120}.z-\[130\]{z-index:130}.z-\[80\]{z-index:80}.z-\[85\]{z-index:85}.z-\[86\]{z-index:86}.z-\[90\]{z-index:90}.z-\[95\]{z-index:95}.z-\[96\]{z-index:96}.mx-auto{margin-left:auto;margin-right:auto}.-ml-1{margin-left:-.25rem}.-ml-2{margin-left:-.5rem}.-mr-1{margin-right:-.25rem}.-mt-1{margin-top:-.25rem}.-mt-1\.5{margin-top:-.375rem}.-mt-2{margin-top:-.5rem}.mb-0{margin-bottom:0}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.ml-auto{margin-left:auto}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.contents{display:contents}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.h-0{height:0}.h-0\.5{height:.125rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-20{height:5rem}.h-24{height:6rem}.h-28{height:7rem}.h-32{height:8rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-52{height:13rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[46\%\]{height:46%}.h-\[62vh\]{height:62vh}.h-full{height:100%}.max-h-64{max-height:16rem}.max-h-72{max-height:18rem}.max-h-96{max-height:24rem}.max-h-\[50vh\]{max-height:50vh}.max-h-\[88vh\]{max-height:88vh}.max-h-\[92vh\]{max-height:92vh}.max-h-\[94vh\]{max-height:94vh}.max-h-\[95vh\]{max-height:95vh}.max-h-\[96vh\]{max-height:96vh}.min-h-14{min-height:3.5rem}.min-h-\[13rem\]{min-height:13rem}.min-h-\[1rem\]{min-height:1rem}.min-h-\[52px\]{min-height:52px}.min-h-\[80px\]{min-height:80px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-20{width:5rem}.w-24{width:6rem}.w-32{width:8rem}.w-4{width:1rem}.w-40{width:10rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[6\.5rem\]{width:6.5rem}.w-\[7\.5rem\]{width:7.5rem}.w-\[82\%\]{width:82%}.w-\[92\%\]{width:92%}.w-full{width:100%}.min-w-0{min-width:0}.max-w-2xl{max-width:42rem}.max-w-\[45\%\]{max-width:45%}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.-translate-x-1{--tw-translate-x:-0.25rem}.-translate-x-1,.-translate-x-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-y-1{--tw-translate-y:-0.25rem}.-translate-y-1,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-y{resize:vertical}.list-none{list-style-type:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(239 237 241/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.overscroll-contain{overscroll-behavior:contain}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.rounded-b-3xl{border-bottom-right-radius:28px;border-bottom-left-radius:28px}.rounded-t-3xl{border-top-left-radius:28px;border-top-right-radius:28px}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-solid{border-style:solid}.border-dashed{border-style:dashed}.\!border-blue-600{--tw-border-opacity:1!important;border-color:rgb(0 83 219/var(--tw-border-opacity,1))!important}.border-amber-200{--tw-border-opacity:1;border-color:rgb(255 202 156/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(253 165 76/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(212 131 45/var(--tw-border-opacity,1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(174 101 11/var(--tw-border-opacity,1))}.border-blue-100{--tw-border-opacity:1;border-color:rgb(227 231 255/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(199 211 255/var(--tw-border-opacity,1))}.border-blue-200\/90{border-color:rgba(199,211,255,.9)}.border-blue-300{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.border-blue-400{--tw-border-opacity:1;border-color:rgb(106 145 255/var(--tw-border-opacity,1))}.border-blue-400\/85{border-color:rgba(106,145,255,.85)}.border-blue-500{--tw-border-opacity:1;border-color:rgb(52 110 246/var(--tw-border-opacity,1))}.border-blue-800{--tw-border-opacity:1;border-color:rgb(0 52 143/var(--tw-border-opacity,1))}.border-blue-800\/40{border-color:rgba(0,52,143,.4)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(123 233 181/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(94 205 154/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(53 169 121/var(--tw-border-opacity,1))}.border-emerald-700{--tw-border-opacity:1;border-color:rgb(0 89 59/var(--tw-border-opacity,1))}.border-indigo-300{--tw-border-opacity:1;border-color:rgb(211 173 205/var(--tw-border-opacity,1))}.border-orange-200{--tw-border-opacity:1;border-color:rgb(254 215 170/var(--tw-border-opacity,1))}.border-orange-200\/70{border-color:hsla(32,98%,83%,.7)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(255 199 192/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(255 159 148/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(239 237 241/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(220 220 230/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(220,220,230,.8)}.border-slate-200\/90{border-color:rgba(220,220,230,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(197 198 208/var(--tw-border-opacity,1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(143 144 154/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(41 42 45/var(--tw-border-opacity,1))}.border-l-amber-500{--tw-border-opacity:1;border-left-color:rgb(174 101 11/var(--tw-border-opacity,1))}.border-l-blue-500{--tw-border-opacity:1;border-left-color:rgb(52 110 246/var(--tw-border-opacity,1))}.border-l-emerald-500{--tw-border-opacity:1;border-left-color:rgb(0 136 93/var(--tw-border-opacity,1))}.border-l-indigo-500{--tw-border-opacity:1;border-left-color:rgb(142 108 138/var(--tw-border-opacity,1))}.border-l-rose-500{--tw-border-opacity:1;border-left-color:rgb(222 55 48/var(--tw-border-opacity,1))}.border-l-slate-300{--tw-border-opacity:1;border-left-color:rgb(197 198 208/var(--tw-border-opacity,1))}.\!bg-blue-600{--tw-bg-opacity:1!important;background-color:rgb(0 83 219/var(--tw-bg-opacity,1))!important}.bg-\[\#f4f5fa\]{--tw-bg-opacity:1;background-color:rgb(244 245 250/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(255 227 205/var(--tw-bg-opacity,1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(255 202 156/var(--tw-bg-opacity,1))}.bg-amber-200\/70{background-color:rgba(255,202,156,.7)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 244 238/var(--tw-bg-opacity,1))}.bg-amber-50\/50{background-color:rgba(255,244,238,.5)}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(141 79 0/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(227 231 255/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(246 245 255/var(--tw-bg-opacity,1))}.bg-blue-50\/20{background-color:rgba(246,245,255,.2)}.bg-blue-50\/25{background-color:rgba(246,245,255,.25)}.bg-blue-50\/30{background-color:rgba(246,245,255,.3)}.bg-blue-50\/40{background-color:rgba(246,245,255,.4)}.bg-blue-50\/60{background-color:rgba(246,245,255,.6)}.bg-blue-50\/70{background-color:rgba(246,245,255,.7)}.bg-blue-50\/80{background-color:rgba(246,245,255,.8)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(0 83 219/var(--tw-bg-opacity,1))}.bg-blue-700{--tw-bg-opacity:1;background-color:rgb(0 68 183/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(143 254 200/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(219 255 232/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(0 136 93/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(0 108 73/var(--tw-bg-opacity,1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(0 89 59/var(--tw-bg-opacity,1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(255 223 248/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(255 243 249/var(--tw-bg-opacity,1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 226 222/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 244 242/var(--tw-bg-opacity,1))}.bg-rose-50\/40{background-color:hsla(9,100%,97%,.4)}.bg-rose-50\/70{background-color:hsla(9,100%,97%,.7)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(222 55 48/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(186 26 26/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(239 237 241/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(220 220 230/var(--tw-bg-opacity,1))}.bg-slate-200\/80{background-color:rgba(220,220,230,.8)}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(197 198 208/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(251 248 253/var(--tw-bg-opacity,1))}.bg-slate-50\/60{background-color:rgba(251,248,253,.6)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(41 42 45/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.bg-slate-900\/55{background-color:rgba(27,27,31,.55)}.bg-slate-900\/60{background-color:rgba(27,27,31,.6)}.bg-slate-900\/65{background-color:rgba(27,27,31,.65)}.bg-slate-900\/70{background-color:rgba(27,27,31,.7)}.bg-slate-900\/75{background-color:rgba(27,27,31,.75)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(19 19 22/var(--tw-bg-opacity,1))}.bg-slate-950\/70{background-color:rgba(19,19,22,.7)}.bg-slate-950\/75{background-color:rgba(19,19,22,.75)}.bg-slate-950\/80{background-color:rgba(19,19,22,.8)}.bg-slate-950\/85{background-color:rgba(19,19,22,.85)}.bg-slate-950\/90{background-color:rgba(19,19,22,.9)}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0{padding-bottom:0}.pb-0\.5{padding-bottom:.125rem}.pb-10{padding-bottom:2.5rem}.pb-14{padding-bottom:3.5rem}.pb-2{padding-bottom:.5rem}.pb-28{padding-bottom:7rem}.pb-3{padding-bottom:.75rem}.pb-3\.5{padding-bottom:.875rem}.pb-32{padding-bottom:8rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pl-10{padding-left:2.5rem}.pl-2{padding-left:.5rem}.pl-3{padding-left:.75rem}.pl-3\.5{padding-left:.875rem}.pl-7{padding-left:1.75rem}.pl-8{padding-left:2rem}.pr-0{padding-right:0}.pr-0\.5{padding-right:.125rem}.pr-14{padding-right:3.5rem}.pr-3{padding-right:.75rem}.pr-4{padding-right:1rem}.pr-7{padding-right:1.75rem}.pr-8{padding-right:2rem}.pt-0{padding-top:0}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-\[17px\]{font-size:17px}.text-\[22px\]{font-size:22px}.text-\[26px\]{font-size:26px}.text-\[28px\]{font-size:28px}.text-\[30px\]{font-size:30px}.text-\[40px\]{font-size:40px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:500}.font-extrabold{font-weight:600}.font-medium,.font-semibold{font-weight:500}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.\!text-white{--tw-text-opacity:1!important;color:rgb(255 255 255/var(--tw-text-opacity,1))!important}.text-amber-700{--tw-text-opacity:1;color:rgb(117 65 0/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(91 49 0/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(60 31 0/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(45 22 0/var(--tw-text-opacity,1))}.text-blue-200{--tw-text-opacity:1;color:rgb(199 211 255/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(0 83 219/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(0 68 183/var(--tw-text-opacity,1))}.text-blue-700\/80{color:rgba(0,68,183,.8)}.text-blue-800{--tw-text-opacity:1;color:rgb(0 52 143/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(0 32 97/var(--tw-text-opacity,1))}.text-blue-950{--tw-text-opacity:1;color:rgb(0 23 75/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(94 205 154/var(--tw-text-opacity,1))}.text-emerald-50{--tw-text-opacity:1;color:rgb(219 255 232/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(0 108 73/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(0 89 59/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(0 69 45/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(0 44 27/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(98 68 95/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(78 50 76/var(--tw-text-opacity,1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(54 28 53/var(--tw-text-opacity,1))}.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12/var(--tw-text-opacity,1))}.text-orange-800{--tw-text-opacity:1;color:rgb(154 52 18/var(--tw-text-opacity,1))}.text-orange-900{--tw-text-opacity:1;color:rgb(124 45 18/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(222 55 48/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(186 26 26/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(160 0 12/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(126 0 7/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(84 0 3/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(239 237 241/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(197 198 208/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(105 106 115/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(81 82 90/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(59 59 63/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(41 42 45/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(27 27 31/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-blue-600{accent-color:#0053db}.accent-rose-600{accent-color:#ba1a1a}.opacity-40{opacity:.4}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.shadow-2xl{--tw-shadow:var(--md-elev-3);--tw-shadow-colored:var(--md-elev-3);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xs,.shadow-md{--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000}.shadow-2xs,.shadow-md,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:var(--md-elev-1);--tw-shadow-colored:var(--md-elev-1)}.shadow-xs{--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-amber-300{--tw-ring-opacity:1;--tw-ring-color:rgb(253 165 76/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.grayscale{--tw-grayscale:grayscale(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.placeholder\:text-slate-400::-moz-placeholder{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.first\:border-t-0:first-child{border-top-width:0}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(117 65 0/var(--tw-bg-opacity,1))}.hover\:bg-blue-200:hover{--tw-bg-opacity:1;background-color:rgb(199 211 255/var(--tw-bg-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(0 68 183/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(0 89 59/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 226 222/var(--tw-bg-opacity,1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(160 0 12/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(239 237 241/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(220 220 230/var(--tw-bg-opacity,1))}.hover\:bg-slate-300\/80:hover{background-color:rgba(197,198,208,.8)}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(251 248 253/var(--tw-bg-opacity,1))}.hover\:text-blue-600:hover{--tw-text-opacity:1;color:rgb(0 83 219/var(--tw-text-opacity,1))}.hover\:text-blue-700:hover{--tw-text-opacity:1;color:rgb(0 68 183/var(--tw-text-opacity,1))}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(81 82 90/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(52 110 246/var(--tw-border-opacity,1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:opacity-40:disabled{opacity:.4}.disabled\:opacity-60:disabled{opacity:.6}.group[open] .group-open\:rotate-180{--tw-rotate:180deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:max-w-2xl{max-width:42rem}.sm\:max-w-md{max-width:28rem}.sm\:flex-none{flex:none}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:28px}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:pb-6{padding-bottom:1.5rem}.sm\:pl-0{padding-left:0}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:max-w-3xl{max-width:48rem}}</style>
     <style id="md3-theme">
         /* ==========================================================
            Material Design 3 테마 (시드 색 #2563EB → M3 톤 팔레트)
@@ -335,15 +335,16 @@
         .ws2-big { font-size:17px; font-weight:800; color:#6b7080; white-space:nowrap; }
         .ws2-big b { font-size:30px; font-weight:900; color:#1d4ed8; }
         .ws2-big small { font-size:17px; }
-        .ws2-mini-btn { padding:3px 9px; border-radius:9px; background:#eef2fd; color:#1f3fae; font-size:12px; font-weight:800; }
+        .ws2-mini-btn { padding:4px 10px; border-radius:9px; background:#eef2fd; color:#1f3fae; font-size:13px; font-weight:800; }
         .ws2-track { height:10px; border-radius:5px; background:#e6e9f2; margin:8px 0 9px; overflow:hidden; }
         .ws2-track > div { height:100%; background:#1d4ed8; border-radius:5px; transition:width .3s; }
         .ws2-mini { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:13px; font-weight:700; color:#5b6070; }
         .ws2-mini b { color:#1a1c22; }
         .ws2-mini-bad { color:#c62828; font-weight:800; }
+        .ws2-solo #btn-ws-my-target, .ws2-solo #ws-progress-count { display:none; }
         .ws2-flt { display:flex; gap:5px; width:100%; }
         .ws2-f { flex:1 1 0; min-width:0; height:40px; border-radius:12px; border:1px solid #d3d7e2; background:#fff; color:#40465a; font-size:14px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:2px; white-space:nowrap; padding:0 2px; }
-        .ws2-f em { font-style:normal; font-size:11px; font-weight:700; color:#8a8fa0; }
+        .ws2-f em { font-style:normal; font-size:13px; font-weight:800; color:#4f5566; }
         .ws2-f.ws2-f-on { background:#1d4ed8; border-color:#1d4ed8; color:#fff; }
         .ws2-f.ws2-f-on em { color:#c9d6ff; }
         .ws2-card { position:relative; display:flex; align-items:center; gap:10px; background:#fff; border:1px solid #e1e4ee; border-radius:14px; padding:8px 10px 8px 13px; overflow:hidden; cursor:pointer; -webkit-tap-highlight-color:transparent; }
@@ -356,13 +357,13 @@
         .ws2-ph img { width:100%; height:100%; object-fit:cover; }
         .ws2-mid { flex:1; min-width:0; }
         .ws2-nm { font-size:16px; font-weight:900; color:#1a1c22; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-        .ws2-sub { font-size:12px; font-weight:600; color:#7a7f8f; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .ws2-sub { font-size:13px; font-weight:600; color:#555b6b; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
         .ws2-mine { color:#16794a; font-weight:800; }
         .ws2-other { color:#a16207; font-weight:800; }
         .ws2-qt { flex-shrink:0; display:flex; flex-direction:column; align-items:flex-end; gap:3px; }
         .ws2-n { font-size:13px; font-weight:700; color:#5b6070; white-space:nowrap; }
         .ws2-n b { font-size:19px; font-weight:900; color:#1a1c22; }
-        .ws2-st { display:inline-flex; align-items:center; min-height:26px; padding:0 10px; border-radius:9px; font-size:12px; font-weight:900; white-space:nowrap; pointer-events:none; }
+        .ws2-st { display:inline-flex; align-items:center; min-height:28px; padding:0 10px; border-radius:9px; font-size:13px; font-weight:900; white-space:nowrap; pointer-events:none; }
         .ws2-hbtn { height:44px; padding:0 10px; color:#2c3142; font-size:14px; font-weight:800; border-radius:12px; }
         .ws2-hbtn .msr { font-size:24px; }
         .ws2-menu { display:flex; align-items:center; gap:12px; width:100%; min-height:56px; padding:0 16px; border-radius:14px; font-size:16px; font-weight:800; color:#1e2230; text-align:left; }
@@ -379,7 +380,9 @@
         .ws2-seg { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:4px; border-radius:16px; background:#eef0f5; }
         .ws2-seg button { min-height:48px; padding:4px 8px; border-radius:12px; font-size:14px; font-weight:900; color:#4a5063; line-height:1.25; }
         .ws2-seg button[aria-checked="true"] { background:#fff; color:#1d4ed8; box-shadow:0 1px 3px rgba(20,30,60,.18); }
-        .ws2-st-todo { background:#eceef3; color:#5b6070; }
+        .ws2-st-todo { background:#eceef3; color:#4a5063; }
+        .ws2-card.ws2-todo { background:#fbfbfd; }
+        .ws2-card.ws2-todo .ws2-nm { color:#2c3142; }
         .ws2-st-ok { background:#dff3e8; color:#16794a; }
         .ws2-st-bad { background:#fde3e3; color:#c62828; }
         #barcode-match-photo-box.ws2-ph-big-empty { border:2px dashed #9fb6f3 !important; background:#f3f6ff !important; color:#1d4ed8 !important; }
@@ -675,7 +678,7 @@
         <main class="w-full p-3.5 sm:p-5 flex flex-col gap-5">
             <section id="dash-resume-banner" class="hidden w-full rounded-3xl bg-blue-100 text-blue-950 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="min-w-0">
-                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/70 text-blue-900 text-[11px] font-extrabold"><span class="msr msr-16 msr-fill" aria-hidden="true">pending_actions</span>진행 중인 실사</span>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/70 text-blue-900 text-[11px] font-extrabold"><span class="msr msr-16 msr-fill" aria-hidden="true">pending_actions</span>진행 중인 재고조사</span>
                     <h2 id="dash-resume-title" class="text-lg font-extrabold mt-2 truncate">담배 재고조사</h2>
                     <p id="dash-resume-progress" class="text-xs text-blue-900 mt-0.5">0 / 0 확인 완료</p>
                     <p id="dash-resume-assignees" class="text-[11px] font-bold text-blue-800 mt-0.5 truncate"></p>
@@ -725,14 +728,14 @@
                 <div class="flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <h2 class="text-sm font-extrabold text-slate-900">카테고리별 상품 마스터 DB</h2>
-                        <p class="text-[11px] text-slate-500 mt-0.5">카테고리를 선택해 바로 실사를 시작하거나 품목을 관리하세요.</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">카테고리를 선택해 바로 재고조사를 시작하거나 품목을 관리하세요.</p>
                     </div>
                     <button id="btn-dash-new-category" type="button" onclick="openNewCategoryModal()" style="touch-action: manipulation;" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shrink-0 press-effect">
                         + 카테고리
                     </button>
                 </div>
 
-                <p id="dash-staff-category-hint" class="hidden text-[11px] font-semibold text-slate-500 -mt-1">카테고리 추가·편집은 점주만 할 수 있습니다. 실사 중 새 품목은 [+ 품목]으로 추가하세요.</p>
+                <p id="dash-staff-category-hint" class="hidden text-[11px] font-semibold text-slate-500 -mt-1">카테고리 추가·편집은 점주만 할 수 있습니다. 재고조사 중 새 품목은 [+ 품목]으로 추가하세요.</p>
                 <div id="dash-category-select-bar" class="w-full bg-white rounded-2xl border border-slate-200/90 px-3.5 py-2.5 flex items-center justify-between gap-2">
                     <label class="inline-flex items-center gap-2 cursor-pointer select-none min-w-0">
                         <input id="dash-select-all-categories" type="checkbox" onchange="toggleSelectAllDashboardCategories(this.checked)" class="w-4 h-4 rounded-sm accent-blue-600 cursor-pointer shrink-0">
@@ -850,7 +853,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- VIEW 2: 재고 실사 워크스페이스               -->
+    <!-- VIEW 2: 재고 재고조사 워크스페이스               -->
     <!-- ========================================== -->
     <div id="view-workspace" class="hidden flex-1 flex flex-col w-full max-w-full sm:max-w-2xl md:max-w-3xl mx-auto pb-32">
         <header class="sticky top-0 z-30 w-full bg-white/95 border-b border-slate-200/80 px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
@@ -859,8 +862,8 @@
                     <span class="msr msr-24" aria-hidden="true">arrow_back</span>
                 </button>
                 <div class="min-w-0">
-                    <h1 id="ws-header-title" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">담배 재고실사</h1>
-                    <p class="text-[11px] font-semibold text-slate-500 truncate"><span id="ws-header-subtitle">GS25 강남역본점 · 김점장</span> <span id="ws-cloud-live-dot" class="text-emerald-700 font-extrabold">● 실시간</span></p>
+                    <h1 id="ws-header-title" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">담배 재고조사</h1>
+                    <p class="text-[13px] font-semibold text-slate-600 truncate"><span id="ws-header-subtitle">GS25 강남역본점 · 김점장</span> <span id="ws-cloud-live-dot" class="text-emerald-700 font-extrabold">● 실시간</span></p>
                 </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
@@ -887,7 +890,7 @@
             <section id="ws-summary" class="ws2-sum">
                 <div class="ws2-sum-top">
                     <div class="flex items-center gap-1.5 min-w-0">
-                        <span class="text-[15px] font-extrabold text-slate-700 shrink-0">내 목표</span>
+                        <span id="ws-sum-label" class="text-[15px] font-extrabold text-slate-700 shrink-0">내 목표</span>
                         <button id="btn-ws-my-target" type="button" onclick="onMyTargetButtonClick()" class="ws2-mini-btn md-keep-shape press-effect">목표 조정</button>
                     </div>
                     <span id="ws-my-target-count" class="ws2-big">0 / 0종</span>
@@ -920,11 +923,11 @@
                 <button type="button" data-ws-filter="diff" onclick="setWorkspaceFilter('diff')" class="ws-filter-btn ws2-f md-keep-shape press-effect">차이<em data-ws-count="diff"></em></button>
             </div>
 
-            <!-- 실사 품목 리스트 -->
+            <!-- 재고조사 품목 리스트 -->
             <div id="ws-items-list" class="w-full flex flex-col gap-1.5"></div>
         </main>
 
-        <!-- 하단 고정 실사 완료 버튼 -->
+        <!-- 하단 고정 재고조사 완료 버튼 -->
         <div class="md-bottom-bar fixed bottom-0 left-0 right-0 z-30 w-full bg-white/95 border-t border-slate-200 p-3.5">
             <div class="w-full max-w-full sm:max-w-2xl md:max-w-3xl mx-auto flex items-center gap-2">
                 <button id="btn-ws-finish" type="button" onclick="openWsFinish()" class="w-[6.5rem] h-16 rounded-2xl bg-white border border-slate-300 text-slate-800 shrink-0 inline-flex flex-col items-center justify-center leading-tight press-effect md-keep-shape">
@@ -1076,7 +1079,7 @@
             <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-3.5 flex flex-col gap-1.5">
                 <p class="text-xs font-extrabold text-rose-900">완료하면 이번 재고조사는 더 이상 고칠 수 없습니다.</p>
                 <p id="confirm-complete-audit-summary" class="text-[11px] font-semibold text-slate-700 leading-relaxed">
-                    완료 확정 시 현재 실사 내역이 최종 마감되며, 이후 수량 변경이나 다시 진행하기가 불가능합니다.
+                    완료 확정 시 현재 재고조사 내역이 최종 마감되며, 이후 수량 변경이나 다시 진행하기가 불가능합니다.
                 </p>
             </div>
 
@@ -1319,7 +1322,7 @@
         <div id="scan-page-body" class="flex-1 overflow-y-auto overscroll-contain px-4 pt-3 pb-5 flex flex-col gap-3">
             <div class="bg-white border border-slate-200 rounded-3xl p-4">
                 <div class="flex items-start gap-3.5">
-                    <div id="barcode-match-photo-box" onclick="handleBarcodeMatchPhotoClick()" title="제품사진 보기/등록" class="w-32 h-32 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col items-center justify-center text-slate-400 shrink-0 overflow-hidden cursor-pointer press-effect">
+                    <div id="barcode-match-photo-box" onclick="handleBarcodeMatchPhotoClick()" title="제품사진 보기/등록" class="w-20 h-20 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col items-center justify-center text-slate-400 shrink-0 overflow-hidden cursor-pointer press-effect">
                         <span class="text-3xl">📷</span>
                     </div>
                     <div class="min-w-0 flex-1 flex flex-col items-start gap-1.5 pt-0.5">
@@ -1328,30 +1331,30 @@
                             <span id="barcode-match-price-badge" class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[13px] font-extrabold">0원</span>
                             <span id="scan-page-status" class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[13px] font-extrabold">미확인</span>
                         </div>
-                        <p id="scan-page-photo-hint" class="text-[12px] font-semibold text-slate-400">사진을 누르면 크게 보여요</p>
+                        <p id="scan-page-photo-hint" class="text-[13px] font-semibold text-slate-600">사진을 누르면 크게 보여요</p>
                     </div>
                 </div>
-                <h4 id="barcode-match-name" class="text-[28px] font-extrabold text-slate-900 mt-3 leading-tight break-all">상품명</h4>
-                <p id="barcode-match-stock" class="text-[15px] font-bold text-slate-600 mt-1.5">전산 0개 · 현재 실사 0개</p>
+                <h4 id="barcode-match-name" class="text-[26px] font-extrabold text-slate-900 mt-3 leading-tight break-all">상품명</h4>
+                <p id="barcode-match-stock" class="text-[15px] font-bold text-slate-600 mt-1.5">전산 0개 · 실재고 0개</p>
                 <p id="barcode-match-claim" class="hidden text-[13px] font-extrabold mt-1"></p>
                 <div id="barcode-match-pack" class="hidden"></div>
             </div>
 
             <div class="bg-white border border-slate-200 rounded-3xl p-4 flex flex-col gap-4">
                 <div>
-                    <div class="flex items-baseline justify-between mb-2"><label for="barcode-match-sys-input" class="text-[15px] font-extrabold text-slate-800">전산재고</label><span class="text-xs font-bold text-slate-400">1개씩</span></div>
+                    <div class="flex items-baseline justify-between mb-1.5"><label for="barcode-match-sys-input" class="text-[15px] font-extrabold text-slate-700">전산재고 <span class="text-[13px] font-semibold text-slate-600">(포스기 숫자)</span></label></div>
                     <div class="flex items-center gap-2">
-                        <button type="button" onclick="adjustScannedMatchSystemQty(-1)" aria-label="전산재고 1개 빼기" class="w-16 h-14 shrink-0 rounded-2xl border border-slate-300 border-solid bg-white text-slate-800 text-xl font-extrabold flex items-center justify-center press-effect md-keep-shape">−</button>
-                        <input id="barcode-match-sys-input" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0" oninput="onScannedMatchSystemInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();auditSaveByHand();}" class="qty-input flex-1 min-w-0 h-14 rounded-2xl bg-white border-2 border-solid text-center text-[26px] font-extrabold border-slate-300 text-slate-900">
-                        <button type="button" onclick="adjustScannedMatchSystemQty(1)" aria-label="전산재고 1개 더하기" class="w-16 h-14 shrink-0 rounded-2xl border border-slate-300 border-solid bg-white text-slate-800 text-xl font-extrabold flex items-center justify-center press-effect md-keep-shape">+</button>
+                        <button type="button" onclick="adjustScannedMatchSystemQty(-1)" aria-label="전산재고 1개 빼기" class="w-14 h-12 shrink-0 rounded-2xl border border-slate-300 border-solid bg-white text-slate-800 text-xl font-extrabold flex items-center justify-center press-effect md-keep-shape">−</button>
+                        <input id="barcode-match-sys-input" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0" oninput="onScannedMatchSystemInput(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();auditSaveByHand();}" class="qty-input flex-1 min-w-0 h-12 rounded-2xl bg-white border-2 border-solid text-center text-[22px] font-extrabold border-slate-300 text-slate-900">
+                        <button type="button" onclick="adjustScannedMatchSystemQty(1)" aria-label="전산재고 1개 더하기" class="w-14 h-12 shrink-0 rounded-2xl border border-slate-300 border-solid bg-white text-slate-800 text-xl font-extrabold flex items-center justify-center press-effect md-keep-shape">+</button>
                     </div>
                 </div>
                 <div>
-                    <div class="flex items-baseline justify-between mb-2"><label for="barcode-match-act-input" class="text-[15px] font-extrabold text-blue-700">실재고</label><span class="text-xs font-bold text-slate-400">1개씩</span></div>
+                    <div class="flex items-baseline justify-between mb-1.5"><label for="barcode-match-act-input" class="text-[17px] font-extrabold text-blue-800">실재고 <span class="text-[13px] font-semibold text-slate-600">(지금 센 개수)</span></label></div>
                     <div class="flex items-center gap-2">
-                        <button type="button" onclick="adjustScannedMatchActualQty(-1)" aria-label="실재고 1개 빼기" class="w-16 h-14 shrink-0 rounded-2xl border border-slate-300 border-solid bg-white text-slate-800 text-xl font-extrabold flex items-center justify-center press-effect md-keep-shape">−</button>
-                        <input id="barcode-match-act-input" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0" onkeydown="if(event.key==='Enter'){event.preventDefault();auditSaveByHand();}" class="qty-input flex-1 min-w-0 h-14 rounded-2xl bg-white border-2 border-solid text-center text-[26px] font-extrabold border-blue-300 text-blue-700">
-                        <button type="button" onclick="adjustScannedMatchActualQty(1)" aria-label="실재고 1개 더하기" class="w-16 h-14 shrink-0 rounded-2xl border border-slate-300 border-solid bg-white text-slate-800 text-xl font-extrabold flex items-center justify-center press-effect md-keep-shape !bg-blue-600 !border-blue-600 !text-white">+</button>
+                        <button type="button" onclick="adjustScannedMatchActualQty(-1)" aria-label="실재고 1개 빼기" class="w-16 h-16 shrink-0 rounded-2xl border border-slate-300 border-solid bg-white text-slate-800 text-xl font-extrabold flex items-center justify-center press-effect md-keep-shape">−</button>
+                        <input id="barcode-match-act-input" type="number" inputmode="numeric" enterkeyhint="done" min="0" value="0" onkeydown="if(event.key==='Enter'){event.preventDefault();auditSaveByHand();}" class="qty-input flex-1 min-w-0 h-16 rounded-2xl bg-white border-2 border-solid text-center text-[30px] font-extrabold border-blue-400 text-blue-800">
+                        <button type="button" onclick="adjustScannedMatchActualQty(1)" aria-label="실재고 1개 더하기" class="w-16 h-16 shrink-0 rounded-2xl border border-slate-300 border-solid bg-white text-slate-800 text-xl font-extrabold flex items-center justify-center press-effect md-keep-shape !bg-blue-600 !border-blue-600 !text-white">+</button>
                     </div>
                 </div>
             </div>
@@ -1634,43 +1637,46 @@
         <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl flex flex-col gap-4">
             <div class="flex items-center justify-between">
                 <div>
-                    <h3 class="text-base font-extrabold text-slate-900">새 재고조사 시작</h3>
-                    <p class="text-[11px] text-slate-500 mt-0.5">시작 시 선택한 카테고리의 모든 전산재고는 0으로 리셋됩니다.</p>
+                    <h3 class="text-lg font-extrabold text-slate-900">새 재고조사 시작</h3>
+                    <p class="text-[13px] font-semibold text-slate-600 mt-0.5">지난번 숫자는 지우고 0부터 새로 셉니다.</p>
                 </div>
                 <button type="button" onclick="closeModal('modal-new-audit')" class="w-10 h-10 -mr-1 rounded-full text-slate-600 flex items-center justify-center press-effect" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
             </div>
             <div id="new-audit-active-warning" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3 py-2.5 text-[11px] font-bold text-amber-800 leading-relaxed"></div>
             <div>
-                <label class="block text-xs font-bold text-slate-600 mb-1.5">조사할 카테고리 선택</label>
+                <label class="block text-sm font-bold text-slate-700 mb-1.5">어떤 상품을 셀까요?</label>
                 <select id="select-audit-category" onchange="onNewAuditCategoryChange()" class="w-full h-11 px-3.5 rounded-xl border border-slate-300 bg-white text-sm font-extrabold text-slate-900"></select>
             </div>
-            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 flex flex-col gap-2.5">
-                <div id="new-quota-picker" data-label="내가 담당할 목표 품목수"></div>
-                <p class="text-[10px] font-semibold text-slate-500 leading-relaxed">🎯 목표 수량제 · 품목을 미리 묶지 않습니다. 매대에서 <b class="text-slate-700">먼저 스캔한 품목</b>이 내 실적으로 집계되고, 남은 수량은 뒤이어 참여하는 직원에게 배정됩니다.</p>
-            </div>
+            <details id="new-quota-more" class="rounded-2xl bg-slate-50 border border-slate-200 group">
+                <summary class="list-none cursor-pointer px-3.5 py-3 flex items-center justify-between gap-2"><span class="flex flex-col"><span class="text-[15px] font-extrabold text-slate-800">여러 명이 나눠 세기</span><span id="new-quota-summary" class="text-[13px] font-semibold text-slate-600">혼자 다 세면 그대로 두세요</span></span><svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0 text-slate-600 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+                <div class="px-3.5 pb-3.5 flex flex-col gap-2.5">
+                    <div id="new-quota-picker" data-label="내가 셀 상품 수"></div>
+                    <p class="text-[13px] font-semibold text-slate-600 leading-relaxed">먼저 찍은 상품이 내 몫으로 잡히고, 남은 상품은 뒤에 들어온 직원 몫이 돼요.</p>
+                </div>
+            </details>
             <div id="new-audit-notice-wrap" class="hidden">
                 <div class="flex items-center justify-between mb-1.5">
                     <label for="new-audit-notice" class="text-xs font-bold text-slate-600">직원 안내사항 (선택)</label>
                     <span id="new-audit-notice-count" class="text-[10px] font-semibold text-slate-400">0 / 1000</span>
                 </div>
                 <textarea id="new-audit-notice" rows="3" maxlength="1000" oninput="updateAuditNoticeCounter('new-audit-notice','new-audit-notice-count')" placeholder="예) 유통기한 임박 상품은 따로 빼 주세요. 진열대 뒤쪽 재고까지 세어 주세요." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 resize-y"></textarea>
-                <p class="text-[10px] font-semibold text-slate-500 mt-1">참여하는 직원이 실사 화면에 들어오면 먼저 보여 줍니다. 실사 중에도 고칠 수 있습니다.</p>
+                <p class="text-[10px] font-semibold text-slate-500 mt-1">참여하는 직원이 재고조사 화면에 들어오면 먼저 보여 줍니다. 재고조사 중에도 고칠 수 있습니다.</p>
             </div>
-            <button id="btn-confirm-start-audit" type="button" onclick="confirmStartNewAudit()" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold press-effect disabled:opacity-60">
-                전산재고 0 리셋 후 실사 시작
+            <button id="btn-confirm-start-audit" type="button" onclick="confirmStartNewAudit()" class="w-full h-14 rounded-2xl bg-blue-700 text-white text-base font-extrabold press-effect md-keep-shape disabled:opacity-60">
+                재고조사 시작
             </button>
         </div>
     </div>
 
     <!-- ========================================== -->
-    <!-- MODAL 2-1: 진행 중인 실사 참여 (목표 수량제)   -->
+    <!-- MODAL 2-1: 진행 중인 재고조사 참여 (목표 수량제)   -->
     <!-- ========================================== -->
     <div id="modal-join-audit" onclick="if(event.target === this) closeModal('modal-join-audit')" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl flex flex-col gap-4 max-h-[95vh] overflow-y-auto">
             <div class="flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                    <h3 class="text-base font-extrabold text-slate-900">진행 중인 실사 참여</h3>
-                    <p id="join-audit-subtitle" class="text-[11px] text-slate-500 mt-0.5 truncate">재고실사</p>
+                    <h3 class="text-base font-extrabold text-slate-900">진행 중인 재고조사 참여</h3>
+                    <p id="join-audit-subtitle" class="text-[11px] text-slate-500 mt-0.5 truncate">재고조사</p>
                 </div>
                 <button type="button" onclick="closeModal('modal-join-audit')" class="w-10 h-10 -mr-1 rounded-full text-slate-600 flex items-center justify-center press-effect shrink-0" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
             </div>
@@ -2024,12 +2030,12 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- MODAL 4: 실사 중 신규 품목 등록 모달          -->
+    <!-- MODAL 4: 재고조사 중 신규 품목 등록 모달          -->
     <!-- ========================================== -->
     <div id="modal-ws-add-item" class="hidden fixed inset-0 z-50 bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl flex flex-col gap-4">
             <div class="flex items-center justify-between">
-                <h3 class="text-base font-extrabold text-slate-900">실사 신규 품목 추가</h3>
+                <h3 class="text-base font-extrabold text-slate-900">재고조사 신규 품목 추가</h3>
                 <button type="button" onclick="closeModal('modal-ws-add-item')" class="w-10 h-10 -mr-1 rounded-full text-slate-600 flex items-center justify-center press-effect" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
             </div>
             <div class="flex items-center gap-3">
@@ -2056,12 +2062,12 @@
                     <input id="ws-add-sys-qty" type="number" inputmode="numeric" min="0" value="0" oninput="document.getElementById('ws-add-act-qty').value = Math.max(0, parseInt(this.value,10)||0)" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-sm font-extrabold text-center">
                 </div>
                 <div>
-                    <label class="block text-[11px] font-bold text-blue-600 mb-1">실사재고</label>
+                    <label class="block text-[11px] font-bold text-blue-600 mb-1">실재고</label>
                     <input id="ws-add-act-qty" type="number" inputmode="numeric" min="0" value="0" class="w-full h-10 px-3 rounded-xl border-2 border-blue-300 text-sm font-extrabold text-blue-600 text-center">
                 </div>
             </div>
             <button type="button" onclick="confirmWorkspaceAddItem()" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold press-effect">
-                품목 등록 및 실사 반영
+                품목 등록 및 재고조사 반영
             </button>
         </div>
     </div>
@@ -2157,7 +2163,7 @@
         <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl flex flex-col gap-4 max-h-[88vh]">
             <div class="flex items-center justify-between">
                 <div>
-                    <span id="report-mode-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-extrabold">실사 완료</span>
+                    <span id="report-mode-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-extrabold">재고조사 완료</span>
                     <h3 id="report-mode-title" class="text-base font-extrabold text-slate-900 mt-1">재고조사 결과 리포트</h3>
                 </div>
                 <button type="button" onclick="closeModal('modal-audit-report')" class="w-10 h-10 -mr-1 rounded-full text-slate-600 flex items-center justify-center press-effect" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
@@ -2641,7 +2647,7 @@
         }
 
         function ensureActiveAuditCategoryInMasterDb() {
-            // 클라우드 구조에서는 실사 품목이 카테고리를 기준으로 구성되므로 별도 복원이 필요 없습니다.
+            // 클라우드 구조에서는 재고조사 품목이 카테고리를 기준으로 구성되므로 별도 복원이 필요 없습니다.
         }
 
         function getCurrentStoreKey() {
@@ -2688,7 +2694,7 @@
             const btn = document.getElementById('btn-toggle-scan-accumulate');
             if (btn) {
                 btn.textContent = state.scanAccumulateMode
-                    ? '➕ 스캔 시 실사수량 +1 누적'
+                    ? '➕ 스캔 시 실재고 +1 누적'
                     : '✏️ 스캔 시 기존 수량 유지/덮어쓰기';
                 btn.className = state.scanAccumulateMode
                     ? 'px-2 py-0.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 text-[10px] font-extrabold press-effect'
@@ -2696,8 +2702,8 @@
             }
             showToast(
                 state.scanAccumulateMode
-                    ? '바코드 스캔 시마다 실사수량이 +1씩 자동 누적됩니다.'
-                    : '바코드 스캔 시 기존 실사수량을 그대로 불러와 수정합니다.'
+                    ? '바코드 스캔 시마다 실재고이 +1씩 자동 누적됩니다.'
+                    : '바코드 스캔 시 기존 실재고을 그대로 불러와 수정합니다.'
             );
         }
 
@@ -3412,7 +3418,7 @@
                                 품목 관리
                             </button>` : ''}
                             <button type="button" onclick="openNewAuditModal('${cat.id}')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold press-effect">
-                                실사 시작
+                                재고조사 시작
                             </button>
                         </div>
                     </div>
@@ -4583,7 +4589,7 @@
         }
 
         // ==========================================
-        // 6. 새 재고조사 시작 & 실사 워크스페이스
+        // 6. 새 재고조사 시작 & 재고조사 워크스페이스
         // ==========================================
         function openNewAuditModal(preselectCatId = '') {
             if (state.categories.length === 0) {
@@ -4608,8 +4614,8 @@
                 if (sameStoreAudit) {
                     const alloc = computeAuditAllocation(sameStoreAudit);
                     warnEl.textContent = blockedForStaff
-                        ? `⚠️ 진행 중인 [${sameStoreAudit.categoryName}] 실사가 있어 새로 시작할 수 없습니다. 대시보드의 [참여하기]로 합류해 주세요. (진행 중 실사를 끝내고 새로 시작하는 것은 점주만 가능)`
-                        : `⚠️ 진행 중인 [${sameStoreAudit.categoryName}] 실사(참여 ${alloc.rows.length}명 · ${alloc.checkedTotal}/${alloc.total} 확인)가 있습니다. 새로 시작하면 기존 실사는 리포트 없이 종료됩니다. 함께 하려면 대시보드의 [참여하기]를 이용하세요.`;
+                        ? `⚠️ 진행 중인 [${sameStoreAudit.categoryName}] 재고조사가 있어 새로 시작할 수 없습니다. 대시보드의 [참여하기]로 합류해 주세요. (진행 중 재고조사를 끝내고 새로 시작하는 것은 점주만 가능)`
+                        : `⚠️ 진행 중인 [${sameStoreAudit.categoryName}] 재고조사(참여 ${alloc.rows.length}명 · ${alloc.checkedTotal}/${alloc.total} 확인)가 있습니다. 새로 시작하면 기존 재고조사는 리포트 없이 종료됩니다. 함께 하려면 대시보드의 [참여하기]를 이용하세요.`;
                     warnEl.classList.remove('hidden');
                 } else {
                     warnEl.classList.add('hidden');
@@ -4629,6 +4635,8 @@
             const cat = state.categories.find(c => c.id === catId);
             const total = cat ? cat.items.length : 0;
             setupQuotaPicker('new', total, total, 0);
+            const more = document.getElementById('new-quota-more');
+            if (more) more.open = false;
         }
 
         async function confirmStartNewAudit() {
@@ -4636,7 +4644,7 @@
             if (btn && btn.disabled) return;
             const catId = document.getElementById('select-audit-category').value;
             const quota = getQuotaPickerValue('new');
-            setButtonBusy(btn, true, '실사 시작 중...');
+            setButtonBusy(btn, true, '재고조사 시작 중...');
             const noticeText = canDeleteActiveAudit() ? (document.getElementById('new-audit-notice')?.value || '') : '';
             const ok = await startAuditForCategory(catId, quota, noticeText);
             setButtonBusy(btn, false);
@@ -4676,9 +4684,9 @@
                     const sSnap = await tx.get(storeRef());
                     const current = sSnap.exists() ? (sSnap.data().activeAudit || null) : null;
                     const currentId = current && current.auditId ? current.auditId : null;
-                    // 그 사이 다른 근무자가 실사를 시작했으면 덮어쓰지 않음
+                    // 그 사이 다른 근무자가 재고조사를 시작했으면 덮어쓰지 않음
                     if (currentId && currentId !== state.newAuditBaseKey) return { status: 'conflict', remoteMeta: current };
-                    // 진행 중 실사를 끝내고 새로 시작하는 것은 점주만 (보안 규칙에서도 막음)
+                    // 진행 중 재고조사를 끝내고 새로 시작하는 것은 점주만 (보안 규칙에서도 막음)
                     if (currentId && !canDeleteActiveAudit()) return { status: 'needManager' };
                     tx.update(storeRef(), { activeAudit: meta, updatedAt: now });
                     if (currentId) tx.update(auditRef(currentId), { status: 'deleted', endedAt: now });
@@ -4687,19 +4695,19 @@
                     return { status: 'ok', replacedId: currentId };
                 }, USER_ACTION_TX_OPTIONS);
             } catch (err) {
-                showToast(`클라우드 연결 오류로 실사를 시작하지 못했습니다 (${describeCloudError(err, '실사 시작')}). 잠시 후 다시 시도해 주세요.`, 'error');
+                showToast(`클라우드 연결 오류로 재고조사를 시작하지 못했습니다 (${describeCloudError(err, '재고조사 시작')}). 잠시 후 다시 시도해 주세요.`, 'error');
                 return false;
             }
 
             if (res.status === 'needManager') {
-                showToast('진행 중인 재고조사가 있어 새로 시작할 수 없습니다. 진행 중인 실사에 [참여하기]로 합류해 주세요.', 'error');
+                showToast('진행 중인 재고조사가 있어 새로 시작할 수 없습니다. 진행 중인 재고조사에 [참여하기]로 합류해 주세요.', 'error');
                 return false;
             }
             if (res.status === 'conflict') {
                 closeModal('modal-new-audit');
                 refreshDashboardUI();
                 showView('view-dashboard');
-                showToast(`방금 다른 근무자가 [${(res.remoteMeta && res.remoteMeta.categoryName) || ''}] 실사를 시작했습니다. 참여 화면으로 이동합니다.`, 'info');
+                showToast(`방금 다른 근무자가 [${(res.remoteMeta && res.remoteMeta.categoryName) || ''}] 재고조사를 시작했습니다. 참여 화면으로 이동합니다.`, 'info');
                 const remoteId = res.remoteMeta && res.remoteMeta.auditId;
                 await waitForCloudCondition(() => state.activeAudit && state.activeAudit.auditId === remoteId && state.activeAudit.membersLoaded);
                 resumeActiveAudit();
@@ -4724,7 +4732,7 @@
 
         function resumeActiveAudit() {
             if (!state.activeAudit) return;
-            // 이미 참여 중이면 바로 실사 화면, 처음 합류하는 직원이면 담당 품목수 선택 팝업
+            // 이미 참여 중이면 바로 재고조사 화면, 처음 합류하는 직원이면 담당 품목수 선택 팝업
             if (isMyParticipation(state.activeAudit)) {
                 openWorkspaceView();
             } else {
@@ -4842,7 +4850,7 @@
         }
 
         // --- 순수 배정 규칙 (로컬 모드와 클라우드 트랜잭션이 같은 규칙을 공유) ---
-        // --- 클라우드 원본 문서 → 실사 객체 재구성 ---
+        // --- 클라우드 원본 문서 → 재고조사 객체 재구성 ---
         // 사용자가 직접 누른 작업(시작·참여·목표 변경·삭제·완료)은 동시 쓰기와 겹쳐도 끝까지 가도록 재시도를 넉넉히
         const USER_ACTION_TX_OPTIONS = { maxAttempts: 10 };
 
@@ -4973,7 +4981,7 @@
             return p.value;
         }
 
-        // --- 진행 중인 실사 참여 팝업 ---
+        // --- 진행 중인 재고조사 참여 팝업 ---
         function openJoinAuditModal() {
             if (!state.activeAudit) return;
             renderJoinAuditModal(true);
@@ -4988,7 +4996,7 @@
             }
             const alloc = computeAuditAllocation(audit);
             document.getElementById('join-audit-subtitle').textContent =
-                `${audit.categoryName} 재고실사 · ${audit.startedAt || ''} 시작 · 참여 ${alloc.rows.length}명`;
+                `${audit.categoryName} 재고조사 · ${audit.startedAt || ''} 시작 · 참여 ${alloc.rows.length}명`;
             document.getElementById('join-stat-total').textContent = `${alloc.total}종`;
             document.getElementById('join-stat-assigned').textContent = `${alloc.assigned}종`;
             document.getElementById('join-stat-unassigned').textContent = `${alloc.unassigned}종`;
@@ -5024,7 +5032,7 @@
             if (ok) closeModal('modal-join-audit');
         }
 
-        // 클라우드에서 실사 정원 계산에 필요한 값(전체 품목 수, 참여자별 목표·실적)을 트랜잭션 안에서 읽음
+        // 클라우드에서 재고조사 정원 계산에 필요한 값(전체 품목 수, 참여자별 목표·실적)을 트랜잭션 안에서 읽음
         async function readAuditAllocationInTx(tx, auditId, categoryId) {
             const aSnap = await tx.get(auditRef(auditId));
             const auditData = aSnap.exists() ? (aSnap.data() || {}) : {};
@@ -5069,7 +5077,7 @@
                     return { status: 'joined', granted, requested: want };
                 }, USER_ACTION_TX_OPTIONS);
             } catch (err) {
-                showToast(`클라우드 연결 오류로 참여하지 못했습니다 (${describeCloudError(err, '실사 참여')}). 잠시 후 다시 시도해 주세요.`, 'error');
+                showToast(`클라우드 연결 오류로 참여하지 못했습니다 (${describeCloudError(err, '재고조사 참여')}). 잠시 후 다시 시도해 주세요.`, 'error');
                 return false;
             }
             if (res.status === 'gone' || res.status === 'changed') {
@@ -5080,7 +5088,7 @@
             }
             await waitForCloudCondition(() => state.activeAudit && state.activeAudit.auditId === auditId && isMyParticipation(state.activeAudit));
             if (res.status === 'already') {
-                showToast('이미 참여 중인 실사입니다.', 'info');
+                showToast('이미 참여 중인 재고조사입니다.', 'info');
             } else if (res.granted === 0) {
                 showToast('모든 품목이 이미 배정되었습니다. 전체 보기 모드로 참여합니다.', 'info');
             } else if (res.granted < res.requested) {
@@ -5185,7 +5193,7 @@
                 return false;
             }
             if (res.status !== 'ok') {
-                showToast(res.status === 'notMember' ? '먼저 실사에 참여해 주세요.' : '실사 정보가 변경되었습니다. 다시 시도해 주세요.', 'error');
+                showToast(res.status === 'notMember' ? '먼저 재고조사에 참여해 주세요.' : '재고조사 정보가 변경되었습니다. 다시 시도해 주세요.', 'error');
                 return true;
             }
             scheduleAuditUiRefresh();
@@ -5386,6 +5394,19 @@
             const alloc = computeAuditAllocation(audit);
             const myId = getMyParticipantIdentity().userId;
             const row = alloc.rows.find(r => r.userId === myId);
+            // 혼자 셀 때(목표 = 전체): 목표·미배정 없이 '셌어요'만
+            const solo = alloc.rows.length <= 1 && (!row || row.quota === 0 || row.quota >= alloc.total);
+            const sumEl = document.getElementById('ws-summary');
+            if (sumEl) sumEl.classList.toggle('ws2-solo', solo);
+            const labEl = document.getElementById('ws-sum-label');
+            if (labEl) labEl.textContent = solo ? '셌어요' : '내 목표';
+            if (solo) {
+                const left = alloc.total - alloc.checkedTotal;
+                countEl.innerHTML = `<b>${alloc.checkedTotal}</b><small> / ${alloc.total}종</small>`;
+                barEl.style.width = alloc.total ? `${Math.round((alloc.checkedTotal / alloc.total) * 100)}%` : '0%';
+                badgesEl.innerHTML = `<span>남은 <b>${left}</b>종</span>`;
+                return;
+            }
             if (!row) {
                 countEl.textContent = '미참여';
                 barEl.style.width = '0%';
@@ -5425,7 +5446,7 @@
         function updateWorkspaceHeaderAndProgress() {
             if (!state.activeAudit) return;
             const audit = state.activeAudit;
-            document.getElementById('ws-header-title').textContent = `${audit.categoryName} 재고실사`;
+            document.getElementById('ws-header-title').textContent = `${audit.categoryName} 재고조사`;
             document.getElementById('ws-header-subtitle').textContent = `${audit.storeName} · ${state.staffName || audit.staffName}`;
             document.getElementById('ws-cat-badge').textContent = audit.categoryName;
             document.getElementById('ws-store-badge').textContent = audit.storeName;
@@ -5542,7 +5563,7 @@
             const code = escapeHtml(item.code);
             const diff = item.actualQty - item.systemQty;
             const tone = !item.checked ? 'todo' : (diff === 0 ? 'ok' : 'bad');
-            const label = !item.checked ? '미확인' : diff === 0 ? '일치' : diff < 0 ? `${-diff}개 부족` : `${diff}개 많음`;
+            const label = !item.checked ? '아직 안 셈' : diff === 0 ? '일치' : diff < 0 ? `${-diff}개 부족` : `${diff}개 많음`;
             const hasPrice = item.hasPrice !== undefined ? Boolean(item.hasPrice) : (Number(item.price) > 0);
             const price = hasPrice ? formatPriceWon(item.price) : '<span class="text-amber-700">판매가 없음</span>';
             let who = '';
@@ -5551,16 +5572,16 @@
                     ? ' · <span class="ws2-mine">내 것</span>'
                     : ` · <span class="ws2-other">${escapeHtml(item.claimedByName || '다른 직원')}</span>`;
             }
-            const ph = item.photo ? `<img src="${item.photo}" alt="">` : '<span class="msr" aria-hidden="true">add_a_photo</span>';
+            const ph = item.photo ? `<img src="${item.photo}" alt="">` : '';
             return `
                 <div id="ws-card-${code}" class="ws2-card ws2-${tone}" role="button" tabindex="0" onclick="wsOpenItemPage('${code}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();wsOpenItemPage('${code}')}" title="눌러서 수량 보기·고치기">
-                    <div class="ws2-ph${item.photo ? '' : ' ws2-ph-empty'}" onclick="event.stopPropagation(); handleWsItemPhotoClick('${code}')" title="${item.photo ? '사진 크게 보기' : '사진 찍기'}">${ph}</div>
+                    ${item.photo ? `<div class="ws2-ph" onclick="event.stopPropagation(); handleWsItemPhotoClick('${code}')" title="사진 크게 보기">${ph}</div>` : ''}
                     <div class="ws2-mid">
                         <div class="ws2-nm">${escapeHtml(item.name)}</div>
                         <div class="ws2-sub">${code} · ${price}${who}</div>
                     </div>
                     <div class="ws2-qt">
-                        <div class="ws2-n">전산 ${item.systemQty} · 실사 <b>${item.actualQty}</b></div>
+                        ${item.checked ? `<div class="ws2-n">전산 ${item.systemQty} · 실재고 <b>${item.actualQty}</b></div>` : ''}
                         <span data-ws-check="${item.checked ? 'done' : 'todo'}" class="ws2-st ws2-st-${tone}">${label}</span>
                     </div>
                 </div>`;
@@ -5962,7 +5983,7 @@
         // ==========================================
         function openBarcodeScannerModal() {
             if (!state.activeAudit) {
-                showToast('진행 중인 재고실사가 없습니다.', 'error');
+                showToast('진행 중인 재고조사가 없습니다.', 'error');
                 return;
             }
             state.barcodeScannerMode = 'workspace';
@@ -6242,10 +6263,10 @@
         function releaseCanvas(c) { try { if (c) { c.width = 0; c.height = 0; } } catch (_) {} }
         function crashGuardWhere() {
             const open = id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); };
-            if (open('modal-barcode-scanner')) return (state.barcodeScannerMode === 'receiving' ? '입고 검수' : '재고실사') + ' 바코드 스캔';
+            if (open('modal-barcode-scanner')) return (state.barcodeScannerMode === 'receiving' ? '입고 검수' : '재고조사') + ' 바코드 스캔';
             if (open('modal-receiving-capture')) return '입고 전표 촬영(글자 인식)';
             if (open('view-receiving')) return '입고 검수';
-            if (open('view-workspace')) return '재고실사';
+            if (open('view-workspace')) return '재고조사';
             if (open('view-dashboard')) return '첫 화면';
             return '로그인/로딩';
         }
@@ -7241,7 +7262,7 @@
                 const tail = escapeHtml(String(it.code).slice(-digits.length));
                 const qty = rcvMode
                     ? `입고 ${Number(it.checkedQty) || 0} / 전표 ${Number(it.expectedQty) || 0}`
-                    : `전산 ${Number(it.systemQty) || 0} · 실사 ${Number(it.actualQty) || 0}`;
+                    : `전산 ${Number(it.systemQty) || 0} · 실재고 ${Number(it.actualQty) || 0}`;
                 const done = Boolean(it.checked);
                 return `<button type="button" role="option" data-suffix-code="${code}" onclick="barcodeSuffixPick('${code}')" class="w-full min-h-[52px] px-3 py-2 rounded-xl border border-slate-300 border-solid bg-white text-left flex items-center gap-2.5 press-effect md-keep-shape">
                     <span class="flex-1 min-w-0">
@@ -7381,7 +7402,7 @@
             if (photoUrl) {
                 box.innerHTML = `<img src="${photoUrl}" class="w-full h-full object-cover">`;
             } else {
-                box.innerHTML = `<span class="text-4xl">📷</span><span class="text-[15px] font-extrabold mt-1.5 leading-tight text-center">눌러서<br>사진 찍기</span>`;
+                box.innerHTML = `<span class="msr msr-24" aria-hidden="true">add_a_photo</span><span class="text-[12px] font-extrabold mt-0.5 leading-tight text-center">사진 찍기</span>`;
             }
         }
 
@@ -7392,7 +7413,7 @@
             if (prog && a) prog.textContent = `${a.items.filter(i => i.checked).length} / ${a.items.length}`;
             const st = document.getElementById('scan-page-status');
             if (st) {
-                st.textContent = item && item.checked ? '확인 완료' : '미확인';
+                st.textContent = item && item.checked ? '확인 완료' : '아직 안 셈';
                 st.className = `inline-block px-2.5 py-1 rounded-lg text-[13px] font-extrabold ${item && item.checked ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}`;
             }
             const fold = document.getElementById('barcode-pos-fold');
@@ -7475,7 +7496,7 @@
         }
 
         // ==========================================
-        // 재고실사 말로 입력: 스캔하면 "신라면, 전산재고 몇 개예요?" → "실재고도 5개 맞아요?"
+        // 재고조사 말로 입력: 스캔하면 "신라면, 전산재고 몇 개예요?" → "실재고도 5개 맞아요?"
         // 대답은 '네' 또는 수량. 끝나면 자동 저장하고 촬영 대기로
         // ==========================================
         const auditVoice = {
@@ -7788,7 +7809,7 @@
             saveScannedMatchQuantities();
             setBarcodeAutoIgnore(code, 0, true);
             if (rcvSpeech.supported && rcvPromptMode() !== 'off') rcvSpeak(sys === act ? '저장했어요.' : `실재고 ${act}개, 저장했어요.`);
-            showToast(`🎤 “${heard}” → 전산 ${sys} · 실사 ${act} 저장`, 'success');
+            showToast(`🎤 “${heard}” → 전산 ${sys} · 실재고 ${act} 저장`, 'success');
         }
         // 멈추기 (입력한 값은 그대로 둠)
         function auditVoiceStop() {
@@ -7857,11 +7878,11 @@
             if (!pack) { el.className = 'hidden'; el.innerHTML = ''; return; }
             el.className = 'flex items-center gap-2 rounded-xl bg-white border-2 border-amber-300 px-2.5 py-2';
             el.innerHTML = `<span class="msr msr-24 text-amber-700" aria-hidden="true">package_2</span>
-                <p class="flex-1 min-w-0 text-xs font-extrabold text-slate-800">박스 바코드${pack.common ? ' (공용 DB)' : ''} · 1박스 = ${pack.qty}개${applied ? ` <span class="text-amber-800">→ 실사 +${pack.qty} 반영</span>` : ''}</p>
+                <p class="flex-1 min-w-0 text-xs font-extrabold text-slate-800">박스 바코드${pack.common ? ' (공용 DB)' : ''} · 1박스 = ${pack.qty}개${applied ? ` <span class="text-amber-800">→ 실재고 +${pack.qty} 반영</span>` : ''}</p>
                 ${applied ? '' : `<button type="button" onclick="auditPackAddOne()" class="h-9 px-2.5 rounded-lg bg-amber-600 text-white text-xs font-extrabold press-effect">+${pack.qty}</button>`}
                 <button type="button" onclick="auditOpenPackLink('${escapeHtml(pack.box)}')" class="h-9 px-2.5 rounded-lg border border-slate-300 bg-white text-[11px] font-extrabold text-slate-700 press-effect">바꾸기</button>`;
         }
-        // 박스 1개만큼 실사 수량에 더함
+        // 박스 1개만큼 실재고에 더함
         function auditPackAddOne() {
             const p = state.auditLastPack;
             if (!p) return;
@@ -7869,7 +7890,7 @@
             act.value = Math.max(0, (parseInt(act.value, 10) || 0) + p.qty);
             state.matchEdited = true;
             if (typeof auditVoiceStop === 'function') auditVoiceStop();
-            showToast(`박스 1개 = ${p.qty}개를 실사 수량에 더했습니다. [저장]을 눌러 주세요.`, 'success');
+            showToast(`박스 1개 = ${p.qty}개를 실재고에 더했습니다. [저장]을 눌러 주세요.`, 'success');
         }
         function auditOpenPackLink(code) {
             const box = normalizeBarcodeString(code);
@@ -7919,7 +7940,7 @@
             scheduleSaveState();
             updateWorkspaceHeaderAndProgress();
             renderWorkspaceItems();
-            showToast(`${item.name} 저장 완료 (전산 ${sysVal} / 실사 ${actVal})`, 'success');
+            showToast(`${item.name} 저장 완료 (전산 ${sysVal} / 실재고 ${actVal})`, 'success');
             state.matchEdited = false;
 
             state.matchedBarcodeItem = null;
@@ -8032,14 +8053,14 @@
                     const sSnap = await tx.get(storeRef());
                     const meta = sSnap.exists() ? sSnap.data().activeAudit : null;
                     if (!meta) return { status: 'gone' };
-                    // 그 사이 다른 근무자가 새 실사를 시작했다면 엉뚱한 실사를 지우지 않음
+                    // 그 사이 다른 근무자가 새 재고조사를 시작했다면 엉뚱한 재고조사를 지우지 않음
                     if (meta.auditId !== auditId) return { status: 'changed' };
                     tx.update(storeRef(), { activeAudit: null, lastAuditEvent: event, updatedAt: Date.now() });
                     tx.update(auditRef(auditId), { status: 'deleted', endedAt: Date.now() });
                     return { status: 'ok' };
                 }, USER_ACTION_TX_OPTIONS);
             } catch (err) {
-                showToast(`클라우드 연결 오류로 삭제하지 못했습니다 (${describeCloudError(err, '실사 삭제')}). 잠시 후 다시 시도해 주세요.`, 'error');
+                showToast(`클라우드 연결 오류로 삭제하지 못했습니다 (${describeCloudError(err, '재고조사 삭제')}). 잠시 후 다시 시도해 주세요.`, 'error');
                 return false;
             }
             if (res.status === 'changed') {
@@ -8130,13 +8151,13 @@
             lines.push(`----------------------------------------`);
 
             if (diffItems.length === 0) {
-                lines.push(`모든 품목 전산재고와 실사재고가 일치합니다.`);
+                lines.push(`모든 품목 전산재고와 실재고가 일치합니다.`);
             } else {
                 lines.push(`[과부족 상세 내역]`);
                 diffItems.forEach((item, idx) => {
                     const diff = item.actualQty - item.systemQty;
                     const sign = diff > 0 ? `+${diff}` : `${diff}`;
-                    lines.push(`${idx + 1}. ${item.name} (${item.code}) : 전산 ${item.systemQty} / 실사 ${item.actualQty} (차이 ${sign})`);
+                    lines.push(`${idx + 1}. ${item.name} (${item.code}) : 전산 ${item.systemQty} / 실재고 ${item.actualQty} (차이 ${sign})`);
                 });
             }
 
@@ -8170,7 +8191,7 @@
                     return { status: 'ok' };
                 }, USER_ACTION_TX_OPTIONS);
             } catch (err) {
-                showToast(`클라우드 연결 오류로 완료 처리하지 못했습니다 (${describeCloudError(err, '실사 완료')}). 잠시 후 다시 시도해 주세요.`, 'error');
+                showToast(`클라우드 연결 오류로 완료 처리하지 못했습니다 (${describeCloudError(err, '재고조사 완료')}). 잠시 후 다시 시도해 주세요.`, 'error');
                 return;
             }
             if (res.status !== 'ok') {
@@ -8205,7 +8226,7 @@
             const title = document.getElementById('report-mode-title');
             const next = document.getElementById('btn-report-next');
             if (badge) {
-                badge.textContent = partial ? '진행 중 · 확인한 품목만' : '실사 완료';
+                badge.textContent = partial ? '진행 중 · 확인한 품목만' : '재고조사 완료';
                 badge.className = partial ? 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold'
                                           : 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-extrabold';
             }
@@ -8239,12 +8260,12 @@
                 alloc.rows.forEach(r => lines.push(`- ${r.name}: ${r.done}종 / 목표 ${r.quota}종`));
             }
             lines.push(`----------------------------------------`);
-            if (diff.length === 0) lines.push(`확인한 품목은 모두 전산재고와 실사재고가 일치합니다.`);
+            if (diff.length === 0) lines.push(`확인한 품목은 모두 전산재고와 실재고가 일치합니다.`);
             else {
                 lines.push(`[과부족 상세 내역]`);
                 diff.forEach((item, idx) => {
                     const d = item.actualQty - item.systemQty;
-                    lines.push(`${idx + 1}. ${item.name} (${item.code}) : 전산 ${item.systemQty} / 실사 ${item.actualQty} (차이 ${d > 0 ? '+' + d : d})`);
+                    lines.push(`${idx + 1}. ${item.name} (${item.code}) : 전산 ${item.systemQty} / 실재고 ${item.actualQty} (차이 ${d > 0 ? '+' + d : d})`);
                 });
             }
             if (same.length) {
@@ -8291,13 +8312,13 @@
         //  데이터 구조 (보안 규칙 firestore.rules 로 '내 매장' 데이터만 접근 가능)
         //   users/{uid}                        내 계정(이름·소속 매장)
         //   joinCodes/{매장코드}                직원 합류용 매장코드 → 매장 ID
-        //   stores/{매장ID}                     매장 정보 · 진행 중 실사 요약 · 마지막 실사 이벤트
+        //   stores/{매장ID}                     매장 정보 · 진행 중 재고조사 요약 · 마지막 재고조사 이벤트
         //     members/{uid}                     소속 직원(점주/스태프)
         //     categories/{카테고리ID}           카테고리별 품목 목록 (카테고리마다 문서 1개)
         //     photos/{상품코드}                 제품 사진 (품목마다 문서 1개)
-        //     auditHistory/{실사ID}             완료된 재고조사 리포트
-        //     audits/{실사ID}                   재고조사
-        //       items/{상품코드}                품목별 실사 수량 · 선점 (품목마다 문서 1개)
+        //     auditHistory/{재고조사ID}             완료된 재고조사 리포트
+        //     audits/{재고조사ID}                   재고조사
+        //       items/{상품코드}                품목별 실재고 · 선점 (품목마다 문서 1개)
         //       members/{uid}                   참여자별 목표 · 실적
         // ==========================================
         // Firebase 콘솔 → 프로젝트 설정 → 내 앱 → SDK 설정 및 구성(firebaseConfig)
@@ -12120,7 +12141,7 @@
         }
 
         // ==========================================
-        // 재고실사: 수량 입력을 마치면(키보드 닫기) 자동 저장 → 바로 다음 스캔
+        // 재고조사: 수량 입력을 마치면(키보드 닫기) 자동 저장 → 바로 다음 스캔
         //           저장 안 한 카드가 있는데 다른 바코드를 찍으면 먼저 저장
         // ==========================================
         function auditMatchInputIds() { return ['barcode-match-sys-input', 'barcode-match-act-input']; }
@@ -12142,7 +12163,7 @@
             if (!e.target || !auditMatchInputIds().includes(e.target.id)) return;
             setTimeout(() => {
                 const a = document.activeElement;
-                if (a && auditMatchInputIds().includes(a.id)) return;          // 전산 → 실사 칸으로 옮겨 가는 중
+                if (a && auditMatchInputIds().includes(a.id)) return;          // 전산 → 재고조사 칸으로 옮겨 가는 중
                 if (state.barcodeScannerMode !== 'workspace' || document.getElementById('modal-barcode-scanner').classList.contains('hidden')) return;
                 if (typeof auditVoiceActive === 'function' && auditVoiceActive()) return;
                 if (!state.matchedBarcodeItem || !state.matchEdited) return;
@@ -12583,7 +12604,7 @@
             if (editBtn) editBtn.classList.toggle('hidden', !managerView);
         }
 
-        // 실사 화면에 들어왔을 때, 처음 보거나 바뀐 안내사항이면 팝업으로 보여 줌
+        // 재고조사 화면에 들어왔을 때, 처음 보거나 바뀐 안내사항이면 팝업으로 보여 줌
         function maybeShowAuditNoticePopup() {
             const audit = state.activeAudit;
             const notice = getAuditNotice(audit);
@@ -12910,13 +12931,13 @@
                 cloud.auditItems = snap.docs.map(d => d.data());
                 cloud.auditItemsAuditId = auditId;
                 scheduleCloudRebuild();
-            }, err => onCloudListenerError(err, '실사 품목'));
+            }, err => onCloudListenerError(err, '재고조사 품목'));
             cloud.unsub.auditMembers = cloudFns.onSnapshot(storeColRef('audits', auditId, 'members'), snap => {
                 if (cloud.auditId !== auditId) return;
                 cloud.auditMembers = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
                 cloud.auditMembersAuditId = auditId;
                 scheduleCloudRebuild();
-            }, err => onCloudListenerError(err, '실사 참여자'));
+            }, err => onCloudListenerError(err, '재고조사 참여자'));
         }
 
         // --- 카테고리 ---
@@ -13088,7 +13109,7 @@
             if (!document.getElementById('modal-category-db').classList.contains('hidden')) renderManageCategoryItemsList();
         }
 
-        // --- 실사 품목 저장 (품목마다 문서 1개, 선점 정보는 트랜잭션에서만 기록) ---
+        // --- 재고조사 품목 저장 (품목마다 문서 1개, 선점 정보는 트랜잭션에서만 기록) ---
         function serializeAuditItemForCloud(it, auditId) {
             return {
                 code: String(it.code),
@@ -13112,7 +13133,7 @@
                 .catch(err => reportCloudSyncError(err, '품목 저장'));
         }
 
-        // 완료·삭제된 실사의 품목·참여자 문서 정리 (완료 리포트는 auditHistory 에 따로 남음)
+        // 완료·삭제된 재고조사의 품목·참여자 문서 정리 (완료 리포트는 auditHistory 에 따로 남음)
         async function cleanupAuditDocs(auditId) {
             if (!cloudSessionReady() || !auditId) return;
             try {
@@ -13131,11 +13152,11 @@
                     if (n % 400 !== 0) await batch.commit();
                 }
             } catch (err) {
-                console.warn('[cloud] 실사 정리 실패(무시해도 됨):', err);
+                console.warn('[cloud] 재고조사 정리 실패(무시해도 됨):', err);
             }
         }
 
-        // 이 기기에서 실사를 끝낸 직후: 실시간 반영을 기다리지 않고 화면 상태를 맞춤
+        // 이 기기에서 재고조사를 끝낸 직후: 실시간 반영을 기다리지 않고 화면 상태를 맞춤
         function markActiveAuditEndedLocally(event) {
             if (cloud.store) cloud.store = { ...cloud.store, activeAudit: null, lastAuditEvent: event || cloud.store.lastAuditEvent || null };
             subscribeAuditData(null);
@@ -13151,7 +13172,7 @@
             }, 0);
         }
 
-        // 실사 품목 = 카테고리 품목(기본값: 전산 0 · 실사 0) + 입력된 품목 문서
+        // 재고조사 품목 = 카테고리 품목(기본값: 전산 0 · 실재고 0) + 입력된 품목 문서
         function rebuildActiveAuditFromCloud() {
             const meta = cloud.store && cloud.store.activeAudit && cloud.store.activeAudit.auditId ? cloud.store.activeAudit : null;
             if (!meta) return null;
@@ -13267,7 +13288,7 @@
             const ev = cloud.store.lastAuditEvent || null;
 
             if (prevAudit && !nextAudit) {
-                // 다른 기기에서 실사를 완료·삭제함
+                // 다른 기기에서 재고조사를 완료·삭제함
                 pendingClaimQueue.clear();
                 cloud.optimisticClaims.clear();
                 closeAuditRelatedModals();
@@ -13285,7 +13306,7 @@
                 showToast(`새 [${nextAudit.categoryName}] 재고조사가 시작되었습니다. [참여하기]로 합류해 주세요.`, 'info');
             }
 
-            // 로그인 직후 첫 화면: 참여 중인 실사가 있으면 실사 화면, 아니면 대시보드
+            // 로그인 직후 첫 화면: 참여 중인 재고조사가 있으면 재고조사 화면, 아니면 대시보드
             if (!cloud.initialRouteDone) {
                 if (!cloud.categoriesHydrated || (nextAudit && !nextAudit.membersLoaded)) return;
                 cloud.initialRouteDone = true;
