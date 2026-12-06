@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.06-6';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.07-1';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -10640,6 +10640,35 @@
                 });
             }
 
+            // 아신 전표 모양: … 규격 · 발주단위 · 배수 · 발주량 · (결품 사유) · 행수 · 출고량 · (검수) · 매가단가
+            // 잘 읽힌 줄들로 칸 위치를 익힌 뒤, 모든 줄에서 '출고량' 칸의 숫자를 수량으로 씀
+            // 출고량 칸이 흐려 안 읽히면 발주량(또는 발주단위×배수)으로 채우고 '확인 필요' 표시 (줄 번호를 수량으로 쓰지 않음)
+            function shipQtyByColumn(rows) {
+                const good = [];
+                rows.forEach((r, i) => {
+                    const v = r.it.map(o => o.v), n = v.length;
+                    if (r.price != null && n >= 5 && v[n - 2] === i + 1 && v[n - 5] * v[n - 4] === v[n - 3]) good.push(r.it.slice(n - 5));
+                });
+                if (good.length < 3 || good.length < rows.length * 0.3) return;
+                const X = [0, 1, 2, 3, 4].map(k => median(good.map(g => g[k].x)));      // 발주단위 · 배수 · 발주량 · 행수 · 출고량
+                const gap = Math.min(...[1, 2, 3, 4].map(k => X[k] - X[k - 1]));
+                if (!(gap > 0)) return;
+                const at = (r, x) => {
+                    const c = r.it.filter(o => Math.abs(o.x - x) < 0.45 * gap).sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x))[0];
+                    return c ? c.v : null;
+                };
+                rows.forEach(r => {
+                    if (r.price == null) return;
+                    const [unit, mult, ord, line, ship] = X.map(x => at(r, x));
+                    const byUnits = unit != null && mult != null ? unit * mult : null;
+                    const order = ord != null && (byUnits == null || byUnits === ord) ? ord : (ord == null ? byUnits : null);
+                    r.orderQty = order;
+                    if (line != null) r.line = line;
+                    if (ship != null) { r.qty = ship; r.qtyGuess = false; }
+                    else { r.qty = order; r.qtyGuess = order != null; }
+                });
+            }
+
             function parseSlip(result) {
                 const toks = result.tokens.map(t => ({ ...t, raw: t.t.replace(/\s+/g, ' ').trim(), t: t.t.replace(/\s+/g, '') }));
                 // 기울기 보정
@@ -10675,14 +10704,15 @@
                         orderQty: null,   // 예전 전표 모양: 발주수량 칸을 확실히 모름
                         price: priceTok ? toInt(priceTok.t) : null,
                         ocrName, nameScore: Math.round(nameScore * 1000) / 1000,
-                        cy: ct.cy
+                        cy: ct.cy, it: nums.filter(t => /^\d+$/.test(t.t)).map(t => ({ v: Number(t.t), x: t.cx }))
                     };
                 });
+                shipQtyByColumn(rows);
                 rows.forEach((r, i) => {
                     const flags = [];
                     if (!r.codeOk) flags.push('code');
                     if (r.line !== i + 1) flags.push('line');
-                    if (r.qty == null || r.qty <= 0) flags.push('qty');
+                    if (r.qty == null || r.qty <= 0 || r.qtyGuess) flags.push('qty');
                     if (r.price == null) flags.push('price');
                     r.flags = flags;
                 });
@@ -10708,7 +10738,7 @@
                 const sumAmount = rows.reduce((s, r) => s + (r.qty || 0) * (r.price || 0), 0);
                 return {
                     slipNo, slipBarcode, orderDate: dates[0] || '', deliveryDate: dates[1] || '', page,
-                    rows: rows.map(({ cy, ...r }) => r),
+                    rows: rows.map(({ cy, it, ...r }) => r),
                     totalQty, totalAmount, sumQty, sumAmount,
                     qtyMatch: totalQty != null && totalQty === sumQty,
                     amountMatch: totalAmount != null && totalAmount === sumAmount,
@@ -12040,7 +12070,7 @@
                             slipNo: parsed.slipNo, page: parsed.page, orderDate: parsed.orderDate, deliveryDate: parsed.deliveryDate,
                             totalQty: parsed.totalQty, totalAmount: parsed.totalAmount
                         };
-                        page.rows = parsed.rows.map((r, i) => ({ rid: page.id + '-' + i, code: r.code, qty: r.qty == null ? 0 : r.qty, price: r.price || 0, line: r.line, orderQty: r.orderQty == null ? null : Number(r.orderQty), shortMark: Boolean(r.shortMark), name: '', ocrName: r.ocrName || '', nameScore: Number(r.nameScore) || 0, flags: r.flags.slice() }));
+                        page.rows = parsed.rows.map((r, i) => ({ rid: page.id + '-' + i, code: r.code, qty: r.qty == null ? 0 : r.qty, price: r.price || 0, line: r.line, orderQty: r.orderQty == null ? null : Number(r.orderQty), shortMark: Boolean(r.shortMark), qtyGuess: Boolean(r.qtyGuess), name: '', ocrName: r.ocrName || '', nameScore: Number(r.nameScore) || 0, flags: r.flags.slice() }));
                         page.status = 'done';
                         const dup = rcvCap.pages.find(p => p !== page && p.status === 'done' && p.meta.slipNo && p.meta.slipNo === page.meta.slipNo && (p.meta.page || '') === (page.meta.page || '')
                             && p.rows.length === page.rows.length && p.rows.every((r, i) => page.rows[i] && r.code === page.rows[i].code));
@@ -12090,6 +12120,7 @@
             if (!PRODUCT_CODE_RE.test(code)) p.push('바코드 형식');
             else if (/^\d{13}$/.test(code) && !SlipOCR.eanOk(code)) p.push('바코드 확인');
             if (!(Number(r.qty) > 0) && !(Number(r.qty) === 0 && (Number(r.orderQty) > 0 || r.shortMark))) p.push('수량');   // 0개 + 발주 있음/결 표시 = 전량 결품
+            else if (r.qtyGuess) p.push('출고량 흐림');   // 출고량 칸을 못 읽어 발주량으로 채움
             return p;
         }
 
@@ -12807,6 +12838,7 @@
                 if (!v) { r.nameSrc = ''; await rcvFillNames([r]); }
             } else if (field === 'qty') {
                 r.qty = Math.max(0, Math.min(9999, parseInt(value, 10) || 0));
+                r.qtyGuess = false;   // 직접 고친 수량은 확인된 것
             }
             renderReceivingCapture();
         }
