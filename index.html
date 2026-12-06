@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.07-5';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.07-6';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -2255,7 +2255,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <h3 id="barcode-modal-title" class="text-base font-extrabold text-slate-900">실시간 바코드 스캔</h3>
-                    <p class="text-[11px] text-slate-500 mt-0.5">초록 상자에 바코드를 맞추고 [바코드 촬영]을 눌러 주세요. 너무 가까우면 초점이 안 맞으니 15~20cm 떨어뜨려 주세요.</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">초록 상자에 바코드를 비추면 초점을 맞춰 자동으로 읽어요. 너무 가까우면 흐려지니 15~20cm 떨어뜨려 주세요.</p>
                 </div>
                 <button type="button" onclick="closeBarcodeScannerModal()" class="w-10 h-10 -mr-1 rounded-full text-slate-600 flex items-center justify-center press-effect" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
             </div>
@@ -2293,9 +2293,6 @@
                 </div>
             </div>
 
-            <button id="barcode-shot-btn" type="button" onclick="captureBarcodeShot()" style="touch-action: manipulation;" class="w-full h-12 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 press-effect md-keep-shape">
-                <span class="msr msr-24" aria-hidden="true">photo_camera</span><span data-label>바코드 촬영</span>
-            </button>
 
             <div id="barcode-suffix-list" class="hidden flex-col gap-1.5" role="listbox" aria-label="끝자리가 같은 상품"></div>
             <div class="flex items-center gap-2">
@@ -6845,6 +6842,7 @@
             if (Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous')) {
                 advanced.push({ focusMode: 'continuous' });
             }
+            if ('pointsOfInterest' in caps) advanced.push({ pointsOfInterest: [{ x: 0.5, y: 0.5 }] });
             // 아이폰(특히 Pro 계열)은 근접 초점 거리가 길어 가까이 대면 흐려짐 → 약간 확대해 조금 떨어져서도 크게 보이게
             if (isIOSDevice() && caps.zoom && Number(caps.zoom.max) >= 1.5) {
                 advanced.push({ zoom: Math.min(2, Number(caps.zoom.max)) });
@@ -7155,10 +7153,10 @@
         // 촬영 대기 · 방금 입력한 상품 다시 세지 않기
         // ==========================================
         // 바코드는 [바코드 촬영] 버튼을 눌러야만 인식 (카메라 화면은 보기 전용, 자동 인식 안 함 — 점주 요청)
-        const BARCODE_MANUAL_ONLY = true;
+        const BARCODE_MANUAL_ONLY = false;   // 자동 초점 + 자동 인식 (점주 요청으로 [바코드 촬영] 버튼 없앰)
         // 인식에 성공하면 잠깐(1.5초) 촬영을 막아 같은 바코드가 두 번 들어가지 않게 함
         const BARCODE_SHOT_COOLDOWN_MS = 1500;
-        const BARCODE_READY_TEXT = '📸 촬영 대기 — 바코드를 맞추고 [바코드 촬영]';
+        const BARCODE_READY_TEXT = '📡 스캔 대기 · 비추면 자동 인식';
         function setBarcodeStatusReady() {
             const el = document.getElementById('barcode-status-text');
             if (el) el.textContent = BARCODE_READY_TEXT;
@@ -7407,7 +7405,7 @@
                 processScannedOrEnteredCode(code, true);
             } else {
                 playScanMissFeedback();
-                if (statusEl) statusEl.textContent = '⚠️ 초점이 안 맞아 못 읽었어요 — 15~20cm 떨어져 흔들리지 않게 다시 [촬영]';
+                if (statusEl) statusEl.textContent = '⚠️ 초점이 안 맞아 못 읽었어요 — 15~20cm 떨어져 흔들리지 않게 비춰 주세요';
                 if (hadLoop && !state.barcodeScanTimer && state.inlineVideoStream && state.inlineVideoStream.active) startRealtimeBarcodeDetectionLoop();
             }
         }
@@ -7461,10 +7459,23 @@
             const cameraStartedAt = Date.now();
             let busy = false;
             let cycle = 0;
+            // 자동 초점: 못 읽는 동안 가장 또렷했던 장면을 모아 두었다가 꼼꼼히 다시 읽고, 가끔 초점을 다시 맞춤
+            const sharpCanvas = document.createElement('canvas');
+            sharpCanvas.width = 320; sharpCanvas.height = 90;
+            const sharpCtx = sharpCanvas.getContext('2d', { willReadFrequently: true });
+            const bestCanvas = document.createElement('canvas');
+            let bestSharp = -1, lastDeepAt = Date.now(), lastFocusAt = Date.now();
+            let quaggaPrev = { code: '', at: 0 };
 
+            const barcodeScanPaused = () => {
+                const open = id => { const e = document.getElementById(id); return Boolean(e && !e.classList.contains('hidden')); };
+                return open('barcode-match-result') || open('rcv-scan-page') || open('modal-scan-unsaved') || open('modal-pos-zero') || open('modal-pack-link');
+            };
             timerId = setInterval(async () => {
                 if (busy || !video || video.paused || video.readyState < 2 || !video.videoWidth) return;
                 if (Date.now() - cameraStartedAt < 300) return;
+                if (barcodeShotCoolingDown() || state.barcodeShotBusy) return;   // 방금 읽음: 잠깐 쉼
+                if (barcodeScanPaused()) return;   // 상품 페이지·확인 창이 열려 있는 동안은 쉼 (전지 절약 · 엉뚱한 인식 방지)
                 busy = true;
                 cycle++;
 
@@ -7509,7 +7520,38 @@
                     }
 
                     if (!detectedCode && engines.Quagga && (cycle % 3 === 0 || !engines.zxingReader)) {
-                        detectedCode = await decodeCanvasWithQuagga(engines.Quagga, cropCanvas);
+                        const q = await decodeCanvasWithQuagga(engines.Quagga, cropCanvas);
+                        // Quagga는 가끔 잘못 읽어서 같은 번호가 2초 안에 두 번 나와야 인정
+                        if (q && quaggaPrev.code === q && Date.now() - quaggaPrev.at < 2000) detectedCode = q;
+                        else if (q) quaggaPrev = { code: q, at: Date.now() };
+                    }
+
+                    if (!detectedCode && engines.zxingReader) {
+                        const now = Date.now();
+                        try {
+                            const sh = barcodeFrameSharpness(video, sharpCanvas, sharpCtx);
+                            if (sh > bestSharp) {
+                                bestSharp = sh;
+                                if (bestCanvas.width !== canvas.width || bestCanvas.height !== canvas.height) { bestCanvas.width = canvas.width; bestCanvas.height = canvas.height; }
+                                bestCanvas.getContext('2d', { willReadFrequently: true }).drawImage(canvas, 0, 0);
+                            }
+                        } catch (_) {}
+                        if (now - lastDeepAt > 1200 && bestSharp >= 0) {
+                            // 1.2초 동안 가장 또렷했던 장면을 더 큰 해상도로 꼼꼼히
+                            lastDeepAt = now;
+                            bestSharp = -1;
+                            const W = bestCanvas.width, H = bestCanvas.height;
+                            const cw2 = Math.floor(W * 0.82), ch2 = Math.floor(H * 0.46);
+                            for (const [x, y, w, h, m] of [[Math.floor((W - cw2) / 2), Math.floor((H - ch2) / 2), cw2, ch2, 1800], [0, 0, W, H, 1600]]) {
+                                const k = Math.min(1, m / Math.max(w, h));
+                                const c = document.createElement('canvas');
+                                c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+                                c.getContext('2d', { willReadFrequently: true }).drawImage(bestCanvas, x, y, w, h, 0, 0, c.width, c.height);
+                                try { detectedCode = decodeCanvasWithZXing(engines.ZXing, engines.zxingReader, c); } finally { releaseCanvas(c); }
+                                if (detectedCode) break;
+                            }
+                        }
+                        if (!detectedCode && now - lastFocusAt > 2500) { lastFocusAt = now; requestBarcodeRefocus(); }
                     }
 
                     if (detectedCode && state.barcodeScanTimer === timerId && isBarcodeAutoIgnored(detectedCode)) {
@@ -7517,6 +7559,7 @@
                     } else if (detectedCode && state.barcodeScanTimer === timerId) {
                         clearInterval(timerId);
                         state.barcodeScanTimer = null;
+                        startBarcodeShotCooldown();   // 같은 바코드가 두 번 들어가지 않게 잠깐(1.5초) 쉼
                         state.lastCapturedBarcodeDataUrl = captureCurrentBarcodeSnapshot(detectedCode);
                         playScanBeepFeedback();
                         if (statusEl) statusEl.textContent = `✅ 바코드 스캔 완료: ${detectedCode}`;
@@ -8089,7 +8132,7 @@
             auditVoiceStop();
             Object.assign(auditVoice, { code: it.code, misses: 0, sysVal: 0, auto: Boolean(opts.auto) });
             const st = document.getElementById('barcode-status-text');
-            if (st) st.textContent = '🎤 재고 묻는 중… 끝나면 촬영 대기';
+            if (st) st.textContent = '🎤 재고 묻는 중… 끝나면 스캔 대기';
             auditVoiceAsk('sys');
         }
         function auditVoiceAsk(step, pre) {
@@ -11475,8 +11518,9 @@
             const manualInput = document.getElementById('barcode-manual-input');
             let waitVoice = false;
             const restart = () => {
-                if (waitVoice) return; // 수량을 말로 입력하는 중: 입력이 끝나면 촬영 대기로
+                if (waitVoice) return; // 수량을 말로 입력하는 중: 입력이 끝나면 스캔 대기로
                 if (!fromScan) return;
+                if (typeof setBarcodeAutoIgnore === 'function') setBarcodeAutoIgnore(code, 0, true);
                 setTimeout(() => {
                     if (state.barcodeScannerMode === 'receiving' && !document.getElementById('modal-barcode-scanner').classList.contains('hidden') && !rcvVoice.listening && !rcvVoice.prompting) {
                         restartLiveBarcodeCamera();
@@ -11612,7 +11656,7 @@
         function rcvPauseDetect() {
             if (state.barcodeScanTimer) { clearInterval(state.barcodeScanTimer); state.barcodeScanTimer = null; }
             const st = document.getElementById('barcode-status-text');
-            if (st) st.textContent = '🎤 수량 입력 중… 끝나면 촬영 대기';
+            if (st) st.textContent = '🎤 수량 입력 중… 끝나면 스캔 대기';
         }
         function rcvScanReady() {
             if (state.barcodeScannerMode !== 'receiving' || document.getElementById('modal-barcode-scanner').classList.contains('hidden')) return;
@@ -11645,7 +11689,7 @@
             n = n.replace(/^[^)\s]{1,8}\)\s*/, '');           // 앞의 "제조사)" 떼기
             n = n.replace(/[\[(（【][^\])）】]*[\])）】]/g, ' ');  // 괄호 속 설명 떼기
             n = n.replace(/[_*#/|]+/g, ' ').replace(/\s+/g, ' ').trim();
-            if (n.length > 24) n = n.slice(0, 24);
+            if (n.length > 40) n = n.slice(0, 40);
             return n;
         }
         function rcvPromptText(it, mode) {
@@ -11668,21 +11712,46 @@
             // 아이폰은 cancel 직후의 말을 삼키는 경우가 있어 말하는 중일 때만 취소
             if (rcvSpeech.supported) { try { const ss = window.speechSynthesis; if (ss.speaking || ss.pending) ss.cancel(); } catch (_) {} }
         }
-        // 말이 끝나면 done() 호출. onend가 안 오는 기기를 위해 글자 수로 최대 시간도 둠
+        // 말이 끝나면 done() 호출.
+        // 아이폰은 말하는 도중에 마이크(음성 인식)를 켜면 소리가 작은 수화기 쪽으로 바뀌어 뒷부분이 흐려지고 끊김
+        // → 휴대폰이 '말 끝남'을 알려 주거나, 실제로 말소리가 멈춘 것을 확인한 뒤에만 done() (그 뒤 0.45초 쉬고 듣기)
+        const RCV_AFTER_SPEAK_MS = 450;
+        function rcvSpeakEstimateMs(text) {
+            const n = String(text || '').replace(/\s+/g, '').length;
+            return Math.min(15000, 1500 + n * 260);
+        }
         function rcvSpeak(text, done) {
             rcvSpeakCancel();
             const token = rcvSpeech.token;
             let fired = false;
-            const end = () => { if (fired || token !== rcvSpeech.token) return; fired = true; if (rcvSpeech.timer) { clearTimeout(rcvSpeech.timer); rcvSpeech.timer = null; } if (done) setTimeout(() => { if (token === rcvSpeech.token) done(); }, 250); };
+            const ss = window.speechSynthesis;
+            const clear = () => { if (rcvSpeech.timer) { clearTimeout(rcvSpeech.timer); rcvSpeech.timer = null; } };
+            const end = () => {
+                if (fired || token !== rcvSpeech.token) return;
+                fired = true; clear(); rcvSpeech.utt = null;
+                if (done) setTimeout(() => { if (token === rcvSpeech.token) done(); }, RCV_AFTER_SPEAK_MS);
+            };
+            const est = rcvSpeakEstimateMs(text);
+            // 예상 시간이 지나도 아직 말하는 중이면 끝날 때까지 기다림
+            const waitQuiet = deadline => {
+                if (fired || token !== rcvSpeech.token) return;
+                let busy = false;
+                try { busy = Boolean(ss && (ss.speaking || ss.pending)); } catch (_) {}
+                if (busy && Date.now() < deadline) { rcvSpeech.timer = setTimeout(() => waitQuiet(deadline), 250); return; }
+                end();
+            };
             try {
                 const u = new SpeechSynthesisUtterance(text);
                 u.lang = 'ko-KR';
                 const v = rcvKoVoice(); if (v) u.voice = v;
-                u.rate = 1.1;
+                u.rate = 1.0;
+                u.onstart = () => { if (fired || token !== rcvSpeech.token) return; clear(); rcvSpeech.timer = setTimeout(() => waitQuiet(Date.now() + 15000), est); };
                 u.onend = end; u.onerror = end;
-                window.speechSynthesis.speak(u);
+                rcvSpeech.utt = u;   // 아이폰: 참조가 없으면 말이 중간에 끊기거나 끝 신호가 안 옴
+                ss.speak(u);
             } catch (_) { end(); return; }
-            rcvSpeech.timer = setTimeout(end, Math.min(7000, 1500 + text.length * 170));
+            // 말 시작 신호가 안 오는 기기: 시작이 늦을 수 있어 넉넉히 (그래도 말하는 중이면 조금 더 기다림)
+            rcvSpeech.timer = setTimeout(() => waitQuiet(Date.now() + Math.min(6000, est)), est + 1500);
         }
         // 스캔 직후 안내. 안내를 했으면 true (끝나면 then() 호출)
         function rcvVoicePrompt(it, then) {
