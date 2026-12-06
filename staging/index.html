@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.07-1';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.07-2';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -10541,8 +10541,12 @@
                 const t = String(s || '').replace(/\d+(?:\.\d+)?\s*(?:ml|l|g|kg|mg|입|개|매|p|ea|구|롤|봉|캔|병|번들)?/gi, '').replace(/[^가-힣A-Za-z]/g, '');
                 return /[가-힣].*[가-힣]/.test(t) || /[A-Za-z]{3,}/.test(t);
             }
+            function fixUnits(s) {
+                return s.replace(/(\d)[Oo](?=\d|[Oo]?m)/g, '$10').replace(/(\d)[Oo](?=m)/g, '$10')
+                    .replace(/(\d)[mM][1lIL|](?=\d|입|$|[\s)*xX])/g, '$1ml').replace(/(\d)m(?=$|[\s)*xX])/g, '$1ml');
+            }
             function cleanName(s) {
-                return String(s || '').replace(/([가-힣])[.·,'`](?=[가-힣])/g, '$1').replace(/^[\s|\[\]Iㅣl!]+(?=\S)/, '').replace(/[\s|\[\]ㅣ!]+$/, '').replace(/\s*\)\s*/, ')').replace(/\s{2,}/g, ' ').trim().slice(0, 60);
+                return fixUnits(String(s || '')).replace(/([가-힣])[.·,'`](?=[가-힣])/g, '$1').replace(/^[\s|\[\]Iㅣl!]+(?=\S)/, '').replace(/[\s|\[\]ㅣ!]+$/, '').replace(/\s*\)\s*/, ')').replace(/\s{2,}/g, ' ').trim().slice(0, 60);
             }
 
             // 숫자 칸을 세로 열로 묶고, 줄마다 값을 찾아 출고수량 열을 고름
