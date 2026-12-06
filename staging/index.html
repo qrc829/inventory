@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.06-2';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.06-3';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -959,8 +959,8 @@
                     <span class="flex-1 text-left"><b>스캔하면 자동으로 묻기</b><small>바코드를 찍으면 바로 수량을 물어봐요</small></span><i aria-hidden="true"></i>
                 </button>
                 <div id="ws-set-voice-prompt-row" class="flex flex-col gap-1">
-                    <span class="text-[13px] font-bold text-slate-600">읽어 주는 목소리</span>
-                    <div id="ws-set-voice-prompt" class="ws2-seg ws2-seg3" role="radiogroup" aria-label="읽어 주는 목소리">
+                    <span class="text-[13px] font-bold text-slate-600">음성 안내</span>
+                    <div id="ws-set-voice-prompt" class="ws2-seg ws2-seg3" role="radiogroup" aria-label="음성 안내">
                         <button type="button" role="radio" data-prompt="short" onclick="auditVoicePromptSet('short')" class="press-effect md-keep-shape">짧게</button>
                         <button type="button" role="radio" data-prompt="long" onclick="auditVoicePromptSet('long')" class="press-effect md-keep-shape">자세히</button>
                         <button type="button" role="radio" data-prompt="off" onclick="auditVoicePromptSet('off')" class="press-effect md-keep-shape">끔</button>
@@ -1030,6 +1030,7 @@
             <p id="pos-zero-msg" class="text-[15px] font-semibold text-slate-700 leading-relaxed break-keep"></p>
             <button id="btn-pos-zero-fill" type="button" onclick="posZeroChoose('fill')" class="w-full h-14 rounded-2xl bg-blue-700 text-white text-base font-extrabold press-effect md-keep-shape">포스기 숫자 넣기</button>
             <button id="btn-pos-zero-save" type="button" onclick="posZeroChoose('save')" class="w-full h-12 rounded-2xl border border-slate-300 text-slate-800 text-[15px] font-extrabold press-effect md-keep-shape">포스기도 0개예요 · 저장</button>
+            <p class="text-[13px] font-semibold text-slate-600 text-center -mt-1">이걸 고르면 이번 재고조사에서는 다시 묻지 않아요</p>
         </div>
     </div>
 
@@ -7761,7 +7762,7 @@
             try { localStorage.setItem('rcvVoicePrompt', mode); } catch (_) {}
             rcvSpeakUnlock();
             auditVoiceRenderUi();
-            if (mode === 'off') showToast('읽어 주는 목소리를 껐어요. 질문은 글자로만 보여요.');
+            if (mode === 'off') showToast('음성 안내를 껐어요. 질문은 글자로만 보여요.');
             else rcvSpeak(auditVoiceText('sys', state.matchedBarcodeItem, mode));
         }
         // 짧게 → 자세히 → 끔(글자로만 안내). 입고 검수와 같은 설정을 씀
@@ -8165,7 +8166,7 @@
             if (!it) return;
             const val = id => Math.max(0, parseInt((document.getElementById(id) || {}).value, 10) || 0);
             const sys = val('barcode-match-sys-input'), act = val('barcode-match-act-input');
-            if (!skipPosCheck && sys === 0 && act > 0) {
+            if (!skipPosCheck && sys === 0 && act > 0 && !posZeroAlreadyOk()) {
                 const m = document.getElementById('pos-zero-msg');
                 if (m) m.textContent = `${it.name} · 실재고 ${act}개. 전산재고(포스기 숫자)가 0개라서 이대로면 "${act}개 많음"으로 저장돼요.`;
                 if (document.getElementById('modal-pos-zero').classList.contains('hidden')) openModal('modal-pos-zero');
@@ -8175,9 +8176,20 @@
             if (rcvSpeech.supported && rcvPromptMode() !== 'off')
                 rcvSpeak(rcvPromptMode() === 'long' ? `전산재고 ${sys}개, 실재고 ${act}개, 저장했어요.` : '저장했어요.');
         }
+        // 한 번 [포스기도 0개예요 · 저장]을 고르면 그 재고조사에서는 다시 묻지 않음 (이 기기에 기억)
+        function posZeroAlreadyOk() {
+            const id = state.activeAudit && state.activeAudit.auditId;
+            if (!id) return false;
+            try { return localStorage.getItem('posZeroOkAudit') === String(id); } catch (_) { return false; }
+        }
         function posZeroChoose(choice) {
             closeModal('modal-pos-zero');
-            if (choice === 'save') { auditSaveByHand(true); return; }
+            if (choice === 'save') {
+                const id = state.activeAudit && state.activeAudit.auditId;
+                if (id) { try { localStorage.setItem('posZeroOkAudit', String(id)); } catch (_) {} }
+                auditSaveByHand(true);
+                return;
+            }
             const el = document.getElementById('barcode-match-sys-input');
             if (el) { state.matchTouchAt = Date.now(); el.focus(); el.select && el.select(); }
         }
