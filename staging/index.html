@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.08-7';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.08-8';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -7151,6 +7151,11 @@
             }
         }
 
+        // 안내 말을 준비하거나 하는 중인가 — 이때 카메라 화면을 다시 켜면 아이폰이 말을 끊음
+        function voiceSpeechBusy() {
+            try { return Boolean(rcvIsSpeaking() || rcvSpeech.utt || rcvSpeech.timer); } catch (_) { return false; }
+        }
+        let voiceCamHoldLogged = false;
         function barcodeTrackDead() {
             try {
                 const t = state.inlineVideoStream && state.inlineVideoStream.getVideoTracks()[0];
@@ -7267,7 +7272,7 @@
                     // 아이폰: 마이크를 쓰고 나거나 잠깐 다른 앱을 다녀오면 카메라가 꺼지는 일이 있음 → 창이 열려 있으면 다시 켬
                     const m = document.getElementById('modal-barcode-scanner');
                     if (!state.inlineVideoStream || !m || m.classList.contains('hidden') || barcodeCameraHeldOff()) return;
-                    if (Date.now() - barcodeAutoReopenAt >= 4000) { barcodeAutoReopenCamera(); return; }
+                    if (Date.now() - barcodeAutoReopenAt >= 4000 && !voiceSpeechBusy()) { barcodeAutoReopenCamera(); return; }
                     state.previewRenderRafId = requestAnimationFrame(tick);
                     return;
                 }
@@ -7277,7 +7282,10 @@
                 if (ready && !video.paused && statusEl && statusEl.textContent.includes('연결 중')) {
                     setBarcodeStatusReady();
                 }
-                if (video.paused && Date.now() - lastResumeTry > 1500) {
+                const holdForSpeech = video.paused && voiceSpeechBusy();
+                if (holdForSpeech && !voiceCamHoldLogged) { voiceCamHoldLogged = true; try { vlog('📷 안내 말 중이라 카메라 화면 다시 켜기 미룸'); } catch (_) {} }
+                if (!holdForSpeech) voiceCamHoldLogged = false;
+                if (video.paused && !holdForSpeech && Date.now() - lastResumeTry > 1500) {
                     lastResumeTry = Date.now();
                     video.play().then(() => {
                         if (tapShown) showBarcodeTapToStart(false);
@@ -12207,6 +12215,7 @@
         // 말하던 것을 실제로 끊었으면 true
         function rcvSpeakCancel() {
             rcvSpeech.token++;
+            rcvSpeech.utt = null;
             if (rcvSpeech.timer) { clearTimeout(rcvSpeech.timer); rcvSpeech.timer = null; }
             if (rcvSpeech.retryTimer) { clearTimeout(rcvSpeech.retryTimer); rcvSpeech.retryTimer = null; }
             // 아이폰은 cancel 직후의 말을 삼키는 경우가 있어 말하는 중일 때만 취소
@@ -12339,8 +12348,14 @@
             try {
                 const ss = window.speechSynthesis;
                 if (ss && ss.speak) {
-                    const speak0 = ss.speak.bind(ss), cancel0 = ss.cancel.bind(ss);
-                    const pause0 = ss.pause ? ss.pause.bind(ss) : null, resume0 = ss.resume ? ss.resume.bind(ss) : null;
+                    // 아이폰 사파리는 객체에 덮어쓴 함수를 무시하는 경우가 있어 원형(SpeechSynthesis.prototype)에 붙임 (가짜·직접 넣은 함수면 객체에)
+                    const SP = window.SpeechSynthesis && window.SpeechSynthesis.prototype;
+                    const own = Object.prototype.hasOwnProperty.call(ss, 'speak');
+                    const tgt = (!own && SP && SP.speak && ss instanceof window.SpeechSynthesis) ? SP : ss;
+                    const speakF = tgt.speak, cancelF = tgt.cancel, pauseF = tgt.pause, resumeF = tgt.resume;
+                    const speak0 = u => speakF.call(ss, u), cancel0 = () => cancelF.call(ss);
+                    const pause0 = pauseF ? () => pauseF.call(ss) : null, resume0 = resumeF ? () => resumeF.call(ss) : null;
+                    vlog(`(기록 장치: 말하기 ${tgt === ss ? '객체' : '원형'})`);
                     let poll = null, last = '';
                     const state = () => { try { return `${ss.speaking ? '말하는중' : '-'}/${ss.pending ? '대기' : '-'}/${ss.paused ? '멈춤' : '-'}`; } catch (_) { return '?'; } };
                     const watch = () => {
@@ -12352,7 +12367,7 @@
                             if (now === '-/-/-') { clearInterval(poll); poll = null; }
                         }, 120);
                     };
-                    ss.speak = u => {
+                    tgt.speak = function (u) {
                         try {
                             if (u && u.volume === 0) vlog('🔇 무음 말(잠금 풀기)');
                             else if (u) {
@@ -12370,9 +12385,9 @@
                         if (u && u.volume !== 0) watch();
                         return r;
                     };
-                    ss.cancel = () => { vlog(`✋ 말 끊기 (앱) [${state()}]`); return cancel0(); };
-                    if (pause0) ss.pause = () => { vlog('✋ 말 멈추기 (앱)'); return pause0(); };
-                    if (resume0) ss.resume = () => { vlog('✋ 말 다시 (앱)'); return resume0(); };
+                    tgt.cancel = function () { vlog(`✋ 말 끊기 (앱) [${state()}]`); return cancel0(); };
+                    if (pause0) tgt.pause = function () { vlog('✋ 말 멈추기 (앱)'); return pause0(); };
+                    if (resume0) tgt.resume = function () { vlog('✋ 말 다시 (앱)'); return resume0(); };
                 }
             } catch (_) {}
             // 마이크 (음성 인식)
@@ -12402,8 +12417,12 @@
             try {
                 const md = navigator.mediaDevices;
                 if (md && md.getUserMedia) {
-                    const gum = md.getUserMedia.bind(md);
-                    md.getUserMedia = c => {
+                    const MP = window.MediaDevices && window.MediaDevices.prototype;
+                    const ownG = Object.prototype.hasOwnProperty.call(md, 'getUserMedia');
+                    const tgtG = (!ownG && MP && MP.getUserMedia && md instanceof window.MediaDevices) ? MP : md;
+                    const gumF = tgtG.getUserMedia;
+                    const gum = c => gumF.call(md, c);
+                    tgtG.getUserMedia = function (c) {
                         const kind = c && c.audio ? '카메라+마이크' : '카메라';
                         vlog(`📷 ${kind} 켜기 요청`);
                         return gum(c).then(stream => {
@@ -12433,6 +12452,7 @@
                 };
                 M.pause = function () { if (this.tagName !== 'AUDIO' && !this.paused) vlog(`📷 카메라 화면 멈춤 (앱)${this.id ? ' (' + this.id + ')' : ''}`); return pause0.apply(this, arguments); };
                 document.addEventListener('pause', e => { const v = e.target; if (v && v.tagName === 'VIDEO') vlog(`📷 카메라 화면이 멈춰짐${v.id ? ' (' + v.id + ')' : ''}`); }, true);
+                document.addEventListener('playing', e => { const v = e.target; if (v && v.tagName === 'VIDEO') vlog(`📷 카메라 화면 나옴${v.id ? ' (' + v.id + ')' : ''}`); }, true);
             } catch (_) {}
             // 화면 바뀜 (상품 화면·스캔 창 등)
             try {
