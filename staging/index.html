@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.08-3';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.08-4';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -1628,19 +1628,18 @@
                 <h3 id="rcv-settings-title" class="text-lg font-extrabold text-slate-900">입고 검수 설정</h3>
                 <button type="button" onclick="closeModal('modal-rcv-settings')" class="w-11 h-11 rounded-full text-slate-600 flex items-center justify-center press-effect" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
             </div>
-            <div class="flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                    <p class="text-[15px] font-extrabold text-slate-900">자동 듣기</p>
-                    <p class="text-[13px] font-semibold text-slate-600">바코드를 찍으면 바로 마이크가 켜지고 "네" 또는 개수를 들어요</p>
-                </div>
-                <button id="rcv-set-voice-auto" type="button" role="switch" aria-checked="true" onclick="rcvSetAuto()" class="ws2-switch shrink-0" aria-label="자동 듣기"><span></span></button>
-            </div>
-            <div>
-                <p class="text-[15px] font-extrabold text-slate-900 mb-2">음성 안내</p>
-                <div id="rcv-set-voice-prompt" class="ws2-seg ws2-seg3" role="radiogroup" aria-label="음성 안내">
-                    <button type="button" role="radio" data-prompt="off" onclick="rcvSetPrompt('off')">끔</button>
-                    <button type="button" role="radio" data-prompt="short" onclick="rcvSetPrompt('short')">짧게</button>
-                    <button type="button" role="radio" data-prompt="long" onclick="rcvSetPrompt('long')">자세히</button>
+            <div class="flex flex-col gap-2">
+                <span class="text-sm font-extrabold text-slate-700">말로 입력</span>
+                <button id="rcv-set-voice-auto" type="button" role="switch" aria-checked="true" onclick="rcvSetAuto()" class="ws2-switch press-effect md-keep-shape">
+                    <span class="flex-1 min-w-0 text-left"><b>자동 듣기</b><small>바코드를 찍으면 바로 마이크가 켜지고 "네" 또는 개수를 들어요</small></span><i aria-hidden="true"></i>
+                </button>
+                <div class="flex flex-col gap-1">
+                    <span class="text-[13px] font-bold text-slate-600">음성 안내</span>
+                    <div id="rcv-set-voice-prompt" class="ws2-seg ws2-seg3" role="radiogroup" aria-label="음성 안내">
+                        <button type="button" role="radio" data-prompt="short" onclick="rcvSetPrompt('short')" class="press-effect md-keep-shape">짧게</button>
+                        <button type="button" role="radio" data-prompt="long" onclick="rcvSetPrompt('long')" class="press-effect md-keep-shape">자세히</button>
+                        <button type="button" role="radio" data-prompt="off" onclick="rcvSetPrompt('off')" class="press-effect md-keep-shape">끔</button>
+                    </div>
                 </div>
             </div>
             <button type="button" onclick="closeModal('modal-rcv-settings')" class="w-full h-12 rounded-2xl bg-slate-100 text-slate-800 text-[15px] font-extrabold press-effect md-keep-shape">닫기</button>
