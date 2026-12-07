@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.07-10';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.08-1';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -11878,11 +11878,16 @@
         function rcvKoVoice() {
             try { const vs = window.speechSynthesis.getVoices() || []; return vs.find(v => /^ko(-|_|$)/i.test(v.lang) && v.localService) || vs.find(v => /^ko(-|_|$)/i.test(v.lang)) || null; } catch (_) { return null; }
         }
+        // 말하던 것을 실제로 끊었으면 true
         function rcvSpeakCancel() {
             rcvSpeech.token++;
             if (rcvSpeech.timer) { clearTimeout(rcvSpeech.timer); rcvSpeech.timer = null; }
+            if (rcvSpeech.retryTimer) { clearTimeout(rcvSpeech.retryTimer); rcvSpeech.retryTimer = null; }
             // 아이폰은 cancel 직후의 말을 삼키는 경우가 있어 말하는 중일 때만 취소
-            if (rcvSpeech.supported) { try { const ss = window.speechSynthesis; if (ss.speaking || ss.pending) ss.cancel(); } catch (_) {} }
+            let cut = false;
+            if (rcvSpeech.supported) { try { const ss = window.speechSynthesis; if (ss.speaking || ss.pending) { ss.cancel(); cut = true; } } catch (_) {} }
+            if (cut) rcvSpeech.cutAt = Date.now();
+            return cut;
         }
         // 말이 끝나면 done() 호출.
         // 아이폰은 말하는 도중에 마이크(음성 인식)를 켜면 소리가 작은 수화기 쪽으로 바뀌어 뒷부분이 흐려지고 끊김
@@ -11892,9 +11897,21 @@
             const n = String(text || '').replace(/\s+/g, '').length;
             return Math.min(15000, 1500 + n * 260);
         }
+        // 끊은 직후 이만큼 쉬고 말함 (아이폰이 새 말을 삼키지 않게)
+        const RCV_AFTER_CANCEL_MS = 350;
+        // 이 시간이 지나도 말이 시작되지 않으면 한 번 더 말함
+        const RCV_RETRY_MS = 1600;
         function rcvSpeak(text, done) {
             rcvSpeakCancel();
             const token = rcvSpeech.token;
+            const sinceCut = Date.now() - (rcvSpeech.cutAt || 0);
+            if (sinceCut < RCV_AFTER_CANCEL_MS) {
+                rcvSpeech.timer = setTimeout(() => { if (token === rcvSpeech.token) { rcvSpeech.timer = null; rcvSpeakNow(text, done, token); } }, RCV_AFTER_CANCEL_MS - sinceCut);
+                return;
+            }
+            rcvSpeakNow(text, done, token);
+        }
+        function rcvSpeakNow(text, done, token) {
             let fired = false;
             const ss = window.speechSynthesis;
             const clear = () => { if (rcvSpeech.timer) { clearTimeout(rcvSpeech.timer); rcvSpeech.timer = null; } };
@@ -11912,16 +11929,43 @@
                 if (busy && Date.now() < deadline) { rcvSpeech.timer = setTimeout(() => waitQuiet(deadline), 250); return; }
                 end();
             };
-            try {
+            let started = false, retried = false;
+            const say = () => {
                 const u = new SpeechSynthesisUtterance(text);
                 u.lang = 'ko-KR';
                 const v = rcvKoVoice(); if (v) u.voice = v;
                 u.rate = 1.0;
-                u.onstart = () => { if (fired || token !== rcvSpeech.token) return; clear(); rcvSpeech.timer = setTimeout(() => waitQuiet(Date.now() + 15000), est); };
-                u.onend = end; u.onerror = end;
+                u.onstart = () => { if (fired || token !== rcvSpeech.token) return; started = true; clear(); rcvSpeech.timer = setTimeout(() => waitQuiet(Date.now() + 15000), est); };
+                u.onend = () => { if (u === rcvSpeech.utt) end(); };
+                u.onerror = e => {
+                    if (u !== rcvSpeech.utt) return;
+                    // 삼켜진 말(시작도 못 함)은 한 번 더
+                    if (!started && !retried && e && /interrupted|canceled/.test(String(e.error || '')) === false && token === rcvSpeech.token) { retried = true; say(); return; }
+                    end();
+                };
                 rcvSpeech.utt = u;   // 아이폰: 참조가 없으면 말이 중간에 끊기거나 끝 신호가 안 옴
                 ss.speak(u);
-            } catch (_) { end(); return; }
+            };
+            try { say(); } catch (_) { end(); return; }
+            // 아이폰: 끊은 직후 등에 말이 아예 시작되지 않는 경우 → 한 번 더 말함
+            if (rcvSpeech.retryTimer) clearTimeout(rcvSpeech.retryTimer);
+            rcvSpeech.retryTimer = setTimeout(() => {
+                rcvSpeech.retryTimer = null;
+                if (fired || started || retried || token !== rcvSpeech.token) return;
+                let busy = false;
+                try { busy = Boolean(ss.speaking || ss.pending); } catch (_) {}
+                if (busy) return;
+                retried = true;
+                rcvSpeech.utt = null;   // 끊는 말의 끝 신호는 무시
+                try { if (ss.cancel) ss.cancel(); } catch (_) {}
+                setTimeout(() => {
+                    if (fired || started || token !== rcvSpeech.token) return;
+                    try { say(); } catch (_) { end(); return; }
+                    // 다시 말한 뒤의 끝 시간을 새로 잡음
+                    clear();
+                    rcvSpeech.timer = setTimeout(() => waitQuiet(Date.now() + Math.min(6000, est)), est + 1500);
+                }, RCV_AFTER_CANCEL_MS + 100);   // 끊은 직후에 말하면 또 삼키므로 충분히 쉼
+            }, RCV_RETRY_MS);
             // 말 시작 신호가 안 오는 기기: 시작이 늦을 수 있어 넉넉히 (그래도 말하는 중이면 조금 더 기다림)
             rcvSpeech.timer = setTimeout(() => waitQuiet(Date.now() + Math.min(6000, est)), est + 1500);
         }
