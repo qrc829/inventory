@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.08-2';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.08-3';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -793,7 +793,7 @@
             </div>
 
             <div id="dash-pane-progress" data-dash-pane="progress" data-prog-filter="all" class="hidden flex flex-col gap-5">
-                <h2 class="text-xl font-extrabold text-slate-900 px-1">진행 중</h2>
+                <h2 class="text-xl font-extrabold text-slate-900 px-1">조사내역</h2>
                 <div id="prog-filter-row" class="ws2-flt -mt-1" role="tablist" aria-label="보기">
                     <button type="button" role="tab" data-prog-filter-btn="all" onclick="setProgressFilter('all')" aria-selected="true" class="ws2-f ws2-f-on md-keep-shape press-effect">전체보기</button>
                     <button type="button" role="tab" data-prog-filter-btn="rcv" onclick="setProgressFilter('rcv')" aria-selected="false" class="ws2-f md-keep-shape press-effect">입고 검수</button>
@@ -824,7 +824,7 @@
 
             <section id="prog-history" class="w-full flex flex-col gap-3 mt-1">
                 <div class="flex items-end justify-between gap-2 px-1">
-                    <h3 class="text-lg font-extrabold text-slate-900">조사 내역</h3>
+                    <h3 class="text-lg font-extrabold text-slate-900">날짜별 내역</h3>
                     <span id="prog-history-count" class="text-[14px] font-extrabold text-slate-500"></span>
                 </div>
                 <div class="flex items-center gap-2">
@@ -885,7 +885,7 @@
         <div id="dash-bottom" class="fixed bottom-0 left-0 right-0 z-30 w-full">
             <nav id="dash-nav" class="dash-nav" role="tablist" aria-label="메뉴">
                 <button type="button" role="tab" data-dash-tab="home" onclick="dashTab('home')"><span class="dash-nav-ic"><span class="msr" aria-hidden="true">home</span></span><span>홈</span></button>
-                <button type="button" role="tab" data-dash-tab="progress" onclick="dashTab('progress')"><span class="dash-nav-ic"><span class="msr" aria-hidden="true">pending_actions</span><span id="dash-nav-progress-badge" class="dash-nav-badge hidden">0</span></span><span>진행중</span></button>
+                <button type="button" role="tab" data-dash-tab="progress" onclick="dashTab('progress')"><span class="dash-nav-ic"><span class="msr" aria-hidden="true">pending_actions</span><span id="dash-nav-progress-badge" class="dash-nav-badge hidden">0</span></span><span>조사내역</span></button>
                 <button type="button" role="tab" data-dash-tab="community" onclick="dashTab('community')"><span class="dash-nav-ic"><span class="msr" aria-hidden="true">forum</span></span><span>커뮤니티</span></button>
                 <button type="button" role="tab" data-dash-tab="shop" onclick="dashTab('shop')"><span class="dash-nav-ic"><span class="msr" aria-hidden="true">shopping_bag</span></span><span>쇼핑</span></button>
                 <button type="button" role="tab" data-dash-tab="my" onclick="dashTab('my')"><span class="dash-nav-ic"><span class="msr" aria-hidden="true">person</span></span><span>My</span></button>
@@ -3872,7 +3872,7 @@
             badge.textContent = String(n);
             badge.classList.toggle('hidden', n === 0);
             const btn = document.querySelector('#dash-nav [data-dash-tab="progress"]');
-            if (btn) btn.setAttribute('aria-label', n ? `진행중 ${n}건` : '진행중');
+            if (btn) btn.setAttribute('aria-label', n ? `조사내역 · 진행 중 ${n}건` : '조사내역');
         }
 
         function refreshDashboardUI() {
