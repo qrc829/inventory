@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.08-5';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.08-6';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -1092,6 +1092,15 @@
                         <button type="button" role="radio" data-prompt="off" onclick="auditVoicePromptSet('off')" class="press-effect md-keep-shape">끔</button>
                     </div>
                 </div>
+                    <div class="flex flex-col gap-1.5 mt-1" data-voice-test>
+                    <span class="text-sm font-extrabold text-slate-700">소리 시험</span>
+                    <span class="text-[13px] font-semibold text-slate-600 leading-snug">하나씩 눌러 들어 보세요. ①만 소리가 작아지면 '삑' 소리 때문이에요.</span>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" data-voice-test-btn="beep" onclick="voiceSoundTest('beep')" class="h-12 rounded-xl border border-solid border-slate-300 bg-white text-slate-800 text-[13px] font-extrabold leading-tight press-effect md-keep-shape">① 삑<br>+ 안내</button>
+                        <button type="button" data-voice-test-btn="none" onclick="voiceSoundTest('none')" class="h-12 rounded-xl border border-solid border-slate-300 bg-white text-slate-800 text-[13px] font-extrabold leading-tight press-effect md-keep-shape">② 안내만</button>
+                        <button type="button" data-voice-test-btn="soft" onclick="voiceSoundTest('soft')" class="h-12 rounded-xl border border-solid border-slate-300 bg-white text-slate-800 text-[13px] font-extrabold leading-tight press-effect md-keep-shape">③ 부드러운<br>삑 + 안내</button>
+                    </div>
+                </div>
             </div>
             <div class="flex flex-col gap-1.5">
                 <span class="text-sm font-extrabold text-slate-700">직원 안내사항</span>
@@ -1640,6 +1649,15 @@
                         <button type="button" role="radio" data-prompt="long" onclick="rcvSetPrompt('long')" class="press-effect md-keep-shape">자세히</button>
                         <button type="button" role="radio" data-prompt="off" onclick="rcvSetPrompt('off')" class="press-effect md-keep-shape">끔</button>
                     </div>
+                </div>
+            </div>
+            <div class="flex flex-col gap-1.5" data-voice-test>
+                <span class="text-sm font-extrabold text-slate-700">소리 시험</span>
+                <span class="text-[13px] font-semibold text-slate-600 leading-snug">하나씩 눌러 들어 보세요. ①만 소리가 작아지면 '삑' 소리 때문이에요.</span>
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" data-voice-test-btn="beep" onclick="voiceSoundTest('beep')" class="h-12 rounded-xl border border-solid border-slate-300 bg-white text-slate-800 text-[13px] font-extrabold leading-tight press-effect md-keep-shape">① 삑<br>+ 안내</button>
+                    <button type="button" data-voice-test-btn="none" onclick="voiceSoundTest('none')" class="h-12 rounded-xl border border-solid border-slate-300 bg-white text-slate-800 text-[13px] font-extrabold leading-tight press-effect md-keep-shape">② 안내만</button>
+                    <button type="button" data-voice-test-btn="soft" onclick="voiceSoundTest('soft')" class="h-12 rounded-xl border border-solid border-slate-300 bg-white text-slate-800 text-[13px] font-extrabold leading-tight press-effect md-keep-shape">③ 부드러운<br>삑 + 안내</button>
                 </div>
             </div>
             <button type="button" onclick="closeModal('modal-rcv-settings')" class="w-full h-12 rounded-2xl bg-slate-100 text-slate-800 text-[15px] font-extrabold press-effect md-keep-shape">닫기</button>
@@ -7491,8 +7509,28 @@
             }
             scanToneWebAudio(kind);
         }
-        function playScanBeepFeedback() {
+        // 찍은 뒤 바로 음성 안내가 이어지는가 (그러면 삑 소리를 내지 않음)
+        // 아이폰: 삑 소리 파일을 튼 직후에 말하면, 소리 자리를 정리하면서 말소리가 점점 작아짐
+        function scanBeepYieldsToVoice(code) {
+            try {
+                if (typeof rcvSpeech === 'undefined' || !rcvSpeech.supported || rcvPromptMode() === 'off') return false;
+                const c = String(code || '').trim();
+                if (!c) return false;
+                if (state.barcodeScannerMode === 'receiving') {
+                    if (!rcvVoice.supported || !rcvVoiceAutoOn()) return false;
+                    return Boolean(rcvFindItem(c) || rcvPackFor(c));
+                }
+                if (state.barcodeScannerMode === 'workspace') {
+                    if (!auditVoice.supported || !auditVoiceAutoOn()) return false;
+                    const items = (state.activeAudit && state.activeAudit.items) || [];
+                    return Boolean(items.some(i => i && i.code === c) || auditPackFor(c));
+                }
+            } catch (_) {}
+            return false;
+        }
+        function playScanBeepFeedback(code) {
             try { if (navigator.vibrate) navigator.vibrate(70); } catch (_) {}
+            if (code && scanBeepYieldsToVoice(code)) return;
             scanTone('ok');
         }
         function playScanMissFeedback() {
@@ -7771,7 +7809,7 @@
                 startBarcodeShotCooldown();
                 prepareExplicitBarcodeShot();
                 state.lastCapturedBarcodeDataUrl = captureCurrentBarcodeSnapshot(code);
-                playScanBeepFeedback();
+                playScanBeepFeedback(code);
                 if (statusEl) statusEl.textContent = `✅ 촬영 인식: ${code}`;
                 document.getElementById('barcode-manual-input').value = code;
                 processScannedOrEnteredCode(code, true);
@@ -7932,7 +7970,7 @@
                         state.barcodeScanTimer = null;
                         startBarcodeShotCooldown();   // 같은 바코드가 두 번 들어가지 않게 잠깐(1.5초) 쉼
                         state.lastCapturedBarcodeDataUrl = captureCurrentBarcodeSnapshot(detectedCode);
-                        playScanBeepFeedback();
+                        playScanBeepFeedback(detectedCode);
                         if (statusEl) statusEl.textContent = `✅ 바코드 스캔 완료: ${detectedCode}`;
                         document.getElementById('barcode-manual-input').value = detectedCode;
                         processScannedOrEnteredCode(detectedCode, true);
@@ -8002,7 +8040,7 @@
                 }
                 if (code) {
                     prepareExplicitBarcodeShot();
-                    playScanBeepFeedback();
+                    playScanBeepFeedback(code);
                     if (statusEl) statusEl.textContent = `✅ 이미지 바코드 인식: ${code}`;
                     document.getElementById('barcode-manual-input').value = code;
                     processScannedOrEnteredCode(code, true);
@@ -11975,13 +12013,13 @@
             box.classList.remove('hidden');
             if (pack) {
                 rcvPackApply(pack, null);
-                if (!fromScan) playScanBeepFeedback();
+                if (!fromScan) playScanBeepFeedback(code);
             } else if (it) {
                 rcv.lastPack = null;
                 const got = (Number(it.checkedQty) || 0) + 1;
                 rcvAdjust(it.code, 1, got === 1 && (Number(it.expectedQty) || 0) === 1 && rcvVoice.supported && rcvVoiceAutoOn());
                 rcvRenderScanBox(it, got, '');
-                if (!fromScan) playScanBeepFeedback();
+                if (!fromScan) playScanBeepFeedback(code);
                 const voiceOn = rcvVoice.supported && rcvVoiceAutoOn();
                 if (got === 1 && (Number(it.expectedQty) || 0) === 1 && !voiceOn) {
                     rcvAutoPass(it, got, '전표 1개');
@@ -12249,6 +12287,24 @@
             // 말 시작 신호가 안 오는 기기: 시작이 늦을 수 있어 넉넉히 (그래도 말하는 중이면 조금 더 기다림)
             rcvSpeech.timer = setTimeout(() => waitQuiet(Date.now() + Math.min(6000, est)), est + 1500);
         }
+        // [소리 시험] ① 삑(소리 파일) + 안내 ② 안내만 ③ 부드러운 삑(소리 합성) + 안내 — 실제 스캔과 같은 순서·간격
+        function voiceSoundTest(kind) {
+            if (!rcvSpeech.supported) { showToast('이 브라우저는 읽어주기를 지원하지 않아요.', 'error'); return; }
+            rcvSpeakUnlock();
+            try { scanSoundUnlock(); } catch (_) {}
+            const text = '신라면멀티, 전표 수량은 3개입니다. 입고 수량이 3개 맞습니까?';
+            if (kind === 'beep') {
+                scanSoundInit();
+                const a = scanSound.ok;
+                try { if (a) { a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => {}); } } catch (_) {}
+                rcvSpeech.beepAt = Date.now();
+            } else if (kind === 'soft') {
+                scanToneWebAudio('ok');
+                rcvSpeech.beepAt = Date.now();
+            }
+            document.querySelectorAll('[data-voice-test-btn]').forEach(b => b.classList.toggle('ring-2', b.dataset.voiceTestBtn === kind));
+            rcvSpeak(text);
+        }
         // 스캔 직후 안내. 안내를 했으면 true (끝나면 then() 호출)
         function rcvVoicePrompt(it, then) {
             const mode = rcvPromptMode();
@@ -12464,8 +12520,9 @@
             // 입력 직후 카메라에 같은 바코드가 남아 있어도 바로 +1 되지 않게 잠시 무시
             rcv.lastScan = { code: rcv.lastScan.code || it.code, at: Date.now(), hold: 2500 };
             if (typeof setBarcodeAutoIgnore === 'function') setBarcodeAutoIgnore(rcv.lastScan.code, 0, true);
-            playScanBeepFeedback();
             const exp = Number(it.expectedQty) || 0;
+            if (exp > 0 && rcvSpeech.supported && rcvPromptMode() !== 'off') { try { if (navigator.vibrate) navigator.vibrate(70); } catch (_) {} }
+            else playScanBeepFeedback();
             const verdict = qty === exp ? '통과되었습니다.' : qty < exp ? `${qty}개, 전표보다 ${exp - qty}개 적어요.` : `${qty}개, 전표보다 ${qty - exp}개 많아요.`;
             rcvRenderScanBox(it, qty, o.yes
                 ? `🎤 “${escapeHtml(heard)}” → <b>✅ 통과 (${qty}개)</b> · 다음 상품을 찍어 주세요`
