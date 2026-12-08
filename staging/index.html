@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.08-10';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.08-11';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -2440,7 +2440,7 @@
 
             <div id="barcode-suffix-list" class="hidden flex-col gap-1.5" role="listbox" aria-label="끝자리가 같은 상품"></div>
             <div class="flex items-center gap-2">
-                <input id="barcode-manual-input" type="text" inputmode="numeric" autocomplete="off" oninput="barcodeSuffixSuggest(this.value)" onkeydown="if(event.key==='Enter') lookupBarcodeManual()" placeholder="바코드 끝 4자리 또는 전체 번호" class="flex-1 h-11 px-3.5 rounded-xl border border-slate-300 text-sm font-mono font-extrabold text-slate-900 focus:outline-none focus:border-blue-500">
+                <input id="barcode-manual-input" type="text" inputmode="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="barcodeSuffixSuggest(this.value)" onkeydown="if(event.key==='Enter' && !event.isComposing) lookupBarcodeManual()" placeholder="바코드 끝 4자리 · 전체 번호 · 상품명" class="flex-1 h-11 px-3.5 rounded-xl border border-slate-300 text-sm font-extrabold text-slate-900 focus:outline-none focus:border-blue-500">
                 <button type="button" onclick="lookupBarcodeManual()" class="h-11 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shrink-0 press-effect">
                     조회
                 </button>
@@ -8199,11 +8199,47 @@
             }) || null;
         }
 
+        // ── 상품명으로 찾기 (초성 · 띄어쓰기 무시) ──
+        const HANGUL_CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+        function hangulInitials(str) {
+            let out = '';
+            for (const ch of String(str || '')) {
+                const c = ch.charCodeAt(0);
+                out += (c >= 0xAC00 && c <= 0xD7A3) ? HANGUL_CHO[Math.floor((c - 0xAC00) / 588)] : ch;
+            }
+            return out;
+        }
+        function nameSearchKey(v) { return String(v || '').toLowerCase().replace(/[\s()\[\]{}.,·_\-/]+/g, ''); }
+        function isNameQuery(raw) { return /[^0-9\s]/.test(String(raw || '').trim()); }
+        function barcodeNameMatches(raw) {
+            const q = nameSearchKey(raw);
+            if (!q) return [];
+            const choOnly = /^[ㄱ-ㅎ]+$/.test(q);
+            const scored = [];
+            barcodeSuffixSource().forEach(it => {
+                if (!it || !it.code) return;
+                const n = nameSearchKey(it.name);
+                const hay = choOnly ? hangulInitials(n) : n;
+                let at = hay.indexOf(q);
+                if (at < 0 && !choOnly) { const c = nameSearchKey(it.code); if (c.includes(q)) at = 50; }
+                if (at >= 0) scored.push({ it, at });
+            });
+            scored.sort((a, b) => (a.at - b.at) || (Number(Boolean(a.it.checked)) - Number(Boolean(b.it.checked))) || String(a.it.name || '').localeCompare(String(b.it.name || '')));
+            return scored.map(x => x.it);
+        }
+
         function lookupBarcodeManual() {
             const raw = document.getElementById('barcode-manual-input').value.trim();
             if (!raw) {
-                showToast('바코드 번호를 입력해 주세요.', 'error');
+                showToast('바코드 번호나 상품명을 입력해 주세요.', 'error');
                 return;
+            }
+            if (barcodeSuffixMode() && isNameQuery(raw)) {
+                const hits = barcodeNameMatches(raw);
+                if (hits.length === 1) { barcodeSuffixPick(hits[0].code); return; }
+                if (hits.length > 1) { barcodeSuffixSuggest(raw); showToast(`'${raw}' 상품이 ${hits.length}개예요. 목록에서 골라 주세요.`); return; }
+                // 이름이 없으면: 영문·숫자 번호(CODE128 등)는 번호로 조회
+                if (!/^[0-9A-Za-z\-]+$/.test(raw)) { barcodeSuffixSuggest(raw); showToast(`'${raw}' 이름의 상품이 없어요.`, 'error'); return; }
             }
             const digits = raw.replace(/\D/g, '');
             if (barcodeSuffixMode() && digits.length >= 4 && digits.length <= 7) {
@@ -8242,15 +8278,16 @@
         function barcodeSuffixSuggest(raw) {
             const box = document.getElementById('barcode-suffix-list');
             if (!box) return;
+            const nameMode = barcodeSuffixMode() && isNameQuery(raw);
             const digits = String(raw || '').replace(/\D/g, '');
-            if (!barcodeSuffixMode() || digits.length < 4 || digits.length > 7) { barcodeSuffixHide(); return; }
-            const hits = barcodeSuffixMatches(digits);
+            if (!barcodeSuffixMode() || (!nameMode && (digits.length < 4 || digits.length > 7))) { barcodeSuffixHide(); return; }
+            const hits = nameMode ? barcodeNameMatches(raw) : barcodeSuffixMatches(digits);
             const rcvMode = state.barcodeScannerMode === 'receiving';
             const MAX = 8;
             const row = it => {
                 const code = escapeHtml(it.code);
-                const head = escapeHtml(String(it.code).slice(0, -digits.length));
-                const tail = escapeHtml(String(it.code).slice(-digits.length));
+                const head = nameMode ? escapeHtml(String(it.code)) : escapeHtml(String(it.code).slice(0, -digits.length));
+                const tail = nameMode ? '' : escapeHtml(String(it.code).slice(-digits.length));
                 const qty = rcvMode
                     ? `입고 ${Number(it.checkedQty) || 0} / 전표 ${Number(it.expectedQty) || 0}`
                     : `전산 ${Number(it.systemQty) || 0} · 실재고 ${Number(it.actualQty) || 0}`;
@@ -8258,7 +8295,7 @@
                 return `<button type="button" role="option" data-suffix-code="${code}" onclick="barcodeSuffixPick('${code}')" class="w-full min-h-[52px] px-3 py-2 rounded-xl border border-slate-300 border-solid bg-white text-left flex items-center gap-2.5 press-effect md-keep-shape">
                     <span class="flex-1 min-w-0">
                         <span class="block text-[15px] font-extrabold text-slate-900 truncate">${escapeHtml(it.name || '이름 미등록 상품')}</span>
-                        <span class="block text-xs font-mono font-bold text-slate-500">${head}<b class="text-blue-700 bg-blue-50 rounded px-0.5">${tail}</b></span>
+                        <span class="block text-xs font-mono font-bold text-slate-500">${head}${tail ? `<b class="text-blue-700 bg-blue-50 rounded px-0.5">${tail}</b>` : ''}</span>
                     </span>
                     <span class="shrink-0 text-right">
                         <span class="block text-xs font-bold text-slate-600">${qty}</span>
@@ -8266,11 +8303,12 @@
                     </span>
                 </button>`;
             };
+            const label = nameMode ? `상품명 <b class="text-blue-700">${escapeHtml(String(raw).trim())}</b>` : `끝자리 <b class="text-blue-700">${escapeHtml(digits)}</b>`;
             box.innerHTML = hits.length
-                ? `<p class="text-xs font-extrabold text-slate-600">끝자리 <b class="text-blue-700">${escapeHtml(digits)}</b> · ${hits.length}개 — 눌러서 선택</p>`
+                ? `<p class="text-xs font-extrabold text-slate-600">${label} · ${hits.length}개 — 눌러서 선택</p>`
                     + hits.slice(0, MAX).map(row).join('')
-                    + (hits.length > MAX ? `<p class="text-[11px] font-bold text-slate-500">${hits.length - MAX}개 더 있어요. 숫자를 더 입력해 주세요.</p>` : '')
-                : `<p class="px-3 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-800">끝자리가 ${escapeHtml(digits)}인 상품이 없어요.</p>`;
+                    + (hits.length > MAX ? `<p class="text-[11px] font-bold text-slate-500">${hits.length - MAX}개 더 있어요. ${nameMode ? '글자를' : '숫자를'} 더 입력해 주세요.</p>` : '')
+                : `<p class="px-3 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-800">${nameMode ? `'${escapeHtml(String(raw).trim())}' 이름의 상품이 없어요.` : `끝자리가 ${escapeHtml(digits)}인 상품이 없어요.`}</p>`;
             box.classList.remove('hidden'); box.classList.add('flex');
         }
         function barcodeSuffixPick(code) {
