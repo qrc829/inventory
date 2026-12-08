@@ -19,7 +19,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.09-3';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.09-4';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -266,6 +266,16 @@
         header.sticky.md-scrolled { background-color: var(--md-surface-container) !important; }
 
         /* --- 하단 앱바 --- */
+        .qfab { position: fixed; right: 14px; z-index: 31; display: flex; flex-direction: column; gap: 10px; align-items: center; pointer-events: none; }
+        .qfab-btn { width: 48px; height: 48px; border-radius: 999px; background: #fff; color: #1e3a8a; border: 1px solid #d3d7e2; box-shadow: 0 4px 14px rgba(15,23,42,.18); display: flex; align-items: center; justify-content: center; pointer-events: auto; transition: opacity .18s ease, transform .18s ease; }
+        .qfab-btn .msr { font-size: 24px; }
+        .qfab-btn.qfab-off { opacity: 0; transform: translateY(8px) scale(.9); pointer-events: none; }
+        .qfab-btn:disabled { color: #64748b; }
+        .qfab-spin .msr { animation: qfab-rot .8s linear infinite; }
+        @keyframes qfab-rot { to { transform: rotate(360deg); } }
+        /* 맨 아래 상품도 동그란 버튼 위로 올려 볼 수 있게 아래 여백을 넉넉히 */
+        #view-dashboard { padding-bottom: calc(200px + env(safe-area-inset-bottom)) !important; }
+        #view-workspace, #view-receiving { padding-bottom: calc(225px + env(safe-area-inset-bottom)) !important; }
         .md-bottom-bar {
             background-color: var(--md-surface-container) !important;
             border-top: none !important;
@@ -432,6 +442,10 @@
             <button type="button" onclick="location.reload()" class="h-11 px-4 rounded-xl bg-white text-slate-900 text-[15px] font-extrabold press-effect md-keep-shape">새로 고침</button>
             <button type="button" onclick="document.getElementById('app-update-bar').classList.add('hidden')" class="h-11 px-2 text-[14px] font-bold text-slate-300" aria-label="나중에">나중에</button>
         </div>
+    </div>
+    <div id="quick-fab" class="qfab hidden" aria-label="화면 도구">
+        <button id="qfab-top" type="button" onclick="quickScrollTop()" class="qfab-btn qfab-off press-effect md-keep-shape" aria-label="맨 위로" title="맨 위로"><span class="msr" aria-hidden="true">arrow_upward</span></button>
+        <button id="qfab-refresh" type="button" onclick="quickRefresh()" class="qfab-btn press-effect md-keep-shape" aria-label="새로고침" title="새로고침 (최신 자료 받기)"><span class="msr" aria-hidden="true">refresh</span></button>
     </div>
     <div id="toast-container" aria-live="polite" class="fixed left-1/2 -translate-x-1/2 z-[120] flex flex-col gap-2 pointer-events-none w-[92%] max-w-md px-2"></div>
 
@@ -2751,6 +2765,66 @@
             if (el) el.classList.add('hidden');
         }
 
+        // ---------- 아래 버튼 줄 위의 [맨 위로] · [새로고침] ----------
+        const QFAB_VIEWS = ['view-dashboard', 'view-workspace', 'view-receiving'];
+        function quickFabView() {
+            return QFAB_VIEWS.find(id => { const e = document.getElementById(id); return e && !e.classList.contains('hidden'); }) || '';
+        }
+        function quickFabPlace() {
+            const fab = document.getElementById('quick-fab');
+            if (!fab) return;
+            const v = quickFabView();
+            const view = v && document.getElementById(v);
+            const bar = view && (view.querySelector('#dash-bottom') || view.querySelector('.md-bottom-bar'));
+            const r = bar && bar.getBoundingClientRect();
+            if (!r || !r.height) { fab.classList.add('hidden'); return; }
+            fab.classList.remove('hidden');
+            fab.style.bottom = `${Math.max(12, Math.round(window.innerHeight - r.top + 12))}px`;
+            const top = document.getElementById('qfab-top');
+            if (top) top.classList.toggle('qfab-off', (window.scrollY || document.documentElement.scrollTop || 0) < 300);
+        }
+        function quickScrollTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        let quickRefreshing = false;
+        async function quickRefresh() {
+            if (quickRefreshing) return;
+            const btn = document.getElementById('qfab-refresh');
+            if (!cloudSessionReady || !cloudSessionReady() || !cloudFns || !cloudDb) { showToast('클라우드에 연결된 뒤 다시 눌러 주세요.', 'error'); return; }
+            if (navigator.onLine === false) { showToast('인터넷이 끊겨 있어요. 연결되면 자동으로 최신 자료를 받아요.', 'error'); return; }
+            quickRefreshing = true;
+            if (btn) { btn.disabled = true; btn.classList.add('qfab-spin'); }
+            const F = cloudFns;
+            let ok = true;
+            try {
+                // 서버와 연결을 한 번 끊었다 다시 이어서 모든 실시간 자료를 새로 받음 (아이폰이 잠깐 잠들었다 깬 뒤 등)
+                if (typeof F.disableNetwork === 'function' && typeof F.enableNetwork === 'function') {
+                    await F.disableNetwork(cloudDb);
+                    await F.enableNetwork(cloudDb);
+                }
+                // 서버에서 한 번 읽어 연결이 살아났는지 확인 (10초 안에)
+                if (typeof F.getDocFromServer === 'function') {
+                    await Promise.race([F.getDocFromServer(storeRef()), new Promise((_, j) => setTimeout(() => j(new Error('timeout')), 10000))]);
+                }
+                await new Promise(r => setTimeout(r, 400));
+            } catch (e) {
+                ok = false;
+                console.warn('[새로고침] 최신 자료 받기 실패', e);
+            }
+            try {
+                const v = quickFabView();
+                if (v === 'view-dashboard') refreshDashboardUI();
+                else if (v === 'view-workspace') { if (typeof scheduleCloudRebuild === 'function') scheduleCloudRebuild(); renderWorkspaceItemsSafely(); wsUpdateFilterCounts(); }
+                else if (v === 'view-receiving') renderReceivingView();
+            } catch (e) { console.warn('[새로고침] 화면 다시 그리기 실패', e); }
+            if (btn) { btn.disabled = false; btn.classList.remove('qfab-spin'); }
+            quickRefreshing = false;
+            showToast(ok ? '최신 자료로 새로 받았어요.' : '서버에 연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.', ok ? 'success' : 'error');
+        }
+        window.addEventListener('scroll', () => quickFabPlace(), { passive: true });
+        window.addEventListener('resize', () => quickFabPlace());
+        setInterval(quickFabPlace, 1000);   // 아래 버튼 줄 높이가 바뀌어도 따라감
+
         function showView(viewId) {
             ['view-loading', 'view-suspended', 'view-login', 'view-dashboard', 'view-workspace', 'view-receiving'].forEach(id => {
                 const el = document.getElementById(id);
@@ -2758,6 +2832,7 @@
             });
             const target = document.getElementById(viewId);
             if (target) target.classList.remove('hidden');
+            quickFabPlace();
         }
 
         function formatNowTime() {
