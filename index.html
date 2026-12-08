@@ -19,7 +19,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.09-5';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.09-6';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -993,7 +993,7 @@
                 </div>
                 <div class="w-full h-2 rounded-full bg-white overflow-hidden"><div id="rcv-progress-bar" class="h-full bg-blue-600 rounded-full" style="width:0%"></div></div>
                 <div id="rcv-progress-chips" class="flex flex-wrap gap-1.5"></div>
-                <p id="rcv-scan-hint" class="text-[13px] font-bold text-blue-900">바코드를 찍을 때마다 1개씩 바로 더해지고 저장돼요.</p>
+                <p id="rcv-scan-hint" class="text-[13px] font-bold text-blue-900">바코드를 찍으면 전표 수량으로 바로 입력·저장돼요. 다르면 상품 화면에서 고쳐 주세요.</p>
             </section>
 
             <div id="rcv-slip-bar" class="hidden flex-col gap-1.5">
@@ -12341,6 +12341,15 @@
                 rcv.items = snap.docs.map(d => d.data());
                 rcv.itemsLoaded = true;
                 renderReceivingView();
+                if (rcvPageIsOpen()) {
+                    const pg = document.getElementById('rcv-page-progress');
+                    if (pg) pg.textContent = `${rcv.items.filter(x => x.checked).length}/${rcv.items.length}종 확인`;
+                    const pit = rcvFindItem(rcvPage.code), st = document.getElementById('rcv-page-status');
+                    if (pit && st && !pit.extra) {
+                        st.textContent = rcvStatus(pit).label;
+                        st.className = `inline-block px-2.5 py-1 rounded-lg text-[13px] font-extrabold ${pit.checked ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}`;
+                    }
+                }
             }, err => onCloudListenerError(err, '입고 검수 품목'));
             showView('view-receiving');
             window.scrollTo(0, 0);
@@ -12704,7 +12713,7 @@
             box.classList.add('hidden');
             box.innerHTML = '';
             const title = document.getElementById('barcode-modal-title');
-            if (title) title.textContent = '입고 검수 스캔 (+1)';
+            if (title) title.textContent = '입고 검수 스캔';
             openModal('modal-barcode-scanner');
             setTimeout(() => { startLiveBarcodeCamera(); }, 40);
         }
@@ -12739,12 +12748,27 @@
                 if (!fromScan) playScanBeepFeedback(code);
             } else if (it) {
                 rcv.lastPack = null;
-                const got = (Number(it.checkedQty) || 0) + 1;
-                rcvAdjust(it.code, 1, got === 1 && (Number(it.expectedQty) || 0) === 1 && rcvVoice.supported && rcvVoiceAutoOn());
-                rcvRenderScanBox(it, got, '');
-                if (!fromScan) playScanBeepFeedback(code);
                 const voiceOn = rcvVoice.supported && rcvVoiceAutoOn();
-                if (got === 1 && (Number(it.expectedQty) || 0) === 1 && !voiceOn) {
+                const cur = Number(it.checkedQty) || 0, exp = Number(it.expectedQty) || 0;
+                let got, again = false;
+                if (exp > 0 && cur === 0) {
+                    // 처음 찍으면 전표 수량 그대로 (다르면 말·버튼으로 고침)
+                    // 음성 자동 듣기가 켜져 있으면 "네" 대답 전까지는 확인 처리 보류
+                    got = exp;
+                    rcvAdjust(it.code, exp, voiceOn);
+                } else if (exp > 0) {
+                    // 이미 수량이 들어간 상품: 그대로 두고 페이지에서 고치게
+                    got = cur;
+                    again = true;
+                } else {
+                    got = cur + 1;
+                    rcvAdjust(it.code, 1, false);
+                }
+                rcvRenderScanBox(it, got, '');
+                if (again) box.insertAdjacentHTML('afterbegin', `<p data-rcv-again class="rounded-xl bg-amber-50 border border-amber-300 px-3 py-2 text-[14px] font-extrabold text-amber-900">이미 ${cur}개로 입력된 상품이에요. 다르면 아래에서 고쳐 주세요.</p>`);
+                if (again) showToast(`이미 ${cur}개로 입력된 상품이에요. 다르면 고쳐 주세요.`, 'info');
+                if (!fromScan) playScanBeepFeedback(code);
+                if (!again && got === 1 && exp === 1 && !voiceOn) {
                     rcvAutoPass(it, got, '전표 1개');
                 } else if (voiceOn) {
                     waitVoice = true;
