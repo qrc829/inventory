@@ -7,7 +7,7 @@
     <title>스마트 재고관리 관리자</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.08-6';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.08-11';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -796,7 +796,8 @@ function indexStores() {
         s._staffCount = ms.filter(m => m.role !== 'manager').length;
         s._lastActive = ms.reduce((mx, m) => Math.max(mx, Number(m.lastActiveAt) || 0), 0);
         s._suspended = s.status === 'suspended';
-        s._auditing = Boolean(s.activeAudit && s.activeAudit.auditId);
+        s._audits = storeOpenAudits(s);
+        s._auditing = s._audits.length > 0;
     });
     $('hdr-sub').textContent = `매장 ${num(A.stores.length)}곳 · 계정 ${num(A.members.length)}명 · ${fmtDT(A.loadedAt)} 기준`;
 }
@@ -930,7 +931,7 @@ function renderDash() {
             </section>
             <section class="flex flex-col gap-2">
                 ${sectionTitle('지금 실사 중인 매장')}
-                <div class="adm-card overflow-hidden">${auditing.length ? auditing.slice(0, 8).map(s => storeRowHtml(s, `<span class="text-[11px] font-bold text-amber-800">${esc(s.activeAudit.categoryName || '')}</span>`)).join('') : '<p class="px-4 py-6 text-center text-xs font-semibold text-slate-500">진행 중인 실사가 없습니다.</p>'}</div>
+                <div class="adm-card overflow-hidden">${auditing.length ? auditing.slice(0, 8).map(s => storeRowHtml(s, `<span class="text-[11px] font-bold text-amber-800">${esc(auditNames(s))}</span>`)).join('') : '<p class="px-4 py-6 text-center text-xs font-semibold text-slate-500">진행 중인 실사가 없습니다.</p>'}</div>
             </section>
             <section class="flex flex-col gap-2">
                 ${sectionTitle('7일 넘게 접속이 없는 매장')}
@@ -1054,7 +1055,7 @@ async function renderStoreOverview(s) {
         ['점주', s._owner ? `${esc(s._owner.name || '-')} · ${esc(s._owner.email || '')}` : '-'],
         ['점주 / 스태프', `${num(s._members.filter(m => m.role === 'manager').length)}명 / ${num(s._staffCount)}명`],
         ['카테고리 구성', esc((s.categoryPresets || []).join(', ') || '-')],
-        ['진행 중 실사', s._auditing ? `${esc(s.activeAudit.categoryName || '')} · ${esc(s.activeAudit.startedByName || '')} 시작 (${esc(fmtDT(s.activeAudit.startedAtTs))})` : '없음'],
+        ['진행 중 실사', s._auditing ? s._audits.map(a => `${esc(a.categoryName || '')} · ${esc(a.startedByName || '')} 시작 (${esc(fmtDT(a.startedAtTs))})`).join('<br>') : '없음'],
         ['최근 실사 종료', s.lastAuditEvent ? `${esc(s.lastAuditEvent.categoryName || '')} · ${s.lastAuditEvent.type === 'completed' ? '완료' : '삭제'} · ${esc(s.lastAuditEvent.byName || '')} (${esc(fmtDT(s.lastAuditEvent.at))})` : '-']
     ];
     el.innerHTML = `
@@ -1193,11 +1194,23 @@ function renderStockList(storeId) {
     }).join('');
 }
 
+// 진행 중 실사 목록 (여러 개 동시에): activeAudits{ID: 요약} + 예전 activeAudit
+function storeOpenAudits(s) {
+    const out = [];
+    const m = s && s.activeAudits && typeof s.activeAudits === 'object' ? s.activeAudits : {};
+    Object.keys(m).forEach(k => { const v = m[k]; if (v && v.auditId === k) out.push(v); });
+    if (s && s.activeAudit && s.activeAudit.auditId && !out.some(x => x.auditId === s.activeAudit.auditId)) out.push({ ...s.activeAudit, legacy: true });
+    out.sort((a, b) => (Number(a.startedAtTs) || 0) - (Number(b.startedAtTs) || 0));
+    return out;
+}
+function auditNames(s) { return (s._audits || []).map(a => a.categoryName || '').join(', '); }
+
 // 진행 중 실사
 async function renderStoreAudit(s) {
     const el = $('store-body');
-    const meta = s._auditing ? s.activeAudit : null;
+    const meta = s._auditing ? (s._audits.find(a => a.auditId === A.ui.auditSel) || s._audits[0]) : null;
     if (!meta) { el.innerHTML = emptyBox('진행 중인 실사가 없습니다.'); return; }
+    const chips = s._audits.length > 1 ? `<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">${s._audits.map(a => `<button type="button" data-audit-chip="${esc(a.auditId)}" onclick="A.ui.auditSel='${esc(a.auditId)}'; route()" class="adm-sub press-effect ${a.auditId === meta.auditId ? 'adm-sub-on' : ''}">${esc(a.categoryName || '')}</button>`).join('')}</div>` : '';
     el.innerHTML = loadingBox();
     const c = storeCache(s.id);
     try {
@@ -1228,14 +1241,14 @@ async function renderStoreAudit(s) {
     const workers = a.members.map(m => ({
         ...m, done: a.items.filter(i => i.checked && i.claimedBy === m.uid).length
     }));
-    el.innerHTML = `
+    el.innerHTML = `${chips}
         <div class="adm-card p-4 flex flex-col gap-3">
             <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
                     <h3 class="text-sm font-extrabold text-slate-900">${esc(meta.categoryName || '')} 재고조사</h3>
                     <p class="text-[11px] font-semibold text-slate-500 mt-0.5">${esc(meta.startedByName || '')} 시작 · ${esc(fmtDT(meta.startedAtTs))}</p>
                 </div>
-                ${isSuper() ? `<button type="button" onclick="forceCloseAudit('${esc(s.id)}')" class="h-9 px-3 rounded-xl border border-rose-300 text-rose-700 text-xs font-extrabold inline-flex items-center gap-1 press-effect shrink-0"><span class="msr msr-16" aria-hidden="true">stop_circle</span>강제 종료</button>` : ''}
+                ${isSuper() ? `<button type="button" onclick="forceCloseAudit('${esc(s.id)}', '${esc(meta.auditId)}')" class="h-9 px-3 rounded-xl border border-rose-300 text-rose-700 text-xs font-extrabold inline-flex items-center gap-1 press-effect shrink-0"><span class="msr msr-16" aria-hidden="true">stop_circle</span>강제 종료</button>` : ''}
             </div>
             <div>
                 <div class="flex items-center justify-between mb-1"><span class="text-xs font-extrabold text-slate-800">진행률 ${pct}%</span><span class="text-[11px] font-bold text-slate-500">${num(checked.length)} / ${num(total)}종 · 과부족 ${num(diffs.length)}종</span></div>
@@ -1616,9 +1629,10 @@ async function removeMember(storeId, uid) {
         }
     });
 }
-async function forceCloseAudit(storeId) {
+async function forceCloseAudit(storeId, auditId) {
     const s = A.storeMap.get(storeId);
-    const meta = s && s.activeAudit;
+    const list = s ? storeOpenAudits(s) : [];
+    const meta = list.find(a => a.auditId === auditId) || (auditId ? null : list[0]);
     if (!meta || !meta.auditId) return;
     await askDialog({
         title: '진행 중인 실사 강제 종료',
@@ -1626,7 +1640,7 @@ async function forceCloseAudit(storeId) {
         confirmText: '강제 종료', danger: true,
         onConfirm: async () => {
             const now = Date.now();
-            const ops = [{ type: 'update', ref: storeDoc(storeId), data: { activeAudit: null, lastAuditEvent: { type: 'deleted', auditId: meta.auditId, categoryName: meta.categoryName || '', byName: '서비스 관리자', at: now }, updatedAt: now } }];
+            const ops = [{ type: 'update', ref: storeDoc(storeId), data: { ...(meta.legacy ? { activeAudit: null } : { [`activeAudits.${meta.auditId}`]: F.deleteField(), auditTouch: meta.auditId }), lastAuditEvent: { type: 'deleted', auditId: meta.auditId, categoryName: meta.categoryName || '', byName: '서비스 관리자', at: now }, updatedAt: now } }];
             const aSnap = await F.getDoc(F.doc(db, 'stores', storeId, 'audits', meta.auditId));
             if (aSnap.exists()) ops.push({ type: 'update', ref: aSnap.ref, data: { status: 'deleted', endedAt: now } });
             await commitOps(ops, newLog('audit_force_close', { storeId, storeName: s.name, detail: meta.categoryName || '' }));
