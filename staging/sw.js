@@ -1,12 +1,43 @@
 // 앱 파일을 휴대폰에 저장해 두고 다음부터 바로 여는 도우미 (같은 주소의 앱 화면만 다룸)
 // - 앱 화면: 저장해 둔 것을 바로 보여 주고, 뒤에서 새 버전을 받아 두었다가 다르면 [새로 고침] 안내
 // - Firebase 프로그램 파일(버전 번호가 붙은 주소)은 한 번 받으면 휴대폰에 저장해서 다시 받지 않음
+// - 전표 인식 엔진 파일(ocr/ort/)도 한 번 받으면 휴대폰에 저장
+// - 앱 화면에 '교차 출처 격리' 표시를 붙여 전표 인식이 코어 여러 개를 쓰게 함 (준비된 화면 파일일 때만)
 // - 그 밖의 요청(데이터·사진·관리자 페이지 등)은 건드리지 않음
 const SCOPE = new URL(self.registration.scope);
 const CACHE = 'app-shell:' + SCOPE.pathname;
 const APP_URL = new URL('index.html', SCOPE).href;
 const SDK_CACHE = 'fb-sdk';
 const SDK_RE = /^https:\/\/www\.gstatic\.com\/firebasejs\/\d+\.\d+\.\d+\//;
+const ORT_CACHE = 'ocr-rt-1.31.1';
+function isOrtFile(url) { return url.origin === SCOPE.origin && /\/ocr\/ort\/[^/]+$/.test(url.pathname); }
+// 여러 코어용 일꾼(worker) 파일도 격리 표시가 있어야 실행됨
+function ortHeaders(res) {
+  const h = new Headers(res.headers);
+  h.set('Cross-Origin-Embedder-Policy', 'require-corp');
+  h.set('Cross-Origin-Resource-Policy', 'same-origin');
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+}
+async function ortCacheFirst(req) {
+  const c = await caches.open(ORT_CACHE);
+  const hit = await c.match(req.url);
+  if (hit) return ortHeaders(hit);
+  const res = await fetch(req.url, { credentials: 'same-origin' });
+  if (res.ok && res.type === 'basic') { await c.put(req.url, res.clone()).catch(() => {}); return ortHeaders(res); }
+  return res;
+}
+// 화면 파일에 준비 표시(<meta name="coi-ready">)가 있을 때만 격리 머리말을 붙임
+async function withIsolation(res) {
+  try {
+    if (!res || !res.ok || res.type !== 'basic') return res;
+    const text = await res.clone().text();
+    if (!text.includes('<meta name="coi-ready" content="1">')) return res;
+    const h = new Headers(res.headers);
+    h.set('Cross-Origin-Opener-Policy', 'same-origin');
+    h.set('Cross-Origin-Embedder-Policy', 'require-corp');
+    return new Response(text, { status: res.status, statusText: res.statusText, headers: h });
+  } catch (_) { return res; }
+}
 
 async function sdkCacheFirst(req) {
   const c = await caches.open(SDK_CACHE);
@@ -62,20 +93,21 @@ self.addEventListener('fetch', ev => {
   const req = ev.request;
   if (req.method !== 'GET') return;
   if (SDK_RE.test(req.url)) { ev.respondWith(sdkCacheFirst(req)); return; }
-  if (req.mode !== 'navigate') return;
   const url = new URL(req.url);
+  if (isOrtFile(url)) { ev.respondWith(ortCacheFirst(req)); return; }
+  if (req.mode !== 'navigate') return;
   if (!isAppPage(url)) return;
   ev.respondWith((async () => {
     const c = await caches.open(CACHE);
     const cached = await c.match(APP_URL);
     if (cached) {
       ev.waitUntil(refresh(cached.clone()));
-      return cached;
+      return withIsolation(cached);
     }
     try {
       const res = await fetchFresh();
       ev.waitUntil(c.put(APP_URL, res.clone()));
-      return res;
+      return withIsolation(res);
     } catch (_) {
       return fetch(req);
     }
