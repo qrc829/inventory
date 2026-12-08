@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.08-11';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.08-12';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -393,7 +393,7 @@
         .head-ibtn { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; min-width:56px; height:48px; padding:0 4px; border-radius:12px; color:#1f2433; font-size:11px; font-weight:800; line-height:1.1; white-space:nowrap; }
         .head-ibtn .msr { font-size:24px; }
         .head-ibtn:active { background:#eef0f6; }
-        .ws2-hbtn { height:44px; padding:0 10px; color:#2c3142; font-size:14px; font-weight:800; border-radius:12px; }
+        .ws2-hbtn { height:44px; padding:0 8px; color:#2c3142; font-size:14px; font-weight:800; border-radius:12px; }
         .ws2-hbtn .msr { font-size:24px; }
         .ws2-menu { display:flex; align-items:center; gap:12px; width:100%; min-height:56px; padding:0 16px; border-radius:14px; font-size:16px; font-weight:800; color:#1e2230; text-align:left; }
         .ws2-menu .msr { font-size:24px; color:#4a5063; }
@@ -992,6 +992,9 @@
                 </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
+                <button id="btn-ws-head-delete" type="button" onclick="openDeleteAuditModal()" title="이 재고조사 삭제" aria-label="이 재고조사 삭제" class="hidden md-icon-btn ws2-hbtn press-effect" style="color:#be123c">
+                    <span class="msr" aria-hidden="true">delete</span><span>삭제</span>
+                </button>
                 <button id="btn-ws-settings" type="button" onclick="openWsSettings()" title="재고조사 설정" class="md-icon-btn ws2-hbtn press-effect">
                     <span class="msr" aria-hidden="true">settings</span><span>설정</span>
                 </button>
@@ -6190,6 +6193,8 @@
             renderAuditNoticeCard();
             const wsDeleteBtn = document.getElementById('btn-ws-delete-audit');
             if (wsDeleteBtn) wsDeleteBtn.classList.toggle('hidden', !canDeleteActiveAudit());
+            const wsHeadDel = document.getElementById('btn-ws-head-delete');
+            if (wsHeadDel) wsHeadDel.classList.toggle('hidden', !canDeleteActiveAudit());
             const left = total - checked;
             const leftEl = document.getElementById('ws-finish-left');
             if (leftEl) leftEl.textContent = left > 0 ? `${left}종 남음` : '다 셌어요';
