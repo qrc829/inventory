@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.08-12';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.08-13';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -12333,6 +12333,19 @@
             n = n.replace(/[\[(（【][^\])）】]*[\])）】]/g, ' ');  // 괄호 속 설명 떼기
             n = n.replace(/[_*#/|]+/g, ' ').replace(/\s+/g, ' ').trim();
             if (n.length > 40) n = n.slice(0, 40);
+            return rcvSpeakFriendly(n);
+        }
+        // 휴대폰 목소리가 붙어 있는 한글·숫자·영어 단위를 엉뚱하게 읽지 않게 (화면 글자는 그대로)
+        const RCV_UNIT_WORDS = { mg: '밀리그램', g: '그램', kg: '킬로그램', ml: '밀리리터', l: '리터', cc: '시시', mm: '밀리', cm: '센티', ea: '개', p: '개', pcs: '개' };
+        function rcvSpeakFriendly(text) {
+            let n = String(text || '').normalize('NFC').replace(/[\u200B-\u200F\u2060\uFEFF\u00AD]/g, '');
+            // 숫자+단위 → 숫자 + 한글 단위 ("1mg" → "1 밀리그램", "1.5L" → "1.5 리터")
+            n = n.replace(/(\d+(?:\.\d+)?)\s*(mg|kg|ml|cc|mm|cm|pcs|ea|g|l|p)(?![a-z])/gi, (_, num, u) => ` ${num} ${RCV_UNIT_WORDS[u.toLowerCase()]} `);
+            // 한글↔숫자, 한글↔영어 사이 띄우기 ("에쎄느와르1" → "에쎄느와르 1", "블랙ESSE" → "블랙 ESSE")
+            n = n.replace(/([가-힣])(?=[0-9A-Za-z])/g, '$1 ').replace(/([0-9A-Za-z])(?=[가-힣])/g, '$1 ');
+            // 숫자 뒤 '입·개입·개·팩·병·캔' 은 붙여 읽기 ("5 입" → "5입")
+            n = n.replace(/(\d) (개입|입|개|팩|병|캔|봉|갑|보루)(?=$|[\s,])/g, '$1$2');
+            n = n.replace(/[+~=]+/g, ' ').replace(/\s+/g, ' ').trim();
             return n;
         }
         function rcvPromptText(it, mode) {
@@ -12347,7 +12360,24 @@
             try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'ko-KR'; window.speechSynthesis.speak(u); rcvSpeech.unlocked = true; } catch (_) {}
         }
         function rcvKoVoice() {
-            try { const vs = window.speechSynthesis.getVoices() || []; return vs.find(v => /^ko(-|_|$)/i.test(v.lang) && v.localService) || vs.find(v => /^ko(-|_|$)/i.test(v.lang)) || null; } catch (_) { return null; }
+            try {
+                const vs = (window.speechSynthesis.getVoices() || []).filter(v => /^ko(-|_|$)/i.test(v.lang));
+                if (!vs.length) return null;
+                const robot = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox)\b/i;
+                const score = v => {
+                    const nm = String(v.name || '');
+                    let p = 0;
+                    if (robot.test(nm)) p -= 100;
+                    if (/yuna|유나/i.test(nm)) p += 50;
+                    if (/premium|enhanced|고품질|향상/i.test(nm) || /premium|enhanced/i.test(String(v.voiceURI || ''))) p += 20;
+                    if (/siri/i.test(nm)) p += 15;
+                    if (/google/i.test(nm)) p += 10;
+                    if (v.localService) p += 2;
+                    if (v.default) p += 1;
+                    return p;
+                };
+                return vs.slice().sort((a, b) => score(b) - score(a))[0];
+            } catch (_) { return null; }
         }
         // 말하던 것을 실제로 끊었으면 true
         function rcvSpeakCancel() {
