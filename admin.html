@@ -7,7 +7,7 @@
     <title>스마트 재고관리 관리자</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.09-4';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.09-5';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block">
-    <style id="tailwind-prebuilt">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.left-1\/2{left:50%}.left-3{left:.75rem}.top-0{top:0}.top-1\/2{top:50%}.isolate{isolation:isolate}.z-30{z-index:30}.z-\[100\]{z-index:100}.z-\[120\]{z-index:120}.z-\[80\]{z-index:80}.z-\[90\]{z-index:90}.mx-auto{margin-left:auto;margin-right:auto}.-ml-2{margin-left:-.5rem}.-mr-1{margin-right:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-4{height:1rem}.h-9{height:2.25rem}.h-\[42\%\]{height:42%}.h-full{height:100%}.max-h-96{max-height:24rem}.max-h-\[92vh\]{max-height:92vh}.max-h-\[96vh\]{max-height:96vh}.min-h-\[1rem\]{min-height:1rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-24{width:6rem}.w-32{width:8rem}.w-4{width:1rem}.w-9{width:2.25rem}.w-\[82\%\]{width:82%}.w-\[92\%\]{width:92%}.w-full{width:100%}.min-w-0{min-width:0}.max-w-5xl{max-width:64rem}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-y{resize:vertical}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-3xl{border-top-left-radius:28px;border-top-right-radius:28px}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(255 202 156/var(--tw-border-opacity,1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(94 205 154/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(53 169 121/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(255 199 192/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(255 159 148/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(239 237 241/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(220 220 230/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(220,220,230,.8)}.border-slate-200\/90{border-color:rgba(220,220,230,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(197 198 208/var(--tw-border-opacity,1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(143 144 154/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(255 227 205/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 244 238/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(227 231 255/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(0 83 219/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(143 254 200/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(219 255 232/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(0 108 73/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 226 222/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 244 242/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(186 26 26/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(239 237 241/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(251 248 253/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(41 42 45/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.bg-slate-900\/65{background-color:rgba(27,27,31,.65)}.bg-slate-900\/80{background-color:rgba(27,27,31,.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-16{padding-bottom:4rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-6{padding-bottom:1.5rem}.pl-10{padding-left:2.5rem}.pl-2{padding-left:.5rem}.pr-3{padding-right:.75rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:500}.font-extrabold{font-weight:600}.font-semibold{font-weight:500}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-amber-700{--tw-text-opacity:1;color:rgb(117 65 0/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(91 49 0/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(0 68 183/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(0 52 143/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(0 32 97/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(0 89 59/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(0 69 45/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(160 0 12/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(126 0 7/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(84 0 3/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(197 198 208/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(105 106 115/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(81 82 90/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(59 59 63/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(41 42 45/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(27 27 31/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-blue-600{accent-color:#0053db}.shadow-2xl{--tw-shadow:var(--md-elev-3);--tw-shadow-colored:var(--md-elev-3)}.shadow-2xl,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:var(--md-elev-1);--tw-shadow-colored:var(--md-elev-1)}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(0 68 183/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(0 89 59/var(--tw-bg-opacity,1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(160 0 12/var(--tw-bg-opacity,1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.disabled\:opacity-40:disabled{opacity:.4}.disabled\:opacity-60:disabled{opacity:.6}@media (min-width:640px){.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:max-w-md{max-width:28rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:28px}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}}</style>
+    <style id="tailwind-prebuilt">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.left-1\/2{left:50%}.left-3{left:.75rem}.top-0{top:0}.top-1\/2{top:50%}.isolate{isolation:isolate}.z-30{z-index:30}.z-\[100\]{z-index:100}.z-\[120\]{z-index:120}.z-\[80\]{z-index:80}.z-\[90\]{z-index:90}.mx-auto{margin-left:auto;margin-right:auto}.-ml-2{margin-left:-.5rem}.-mr-1{margin-right:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.ml-3{margin-left:.75rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-\[42\%\]{height:42%}.h-full{height:100%}.max-h-96{max-height:24rem}.max-h-\[92vh\]{max-height:92vh}.max-h-\[96vh\]{max-height:96vh}.min-h-\[1rem\]{min-height:1rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-24{width:6rem}.w-32{width:8rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-\[82\%\]{width:82%}.w-\[92\%\]{width:92%}.w-full{width:100%}.min-w-0{min-width:0}.max-w-5xl{max-width:64rem}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-y{resize:vertical}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-3xl{border-top-left-radius:28px;border-top-right-radius:28px}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(255 202 156/var(--tw-border-opacity,1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(94 205 154/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(53 169 121/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(255 199 192/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(255 159 148/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(239 237 241/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(220 220 230/var(--tw-border-opacity,1))}.border-slate-200\/90{border-color:rgba(220,220,230,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(197 198 208/var(--tw-border-opacity,1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(143 144 154/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(255 227 205/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 244 238/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(227 231 255/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(246 245 255/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(0 83 219/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(143 254 200/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(219 255 232/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(0 108 73/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 226 222/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 244 242/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(186 26 26/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(239 237 241/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(251 248 253/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(41 42 45/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.bg-slate-900\/65{background-color:rgba(27,27,31,.65)}.bg-slate-900\/80{background-color:rgba(27,27,31,.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-16{padding-bottom:4rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-6{padding-bottom:1.5rem}.pl-10{padding-left:2.5rem}.pl-2{padding-left:.5rem}.pl-3{padding-left:.75rem}.pr-1{padding-right:.25rem}.pr-3{padding-right:.75rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-sans{font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:500}.font-extrabold{font-weight:600}.font-semibold{font-weight:500}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-amber-700{--tw-text-opacity:1;color:rgb(117 65 0/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(91 49 0/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(0 68 183/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(0 52 143/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(0 32 97/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(0 89 59/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(0 69 45/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(160 0 12/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(126 0 7/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(84 0 3/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(197 198 208/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(105 106 115/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(81 82 90/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(59 59 63/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(41 42 45/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(27 27 31/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-blue-600{accent-color:#0053db}.shadow-2xl{--tw-shadow:var(--md-elev-3);--tw-shadow-colored:var(--md-elev-3)}.shadow-2xl,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:var(--md-elev-1);--tw-shadow-colored:var(--md-elev-1)}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(0 68 183/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(0 89 59/var(--tw-bg-opacity,1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(160 0 12/var(--tw-bg-opacity,1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.disabled\:opacity-40:disabled{opacity:.4}.disabled\:opacity-60:disabled{opacity:.6}@media (min-width:640px){.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:max-w-md{max-width:28rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:28px}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}}</style>
     <style id="md3-theme">
         /* ==========================================================
            Material Design 3 테마 (시드 색 #2563EB → M3 톤 팔레트)
@@ -172,6 +172,8 @@
         }
         input::placeholder { color: var(--md-on-surface-variant); opacity: 0.7; }
         input.qty-input.border-2 { border-width: 2px !important; border-color: #a0b6ff !important; }
+        #barcode-match-act-input, #rcv-page-qty { border-color: #7f9ef0 !important; color: #1d4ed8 !important; }
+        #barcode-match-sys-input, #rcv-page-dmg { border-color: #c4c9d6 !important; }
         input[type=checkbox], input[type=radio], input[type=range] { accent-color: var(--md-primary); }
 
         /* --- 필터 칩 --- */
@@ -249,6 +251,16 @@
         header.sticky.md-scrolled { background-color: var(--md-surface-container) !important; }
 
         /* --- 하단 앱바 --- */
+        .qfab { position: fixed; right: 14px; z-index: 31; display: flex; flex-direction: column; gap: 10px; align-items: center; pointer-events: none; }
+        .qfab-btn { width: 48px; height: 48px; border-radius: 999px; background: #fff; color: #1e3a8a; border: 1px solid #d3d7e2; box-shadow: 0 4px 14px rgba(15,23,42,.18); display: flex; align-items: center; justify-content: center; pointer-events: auto; transition: opacity .18s ease, transform .18s ease; }
+        .qfab-btn .msr { font-size: 24px; }
+        .qfab-btn.qfab-off { opacity: 0; transform: translateY(8px) scale(.9); pointer-events: none; }
+        .qfab-btn:disabled { color: #64748b; }
+        .qfab-spin .msr { animation: qfab-rot .8s linear infinite; }
+        @keyframes qfab-rot { to { transform: rotate(360deg); } }
+        /* 맨 아래 상품도 동그란 버튼 위로 올려 볼 수 있게 아래 여백을 넉넉히 */
+        #view-dashboard { padding-bottom: calc(200px + env(safe-area-inset-bottom)) !important; }
+        #view-workspace, #view-receiving { padding-bottom: calc(225px + env(safe-area-inset-bottom)) !important; }
         .md-bottom-bar {
             background-color: var(--md-surface-container) !important;
             border-top: none !important;
@@ -273,6 +285,19 @@
                 opacity: 0.4;
             }
         }
+
+        /* --- 첫 화면 하단 바 --- */
+        #dash-bottom { background-color: var(--md-surface-container); box-shadow: 0 -1px 0 rgb(15 23 42 / 0.08); }
+        #dash-main-wrap { padding-top: 12px; }
+        .dash-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 48rem; margin: 0 auto; padding: 4px 4px calc(6px + env(safe-area-inset-bottom)); }
+        .dash-nav > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 60px; font-size: 13px; font-weight: 800; color: #475569; -webkit-tap-highlight-color: transparent; }
+        .dash-nav-ic { position: relative; width: 56px; height: 30px; border-radius: 999px; display: flex; align-items: center; justify-content: center; transition: background-color 0.15s ease; }
+        .dash-nav > button[aria-selected="true"] { color: #1e3a8a; }
+        .dash-nav > button[aria-selected="true"] .dash-nav-ic { background-color: #dbeafe; }
+        .dash-nav > button[aria-selected="true"] .msr { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+        .dash-nav-badge { position: absolute; top: -2px; right: 8px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: #e11d48; color: #fff; font-size: 11px; font-weight: 800; line-height: 18px; text-align: center; }
+        .dash-nav-badge.hidden { display: none; }
+        body:has(#view-dashboard:not(.hidden)) #toast-container:not(.md-toast-top) { bottom: calc(150px + env(safe-area-inset-bottom)) !important; }
 
         /* --- 스낵바 (알림) --- */
         #toast-container {
@@ -332,6 +357,76 @@
         .adm-table td { font-size: 12px; padding: 8px 10px; border-top: 1px solid rgb(239 237 241); vertical-align: top; }
         .adm-bar { height: 8px; border-radius: 9999px; background: rgb(239 237 241); overflow: hidden; }
         .adm-bar > span { display: block; height: 100%; background: rgb(0 83 219); border-radius: 9999px; }
+
+        /* ===== r50: 매장 앱과 같은 글씨 크기 (본문 15 · 보조 13) ===== */
+        body .text-\[10px\] { font-size: 11.5px; }
+        body .text-\[11px\] { font-size: 13px; line-height: 1.45; }
+        body .text-xs { font-size: 13px; line-height: 1.4; }
+        body .text-sm { font-size: 15px; line-height: 1.4; }
+        .adm-input { height: 48px; font-size: 16px; border-radius: 14px; }   /* 16px: 아이폰에서 누를 때 화면 확대 안 됨 */
+        .adm-input.pl-10 { padding-left: 40px; }   /* 돋보기 아이콘 자리 */
+        textarea, textarea.adm-input, #dlg-fields textarea { font-size: 16px !important; }
+        .adm-table th { font-size: 12px; }
+        .adm-table td { font-size: 13px; }
+        .adm-sub { height: 40px; padding: 0 14px; border-radius: 12px; font-size: 14px; }
+        .adm-card { border-radius: 20px; }
+        #dlg-ok, #dlg-cancel { height: 52px; border-radius: 16px; font-size: 16px; }
+        #dlg-title, #sheet-title { font-size: 18px; line-height: 1.35; }
+        #dlg-msg { font-size: 14px; }
+        #dlg-fields label { font-size: 13px; }
+
+        /* 머리글 (매장 앱과 같은 모양) */
+        .adm-head { background: rgba(255,255,255,.96); border-bottom: 1px solid rgba(220,220,230,.8); }
+        .head-ibtn { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; min-width:56px; height:48px; padding:0 4px; border-radius:12px; color:#1f2433; font-size:11px; font-weight:800; line-height:1.1; white-space:nowrap; }
+        .head-ibtn .msr { font-size:24px; }
+        .head-ibtn:active { background:#eef0f6; }
+
+        /* 메뉴: 컴퓨터는 위 탭 */
+        .adm-tab .adm-tab-ic { display: inline-flex; align-items: center; justify-content: center; }
+        .adm-tab .adm-tab-ic .msr { font-size: 20px; }
+        .adm-tab { height: 44px; font-size: 14px; padding: 0 16px; }
+
+        /* 아래로 내려간 창: 홈 막대 여백 */
+        #dlg > div, #sheet > div, #scan > div { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+
+        @media (max-width: 767px) {
+            /* 메뉴: 휴대폰은 매장 앱처럼 아래 메뉴 바 */
+            #adm-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; margin: 0; max-width: none; overflow: visible;
+                padding: 4px 2px calc(6px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid rgb(220 220 230); box-shadow: 0 -2px 10px rgba(0,0,0,.04); }
+            #adm-nav .adm-tab { height: auto; min-height: 60px; padding: 0; border-radius: 0; background: transparent !important; flex-direction: column; justify-content: center; gap: 2px; font-size: 12px; font-weight: 800; color: #475569; min-width: 0; }
+            #adm-nav .adm-tab .adm-tab-tx { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+            #adm-nav .adm-tab .adm-tab-ic { width: 52px; height: 30px; border-radius: 999px; transition: background-color .15s ease; }
+            #adm-nav .adm-tab .adm-tab-ic .msr { font-size: 22px; }
+            #adm-nav .adm-tab.adm-tab-on { color: #1e3a8a; }
+            #adm-nav .adm-tab.adm-tab-on .adm-tab-ic { background: #dbeafe; }
+            #adm-nav .adm-tab.adm-tab-on .msr { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+            #main { padding-left: 14px; padding-right: 14px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+            #v-app > p[data-app-version] { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+            #toast-container { bottom: calc(84px + env(safe-area-inset-bottom)) !important; }
+
+            /* 누르기 쉬운 크기 */
+            #v-app button.h-9, #sheet button.h-9, #dlg button.h-9, #v-app a.h-9, #sheet a.h-9 { height: 44px; }
+            #v-app button.w-9, #sheet button.w-9 { width: 44px; }
+            #v-app button.h-10, #sheet button.h-10, #v-app a.h-10, #sheet a.h-10, #scan label.h-10 { height: 44px; }
+            #v-app button.h-11, #sheet button.h-11, #dlg button.h-11, #scan button.h-11 { height: 48px; }
+            #sheet .w-7.h-7 { width: 36px; height: 36px; }
+            .adm-head .w-9.h-9 { width: 40px; height: 40px; }
+
+            /* 표 → 카드 (칸 이름: 값) */
+            .adm-table.adm-cardable thead { display: none; }
+            .adm-table.adm-cardable, .adm-table.adm-cardable tbody { display: block; width: 100%; }
+            .adm-table.adm-cardable tr { display: block; padding: 12px 14px; border-top: 1px solid rgb(239 237 241); }
+            .adm-table.adm-cardable tbody tr:first-child { border-top: 0; }
+            .adm-table.adm-cardable td { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 3px 0; border: 0; font-size: 14px; text-align: right !important; white-space: normal !important; word-break: break-all; }
+            .adm-table.adm-cardable td::before { content: attr(data-label); flex-shrink: 0; font-size: 12.5px; font-weight: 600; color: rgb(105 106 115); text-align: left; word-break: keep-all; }
+            .adm-table.adm-cardable td > * { min-width: 0; }
+            .adm-table.adm-cardable td:first-child { display: block; text-align: left !important; font-size: 15px; padding-bottom: 6px; }
+            .adm-table.adm-cardable td:first-child::before { display: none; }
+            .adm-table.adm-cardable td[data-label=""]::before { display: none; }
+            .adm-table.adm-cardable td[data-box-cell] > span { text-align: right; }
+            /* 이름표 표(왼쪽 칸 이름 · 오른쪽 값) */
+            .adm-table:not(.adm-cardable) td { font-size: 14px; }
+        }
     </style>
 </head>
 <body class="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col bg-slate-50 text-slate-900">
@@ -394,24 +489,28 @@
 
     <!-- 관리자 화면 -->
     <div id="v-app" class="hidden flex-1 flex flex-col w-full">
-        <header class="sticky top-0 z-30 bg-slate-50 border-b border-slate-200/80">
-            <div class="max-w-5xl mx-auto px-4 pt-3 pb-2 flex items-center gap-2">
-                <div class="w-9 h-9 rounded-xl bg-blue-100 text-blue-900 flex items-center justify-center shrink-0"><span class="msr msr-24" aria-hidden="true">admin_panel_settings</span></div>
+        <header class="adm-head sticky top-0 z-30">
+            <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 flex items-center gap-2">
+                <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-900 flex items-center justify-center shrink-0"><span class="msr msr-24" aria-hidden="true">admin_panel_settings</span></div>
                 <div class="min-w-0 flex-1">
-                    <h1 class="text-base font-extrabold text-slate-900 truncate">관리자 페이지</h1>
-                    <p id="hdr-sub" class="text-[11px] font-semibold text-slate-500 truncate"></p>
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <h1 class="text-base font-extrabold text-slate-900 truncate">관리자 페이지</h1>
+                        <span id="hdr-role" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold shrink-0"></span>
+                    </div>
+                    <p id="hdr-sub" class="text-[13px] font-semibold text-slate-600 truncate"></p>
                 </div>
-                <span id="hdr-role" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold shrink-0"></span>
-                <button type="button" onclick="reloadAll()" class="w-10 h-10 rounded-full text-slate-700 flex items-center justify-center press-effect shrink-0" aria-label="새로고침" title="새로고침"><span id="hdr-refresh" class="msr msr-24" aria-hidden="true">refresh</span></button>
-                <button type="button" onclick="doLogout()" class="w-10 h-10 rounded-full text-slate-700 flex items-center justify-center press-effect shrink-0" aria-label="로그아웃" title="로그아웃"><span class="msr msr-24" aria-hidden="true">logout</span></button>
+                <div class="flex items-center gap-0.5 shrink-0">
+                    <button type="button" onclick="reloadAll()" class="head-ibtn press-effect md-keep-shape" aria-label="새로고침" title="새로고침"><span id="hdr-refresh" class="msr" aria-hidden="true">refresh</span><span>새로고침</span></button>
+                    <button type="button" onclick="doLogout()" class="head-ibtn press-effect md-keep-shape" aria-label="로그아웃" title="로그아웃"><span class="msr" aria-hidden="true">logout</span><span>로그아웃</span></button>
+                </div>
             </div>
-            <nav class="max-w-5xl mx-auto px-3 pb-2 flex items-center gap-1 overflow-x-auto no-scrollbar" aria-label="관리 메뉴">
-                <button type="button" data-tab="dash" onclick="go('dash')" class="adm-tab press-effect"><span class="msr msr-18" aria-hidden="true">dashboard</span>대시보드</button>
-                <button type="button" data-tab="stores" onclick="go('stores')" class="adm-tab press-effect"><span class="msr msr-18" aria-hidden="true">storefront</span>매장</button>
-                <button type="button" data-tab="accounts" onclick="go('accounts')" class="adm-tab press-effect"><span class="msr msr-18" aria-hidden="true">group</span>계정</button>
-                <button type="button" data-tab="master" onclick="go('master')" class="adm-tab press-effect"><span class="msr msr-18" aria-hidden="true">database</span>공용 DB</button>
-                <button type="button" data-tab="logs" onclick="go('logs')" class="adm-tab press-effect"><span class="msr msr-18" aria-hidden="true">history</span>작업 기록</button>
-                <button type="button" data-tab="admins" onclick="go('admins')" class="adm-tab press-effect hidden" id="tab-admins"><span class="msr msr-18" aria-hidden="true">shield_person</span>관리자</button>
+            <nav id="adm-nav" class="max-w-5xl mx-auto px-3 pb-2 flex items-center gap-1 overflow-x-auto no-scrollbar" aria-label="관리 메뉴">
+                <button type="button" data-tab="dash" onclick="go('dash')" class="adm-tab press-effect"><span class="adm-tab-ic"><span class="msr" aria-hidden="true">dashboard</span></span><span class="adm-tab-tx">대시보드</span></button>
+                <button type="button" data-tab="stores" onclick="go('stores')" class="adm-tab press-effect"><span class="adm-tab-ic"><span class="msr" aria-hidden="true">storefront</span></span><span class="adm-tab-tx">매장</span></button>
+                <button type="button" data-tab="accounts" onclick="go('accounts')" class="adm-tab press-effect"><span class="adm-tab-ic"><span class="msr" aria-hidden="true">group</span></span><span class="adm-tab-tx">계정</span></button>
+                <button type="button" data-tab="master" onclick="go('master')" class="adm-tab press-effect"><span class="adm-tab-ic"><span class="msr" aria-hidden="true">database</span></span><span class="adm-tab-tx">공용 DB</span></button>
+                <button type="button" data-tab="logs" onclick="go('logs')" class="adm-tab press-effect"><span class="adm-tab-ic"><span class="msr" aria-hidden="true">history</span></span><span class="adm-tab-tx">작업 기록</span></button>
+                <button type="button" data-tab="admins" onclick="go('admins')" class="adm-tab press-effect hidden" id="tab-admins"><span class="adm-tab-ic"><span class="msr" aria-hidden="true">shield_person</span></span><span class="adm-tab-tx">관리자</span></button>
             </nav>
         </header>
         <main id="main" class="w-full max-w-5xl mx-auto px-4 py-4 pb-16 flex flex-col gap-4"></main>
@@ -499,7 +598,8 @@ const A = {
     loadedAt: 0, loading: false,
     cache: {},        // 매장별: categories · history · notices · audit · note
     logs: null,
-    master: { list: null, cursor: null, more: false, mode: 'recent', q: '', busy: false, error: '' },
+    master: { list: null, cursor: null, more: false, mode: 'recent', q: '', busy: false, error: '', cat: { L: '', M: '', S: '' } },
+    cats: null, catsErr: '',   // 공용 DB 대·중·소 분류 목록 (productCategories/tree)
     ui: { storeQ: '', storeFilter: 'all', storeSort: 'created', accQ: '', accFilter: 'all', logQ: '', stockQ: '', openCat: null }
 };
 
@@ -509,7 +609,7 @@ const ACTION_LABEL = {
     member_remove: '매장에서 내보내기', audit_force_close: '실사 강제 종료', memo: '관리자 메모', password_reset: '비밀번호 재설정 메일',
     price_edit: '공용 DB 가격 정보 수정',
     pack_link: '공용 DB 박스 연결', pack_edit: '공용 DB 박스 개수 변경', pack_unlink: '공용 DB 박스 연결 해제',
-    product_edit: '공용 DB 상품 수정', product_delete: '공용 DB 상품 삭제', product_photo_delete: '공용 DB 사진 지우기',
+    product_edit: '공용 DB 상품 수정', product_create: '공용 DB 상품 등록', category_edit: '공용 DB 분류 변경', product_delete: '공용 DB 상품 삭제', product_photo_delete: '공용 DB 사진 지우기',
     admin_add: '관리자 지정', admin_update: '관리자 등급 변경', admin_remove: '관리자 해제'
 };
 
@@ -590,8 +690,23 @@ function roleBadge(m, store) {
 function emptyBox(text) {
     return `<div class="adm-card px-4 py-8 text-center text-xs font-semibold text-slate-500">${esc(text)}</div>`;
 }
+// 휴대폰에서 표를 카드로 보여 주려고, 머리 칸 이름을 각 칸(data-label)에 붙임
+function admCardify() {
+    document.querySelectorAll('table.adm-table').forEach(t => {
+        const ths = Array.from(t.querySelectorAll(':scope > thead th')).map(th => th.textContent.trim());
+        if (!ths.length) return;
+        t.classList.add('adm-cardable');
+        t.querySelectorAll(':scope > tbody > tr').forEach(tr => Array.from(tr.children).forEach((td, i) => { if (!td.hasAttribute('data-label')) td.setAttribute('data-label', ths[i] || ''); }));
+    });
+}
+let admCardifyQueued = false;
+new MutationObserver(() => {
+    if (admCardifyQueued) return;
+    admCardifyQueued = true;
+    requestAnimationFrame(() => { admCardifyQueued = false; admCardify(); });
+}).observe(document.documentElement, { childList: true, subtree: true });
 function sectionTitle(text, extra = '') {
-    return `<div class="flex items-center justify-between gap-2"><h2 class="text-sm font-extrabold text-slate-900">${esc(text)}</h2>${extra}</div>`;
+    return `<div class="flex items-center justify-between gap-2 flex-wrap"><h2 class="text-base font-extrabold text-slate-900">${esc(text)}</h2>${extra}</div>`;
 }
 
 // ---------- 확인·입력 창 ----------
@@ -869,7 +984,7 @@ function route() {
     const parts = (location.hash.slice(1) || 'dash').split('/').map(decodeURIComponent);
     const r = parts[0];
     const tab = r === 'store' ? 'stores' : r;
-    document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('adm-tab-on', b.dataset.tab === tab));
+    document.querySelectorAll('[data-tab]').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('adm-tab-on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     closeSheet();
     if (r === 'stores') renderStores();
     else if (r === 'store') renderStore(parts[1], parts[2] || 'overview');
@@ -1682,7 +1797,7 @@ function renderLogList() {
 
 // ---------- 공용 상품 DB (매입전표·재고실사로 매장들이 쌓은 상품 정보) ----------
 // 목록은 한 번에 100개씩 (보안 규칙의 조회 한도). 수정·삭제는 작업 기록에 남음
-const MASTER_MODES = { recent: '최근 등록', noprice: '판매가 없음', doubt: '이름 확인 필요', packs: '📦 박스 바코드' };
+const MASTER_MODES = { recent: '최근 등록', noprice: '판매가 없음', doubt: '이름 확인 필요', nocat: '분류 없음', packs: '📦 박스 바코드' };
 function masterNameDoubtful(name) {
     const t = String(name || '').replace(/\d+(?:\.\d+)?\s*(?:ml|l|g|kg|mg|입|개|매|p|ea|구|롤|봉|캔|병|번들)?/gi, '').replace(/[^가-힣A-Za-z]/g, '');
     return !(/[가-힣].*[가-힣]/.test(t) || /[A-Za-z]{3,}/.test(t));
@@ -1696,11 +1811,17 @@ function masterQuery(cursor) {
     if (q) {
         if (/^[0-9A-Za-z]+$/.test(q) && /\d/.test(q)) parts.push(F.orderBy(F.documentId()), F.startAt(q), F.endAt(q + ''));
         else parts.push(F.orderBy('name'), F.startAt(q), F.endAt(q + ''));
+    } else if (A.master.cat.L) {
+        const c = A.master.cat;
+        parts.push(F.where('catL', '==', c.L));
+        if (c.M) parts.push(F.where('catM', '==', c.M));
+        if (c.S) parts.push(F.where('catS', '==', c.S));
+        parts.push(F.orderBy(F.documentId()));
     } else if (A.master.mode === 'noprice') parts.push(F.where('hasPrice', '==', false), F.orderBy(F.documentId()));
     else parts.push(F.orderBy('createdAt', 'desc'));
     if (cursor) parts.push(F.startAfter(cursor));
     parts.push(F.limit(100));
-    return F.query(!q && A.master.mode === 'packs' ? F.collection(db, 'productPacks') : col, ...parts);
+    return F.query(!q && !A.master.cat.L && A.master.mode === 'packs' ? F.collection(db, 'productPacks') : col, ...parts);
 }
 async function masterLoad(more = false) {
     const m = A.master;
@@ -1710,7 +1831,7 @@ async function masterLoad(more = false) {
     if ($('master-list') && !more) $('master-list').innerHTML = loadingBox();
     try {
         const snap = await F.getDocs(masterQuery(more ? m.cursor : null));
-        const packMode = !m.q && m.mode === 'packs';
+        const packMode = !m.q && !m.cat.L && m.mode === 'packs';
         const rows = snap.docs.map(d => packMode ? { box: d.id, ...d.data() } : { code: d.id, ...d.data() });
         await Promise.all([masterLoadPacksFor(packMode ? [] : rows.map(r => r.code)), masterLoadPricesFor(packMode ? [] : rows.map(r => r.code))]);
         m.list = more ? m.list.concat(rows) : rows;
@@ -1724,21 +1845,70 @@ async function masterLoad(more = false) {
 }
 function renderMaster() {
     const m = A.master;
-    const chip = k => `<button type="button" onclick="masterSetMode('${k}')" class="h-9 px-3 rounded-full border text-xs font-extrabold press-effect ${!m.q && m.mode === k ? 'bg-blue-100 text-blue-900 border-blue-300' : 'bg-white text-slate-700 border-slate-300'}">${MASTER_MODES[k]}</button>`;
+    const chip = k => `<button type="button" onclick="masterSetMode('${k}')" class="h-9 px-3 rounded-full border text-xs font-extrabold press-effect ${!m.q && !m.cat.L && m.mode === k ? 'bg-blue-100 text-blue-900 border-blue-300' : 'bg-white text-slate-700 border-slate-300'}">${MASTER_MODES[k]}</button>`;
     $('main').innerHTML = `
-        ${sectionTitle('공용 상품 DB')}
+        ${sectionTitle('공용 상품 DB', `<span class="flex items-center gap-1.5"><button type="button" id="btn-cat-manage" onclick="openCatManager()" class="h-9 px-3 rounded-xl border border-slate-400 text-slate-800 text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">account_tree</span>분류 관리</button><button type="button" id="btn-master-add" onclick="masterCreateProduct()" class="h-9 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">add</span>상품 등록</button></span>`)}
         <p class="text-[11px] font-semibold text-slate-500 leading-relaxed">매장들이 매입전표(입고 검수)와 재고실사·상품 등록을 하면서 쌓은 상품 정보입니다. 같은 바코드를 쓰는 모든 매장에 상품명·판매가·사진이 자동으로 채워지므로, 잘못된 정보는 여기서 고쳐 주세요. 고친 내용은 작업 기록에 남습니다.</p>
         <form onsubmit="event.preventDefault(); masterSearch()" class="flex gap-2">
             <div class="relative flex-1">
                 <span class="msr msr-18 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true">search</span>
-                <input id="master-q" type="search" value="${esc(m.q)}" placeholder="바코드 또는 상품명 앞부분 (예: 880104, 농심)" class="adm-input pl-10">
+                <input id="master-q" type="search" value="${esc(m.q)}" placeholder="제품·박스 바코드 또는 상품명 앞부분 (예: 880104, 농심)" class="adm-input pl-10">
             </div>
             <button type="submit" class="h-11 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold press-effect shrink-0">검색</button>
             <button type="button" id="btn-master-scan" onclick="masterScan()" class="h-11 px-3 rounded-xl border border-slate-400 text-slate-800 text-sm font-extrabold inline-flex items-center gap-1 press-effect shrink-0" aria-label="바코드 스캔"><span class="msr msr-20" aria-hidden="true">barcode_scanner</span><span class="hidden sm:inline">스캔</span></button>
         </form>
         <div class="flex items-center gap-1.5 flex-wrap">${Object.keys(MASTER_MODES).map(chip).join('')}${m.q ? `<button type="button" onclick="masterSetMode('recent')" class="h-9 px-3 rounded-full text-xs font-extrabold text-blue-700 press-effect">검색 지우기</button>` : ''}</div>
+        <div id="master-catbar" class="flex flex-col gap-1">${masterCatBarHtml()}</div>
         <div id="master-list">${loadingBox()}</div>`;
+    if (A.cats === null) catsLoad().then(() => { if ($('master-catbar')) $('master-catbar').innerHTML = masterCatBarHtml(); });
     if (m.list === null) masterLoad(); else renderMasterList();
+}
+// 분류로 보기: [대분류][중분류][소분류] 고르기
+function catOptions(list, cur, empty) {
+    const names = (list || []).map(n => n.name);
+    if (cur && !names.includes(cur)) names.push(cur);
+    return `<option value="">${esc(empty)}</option>` + names.map(n => `<option value="${esc(n)}" ${n === cur ? 'selected' : ''}>${esc(n)}</option>`).join('');
+}
+function masterCatBarHtml() {
+    const c = A.master.cat;
+    if (A.cats === null) return '';
+    if (A.catsErr) return `<p class="text-[11px] font-bold text-rose-700">분류 목록을 불러오지 못했습니다 (${esc(A.catsErr)}). 새 보안 규칙을 게시했는지 확인해 주세요.</p>`;
+    if (!A.cats.length) return `<p class="text-[11px] font-semibold text-slate-500">대·중·소 분류가 아직 없습니다. 위 [분류 관리]에서 만들면 상품마다 분류를 정하고 분류별로 볼 수 있어요.</p>`;
+    const sel = (lv, list, cur, empty, dis) => `<select id="mc-${lv}" onchange="masterCatPick('${lv}')" class="adm-input" style="min-width:0;padding:0 8px" ${dis ? 'disabled' : ''} aria-label="${esc(empty)}">${catOptions(list, cur, empty)}</select>`;
+    return `<p class="text-[11px] font-bold text-slate-500">분류로 보기</p>
+        <div class="grid grid-cols-3 gap-2">
+            ${sel('L', A.cats, c.L, '대분류', false)}
+            ${sel('M', c.L ? catKids(c.L) : [], c.M, '중분류', !c.L)}
+            ${sel('S', c.M ? catKids(c.L, c.M) : [], c.S, '소분류', !c.M)}
+        </div>`;
+}
+function masterCatPick(lv) {
+    const c = A.master.cat, v = String(($('mc-' + lv) || {}).value || '');
+    if (lv === 'L') { c.L = v; c.M = ''; c.S = ''; }
+    else if (lv === 'M') { c.M = v; c.S = ''; }
+    else c.S = v;
+    A.master.q = ''; A.master.packHit = null;
+    if (A.master.mode === 'packs' || A.master.mode === 'nocat') A.master.mode = 'recent';
+    renderMaster();
+    masterLoad();
+}
+function catKids(L, M) {
+    const l = (A.cats || []).find(n => n.name === L);
+    if (!l) return [];
+    if (M === undefined) return l.children || [];
+    const m = (l.children || []).find(n => n.name === M);
+    return m ? (m.children || []) : [];
+}
+function catPathText(p) { return [p.catL, p.catM, p.catS].filter(Boolean).join(' › '); }
+async function catsLoad(force = false) {
+    if (A.cats !== null && !force) return A.cats;
+    try {
+        const snap = await F.getDoc(F.doc(db, 'productCategories', 'tree'));
+        const t = snap.exists() ? snap.data().tree : [];
+        A.cats = Array.isArray(t) ? t : [];
+        A.catsErr = '';
+    } catch (e) { A.cats = []; A.catsErr = errText(e); }
+    return A.cats;
 }
 function masterSearch() {
     const q = String(($('master-q') || {}).value || '').trim();
@@ -1748,7 +1918,7 @@ function masterSearch() {
     masterLoad();
 }
 function masterSetMode(k) {
-    A.master.mode = k; A.master.q = '';
+    A.master.mode = k; A.master.q = ''; A.master.cat = { L: '', M: '', S: '' };
     renderMaster();
     masterLoad();
 }
@@ -1757,20 +1927,28 @@ function renderMasterList() {
     const m = A.master;
     if (!el || m.list === null) return;
     if (m.error) { el.innerHTML = emptyBox(m.error); return; }
-    if (!m.q && m.mode === 'packs') { renderPackList(el); return; }
+    if (!m.q && !m.cat.L && m.mode === 'packs') { renderPackList(el); return; }
     let list = m.list;
-    if (!m.q && m.mode === 'doubt') list = list.filter(p => masterNameDoubtful(p.name));
-    const head = m.q ? `"${esc(m.q)}" 검색 결과 ${num(list.length)}개` : m.mode === 'doubt' ? `불러온 ${num(m.list.length)}개 중 이름 확인 필요 ${num(list.length)}개` : `${MASTER_MODES[m.mode]} ${num(list.length)}개`;
+    const catOn = !m.q && m.cat.L;
+    if (!m.q && !catOn && m.mode === 'doubt') list = list.filter(p => masterNameDoubtful(p.name));
+    if (!m.q && !catOn && m.mode === 'nocat') list = list.filter(p => !p.catL);
+    const head = m.q ? `"${esc(m.q)}" 검색 결과 ${num(list.length)}개` : catOn ? `분류: ${esc(catPathText({ catL: m.cat.L, catM: m.cat.M, catS: m.cat.S }))} ${num(list.length)}개` : m.mode === 'doubt' ? `불러온 ${num(m.list.length)}개 중 이름 확인 필요 ${num(list.length)}개` : m.mode === 'nocat' ? `불러온 ${num(m.list.length)}개 중 분류 없음 ${num(list.length)}개` : `${MASTER_MODES[m.mode]} ${num(list.length)}개`;
     const hit = m.packHit && m.q === m.packHit.box ? `<div class="adm-card px-4 py-3 mb-2 flex items-center gap-2 border-emerald-300 bg-emerald-50"><span class="text-xs font-extrabold text-emerald-800 flex-1">📦 ${esc(m.packHit.box)} 은(는) 박스 바코드입니다 → ${esc(m.packHit.name || m.packHit.unit)} · 1박스 ${num(m.packHit.qty)}개</span><button type="button" onclick="openMasterProduct('${esc(m.packHit.unit)}')" class="h-9 px-3 rounded-xl bg-emerald-600 text-white text-xs font-extrabold press-effect shrink-0">낱개 상품 열기</button></div>` : '';
-    el.innerHTML = hit + `<p class="text-[11px] font-bold text-slate-500 mb-1">${head}</p>` + (list.length ? `<div class="adm-card overflow-hidden overflow-x-auto"><table class="w-full adm-table"><thead><tr><th>상품명</th><th>바코드</th><th class="text-right">판매가</th><th>가격 정보</th><th>등록 매장</th><th>등록일</th></tr></thead><tbody>${list.map(p => `
-        <tr class="cursor-pointer" data-master-code="${esc(p.code)}" onclick="openMasterProduct('${esc(p.code)}')"><td class="font-extrabold text-slate-900">${esc(p.name || '')}${masterNameDoubtful(p.name) ? ` ${badge('이름 확인', 'amber')}` : ''}${packBadge(p.code)}</td><td class="font-mono whitespace-nowrap text-slate-600">${esc(p.code)}</td><td class="text-right whitespace-nowrap ${p.hasPrice ? 'font-semibold' : 'text-slate-400'}">${p.hasPrice ? won(p.price) : '없음'}</td><td>${priceCell(p.code)}</td><td class="whitespace-nowrap text-slate-600">${esc(masterStoreName(p.createdStoreId))}</td><td class="whitespace-nowrap text-slate-600">${esc(fmtDate(p.createdAt))}</td></tr>`).join('')}</tbody></table></div>` : emptyBox(m.q ? '찾는 상품이 없습니다. 바코드는 앞자리부터, 상품명은 첫 글자부터 입력해 주세요.' : '해당 상품이 없습니다.'))
+    el.innerHTML = hit + `<p class="text-[11px] font-bold text-slate-500 mb-1">${head}</p>` + (list.length ? `<div class="adm-card overflow-hidden overflow-x-auto"><table class="w-full adm-table"><thead><tr><th>상품명</th><th>제품 바코드</th><th>박스 바코드</th><th>분류</th><th class="text-right">판매가</th><th>가격 정보</th><th>등록 매장</th><th>등록일</th></tr></thead><tbody>${list.map(p => `
+        <tr class="cursor-pointer" data-master-code="${esc(p.code)}" onclick="openMasterProduct('${esc(p.code)}')"><td class="font-extrabold text-slate-900">${esc(p.name || '')}${masterNameDoubtful(p.name) ? ` ${badge('이름 확인', 'amber')}` : ''}</td><td class="font-mono whitespace-nowrap text-slate-600">${esc(p.code)}</td><td data-box-cell class="whitespace-nowrap">${boxCell(p.code)}</td><td data-cat-cell class="whitespace-nowrap ${p.catL ? 'text-slate-700 font-semibold' : 'text-slate-400'}">${p.catL ? esc(catPathText(p)) : '-'}</td><td class="text-right whitespace-nowrap ${p.hasPrice ? 'font-semibold' : 'text-slate-400'}">${p.hasPrice ? won(p.price) : '없음'}</td><td>${priceCell(p.code)}</td><td class="whitespace-nowrap text-slate-600">${esc(p.createdStoreId ? masterStoreName(p.createdStoreId) : '관리자')}</td><td class="whitespace-nowrap text-slate-600">${esc(fmtDate(p.createdAt))}</td></tr>`).join('')}</tbody></table></div>` : emptyBox(m.q ? '찾는 상품이 없습니다. 바코드는 앞자리부터, 상품명은 첫 글자부터 입력해 주세요.' : '해당 상품이 없습니다.'))
         + (m.more ? `<button type="button" onclick="masterLoad(true)" class="mt-2 w-full h-11 rounded-xl border border-slate-400 text-slate-800 text-sm font-extrabold press-effect">100개 더 보기</button>` : '');
 }
 function renderPackList(el) {
     const list = A.master.list || [];
-    el.innerHTML = `<p class="text-[11px] font-bold text-slate-500 mb-1">박스 바코드 ${num(list.length)}개 (최근 등록 순)</p>` + (list.length ? `<div class="adm-card overflow-hidden overflow-x-auto"><table class="w-full adm-table"><thead><tr><th>박스 바코드</th><th>낱개 상품</th><th class="text-right">1박스</th><th>등록</th><th>등록일</th></tr></thead><tbody>${list.map(p => `
+    el.innerHTML = `<p class="text-[11px] font-bold text-slate-500 mb-1">박스 바코드 ${num(list.length)}개 (최근 등록 순)</p>` + (list.length ? `<div class="adm-card overflow-hidden overflow-x-auto"><table class="w-full adm-table"><thead><tr><th>박스 바코드</th><th>낱개 상품 · 제품 바코드</th><th class="text-right">1박스</th><th>등록</th><th>등록일</th></tr></thead><tbody>${list.map(p => `
         <tr class="cursor-pointer" data-pack-row="${esc(p.box)}" onclick="openMasterProduct('${esc(p.unit)}')"><td class="font-mono whitespace-nowrap font-extrabold text-slate-900">${esc(p.box)}</td><td><span class="font-extrabold text-slate-900">${esc(p.name || '')}</span> <span class="font-mono text-[11px] text-slate-500">${esc(p.unit)}</span></td><td class="text-right whitespace-nowrap font-semibold">${num(p.qty)}개</td><td class="whitespace-nowrap text-slate-600">${p.createdStoreId ? esc(masterStoreName(p.createdStoreId)) : '관리자'}</td><td class="whitespace-nowrap text-slate-600">${esc(fmtDate(p.createdAt))}</td></tr>`).join('')}</tbody></table></div>` : emptyBox('공용 DB에 연결된 박스 바코드가 없습니다. 상품을 열어 [박스 바코드 연결]로 추가하거나, 매장에서 입고 검수 중 박스를 연결하면 여기에 쌓입니다.'))
         + (A.master.more ? `<button type="button" onclick="masterLoad(true)" class="mt-2 w-full h-11 rounded-xl border border-slate-400 text-slate-800 text-sm font-extrabold press-effect">100개 더 보기</button>` : '');
+}
+// 박스 바코드 칸: 연결된 박스 바코드와 1박스 개수
+function boxCell(code) {
+    const ps = packsOf(code);
+    if (!ps.length) return '<span class="text-slate-400">-</span>';
+    return ps.map(p => `<span class="block font-mono text-slate-700">${esc(p.box)} <span class="font-sans text-[10px] font-extrabold text-emerald-700">${num(p.qty)}개입</span></span>`).join('');
 }
 function masterFind(code) { return (A.master.list || []).find(p => p.code === code); }
 async function openMasterProduct(code) {
@@ -1783,12 +1961,15 @@ async function openMasterProduct(code) {
         if (i >= 0) A.master.list[i] = p;
     } catch (e) { if (!p) { toast(`불러오지 못했습니다 (${errText(e)}).`, 'error'); return; } }
     const row = (k, v) => `<div class="flex gap-3 py-1.5 border-b border-slate-100"><span class="w-24 shrink-0 text-[11px] font-bold text-slate-500">${k}</span><span class="min-w-0 flex-1 text-xs font-semibold text-slate-900 break-words">${v}</span></div>`;
-    openSheet(p.name || '(이름 없음)', `바코드 ${p.code}`, `
+    if (A.cats === null) catsLoad();
+    openSheet(p.name || '(이름 없음)', `제품 바코드 ${p.code}`, `
         <div id="master-photo" class="w-full flex items-center justify-center rounded-2xl bg-slate-100 text-xs font-semibold text-slate-500" style="min-height:120px">사진 확인 중…</div>
         <div class="flex flex-col">
             ${row('상품명', esc(p.name || ''))}
+            ${row('제품 바코드', `<span class="font-mono">${esc(p.code)}</span>`)}
+            ${row('분류', p.catL ? esc(catPathText(p)) : '<span class="text-slate-400">없음 — [수정]에서 정해 주세요</span>')}
             ${row('판매가', p.hasPrice ? esc(won(p.price)) : '<span class="text-slate-400">없음</span>')}
-            ${row('처음 등록', `${esc(masterStoreName(p.createdStoreId))}${masterUserName(p.createdBy) ? ` · ${esc(masterUserName(p.createdBy))}` : ''} · ${esc(fmtDT(p.createdAt))}`)}
+            ${row('처음 등록', `${esc(p.createdStoreId ? masterStoreName(p.createdStoreId) : '관리자')}${masterUserName(p.createdBy) ? ` · ${esc(masterUserName(p.createdBy))}` : ''} · ${esc(fmtDT(p.createdAt))}`)}
             ${row('마지막 수정', p.updatedAt && p.updatedAt !== p.createdAt ? `${esc(masterUserName(p.updatedBy) || '알 수 없음')} · ${esc(fmtDT(p.updatedAt))}` : '-')}
         </div>
         <div id="master-prices" class="flex flex-col gap-2 rounded-2xl bg-amber-50 border border-amber-200 px-3 py-2.5"><p class="text-[11px] font-semibold text-slate-500">가격 정보 확인 중…</p></div>
@@ -1811,15 +1992,17 @@ async function openMasterProduct(code) {
         } else box.textContent = '사진 없음';
     } catch (e) { if ($('master-photo')) $('master-photo').textContent = `사진을 불러오지 못했습니다 (${errText(e)})`; }
 }
-function editMasterProduct(code) {
+async function editMasterProduct(code) {
     const p = masterFind(code);
     if (!p) return;
+    await catsLoad();
     askDialog({
         title: '공용 DB 상품 수정',
-        message: `바코드 ${code}\n고친 내용은 이 바코드를 쓰는 모든 매장의 자동 채우기에 쓰입니다. (매장 카테고리에 이미 들어간 품목 정보는 바뀌지 않습니다.)`,
+        message: `제품 바코드 ${code}\n고친 내용은 이 바코드를 쓰는 모든 매장의 자동 채우기에 쓰입니다. (매장 카테고리에 이미 들어간 품목 정보는 바뀌지 않습니다.)`,
         fields: [
             { id: 'name', label: '상품명', value: p.name || '', max: 100 },
-            { id: 'price', label: '판매가 (원) — 비우면 "판매가 없음"', value: p.hasPrice ? String(p.price) : '', max: 9, placeholder: '예: 1500' }
+            { id: 'price', label: '판매가 (원) — 비우면 "판매가 없음"', value: p.hasPrice ? String(p.price) : '', max: 9, placeholder: '예: 1500' },
+            ...catFields(p)
         ],
         confirmText: '저장',
         onConfirm: async v => {
@@ -1833,9 +2016,11 @@ function editMasterProduct(code) {
             const changes = [];
             if (name !== p.name) changes.push(`상품명: ${p.name} → ${name}`);
             if (hasPrice !== Boolean(p.hasPrice) || (hasPrice && price !== p.price)) changes.push(`판매가: ${p.hasPrice ? won(p.price) : '없음'} → ${hasPrice ? won(price) : '없음'}`);
+            const cat = catValues(v);
+            if (cat.catL !== (p.catL || '') || cat.catM !== (p.catM || '') || cat.catS !== (p.catS || '')) changes.push(`분류: ${catPathText(p) || '없음'} → ${catPathText(cat) || '없음'}`);
             if (!changes.length) return null;
             const now = Date.now();
-            const data = { name, price, hasPrice, updatedBy: A.me.uid, updatedAt: now };
+            const data = { name, price, hasPrice, ...cat, updatedBy: A.me.uid, updatedAt: now };
             await commitOps([{ type: 'update', ref: F.doc(db, 'products', code), data }],
                 newLog('product_edit', { targetName: name, detail: `${code} · ${changes.join(' · ')}` }));
             Object.assign(p, data);
@@ -1845,6 +2030,7 @@ function editMasterProduct(code) {
             return null;
         }
     });
+    wireCatSelects();
 }
 function deleteMasterPhoto(code) {
     const p = masterFind(code) || { name: code };
@@ -1876,6 +2062,262 @@ function deleteMasterProduct(code) {
             closeSheet();
             renderMasterList();
             toast('공용 DB에서 삭제했습니다.', 'success');
+            return null;
+        }
+    });
+}
+
+// ---------- 대·중·소 분류 고르기 (확인 창 안) ----------
+function catFields(p = {}) {
+    const none = !(A.cats || []).length;
+    return [
+        { id: 'catL', type: 'select', label: '대분류', value: p.catL || '', options: catSelOptions(A.cats, p.catL, none ? '(분류 없음 — [분류 관리]에서 먼저 만들어 주세요)' : '선택 안 함') },
+        { id: 'catM', type: 'select', label: '중분류', value: p.catM || '', options: catSelOptions(p.catL ? catKids(p.catL) : [], p.catM, '선택 안 함') },
+        { id: 'catS', type: 'select', label: '소분류', value: p.catS || '', options: catSelOptions(p.catM ? catKids(p.catL, p.catM) : [], p.catS, '선택 안 함') }
+    ];
+}
+function catSelOptions(list, cur, empty) {
+    const names = (list || []).map(n => n.name);
+    if (cur && !names.includes(cur)) names.push(cur);
+    return [{ value: '', label: empty }].concat(names.map(n => ({ value: n, label: n })));
+}
+function catValues(v) {
+    const catL = String(v.catL || ''), catM = catL ? String(v.catM || '') : '', catS = catM ? String(v.catS || '') : '';
+    return { catL, catM, catS };
+}
+// 대분류를 바꾸면 중분류 목록이, 중분류를 바꾸면 소분류 목록이 바뀜
+function wireCatSelects() {
+    const L = $('dlgf-catL'), M = $('dlgf-catM'), Sx = $('dlgf-catS');
+    if (!L || !M || !Sx || L.dataset.wired) return;
+    L.dataset.wired = '1';
+    const fill = (el, list) => { el.innerHTML = `<option value="">선택 안 함</option>` + (list || []).map(n => `<option value="${esc(n.name)}">${esc(n.name)}</option>`).join(''); el.disabled = !(list || []).length; };
+    M.disabled = !L.value; Sx.disabled = !M.value;
+    L.onchange = () => { fill(M, L.value ? catKids(L.value) : []); fill(Sx, []); };
+    M.onchange = () => { fill(Sx, M.value ? catKids(L.value, M.value) : []); };
+}
+
+// ---------- 공용 DB에 상품 등록 (관리자) ----------
+async function masterCreateProduct(prefill = '') {
+    await catsLoad();
+    askDialog({
+        title: '공용 DB 상품 등록',
+        message: '새 상품을 공용 DB에 넣습니다. 이 바코드를 쓰는 모든 매장에 상품명·판매가가 자동으로 채워집니다. 박스로 들어오는 상품이면 박스 바코드도 함께 넣어 주세요.',
+        fields: [
+            { id: 'code', label: '제품 바코드 (낱개)', value: prefill, max: 32, placeholder: '예: 8801043014809' },
+            { id: 'name', label: '상품명', max: 100, placeholder: '예: 농심)신라면120g' },
+            { id: 'price', label: '판매가 (원) — 모르면 비워 두세요', max: 9, placeholder: '예: 1500' },
+            ...catFields({}),
+            { id: 'box', label: '박스 바코드 (있으면)', max: 32, placeholder: '예: 18801043014806' },
+            { id: 'boxQty', label: '1박스에 든 낱개 개수 (박스 바코드를 넣었으면)', max: 4, placeholder: '예: 24' }
+        ],
+        confirmText: '등록',
+        onConfirm: async v => {
+            const code = v.code.replace(/\s+/g, '');
+            if (!/^[0-9A-Za-z]{4,32}$/.test(code)) return '제품 바코드를 확인해 주세요 (숫자·영문 4~32자).';
+            const name = v.name.replace(/\s+/g, ' ').trim();
+            if (!name) return '상품명을 입력해 주세요.';
+            const rawPrice = v.price.replace(/[,원\s]/g, '');
+            if (rawPrice && !/^\d+$/.test(rawPrice)) return '판매가는 숫자만 입력해 주세요.';
+            const price = rawPrice ? Number(rawPrice) : 0;
+            if (price > 10000000) return '판매가가 너무 큽니다.';
+            const box = v.box.replace(/\s+/g, '');
+            const qtyRaw = v.boxQty.replace(/[,개\s]/g, '');
+            if (box) {
+                if (!/^[0-9A-Za-z]{4,32}$/.test(box)) return '박스 바코드를 확인해 주세요 (숫자·영문 4~32자).';
+                if (box === code) return '박스 바코드가 제품 바코드와 같습니다.';
+                if (!/^\d+$/.test(qtyRaw) || Number(qtyRaw) < 1 || Number(qtyRaw) > 9999) return '1박스에 든 낱개 개수를 숫자로 넣어 주세요 (1~9999).';
+            } else if (qtyRaw) return '박스 바코드를 넣거나, 개수 칸을 비워 주세요.';
+            const [pSnap, asBox] = await Promise.all([F.getDoc(F.doc(db, 'products', code)), F.getDoc(packDoc(code))]);
+            if (pSnap.exists()) return `이미 공용 DB에 있는 바코드입니다 (${pSnap.data().name || ''}). 검색해서 [수정]해 주세요.`;
+            if (asBox.exists()) return '이 바코드는 박스 바코드로 이미 등록되어 있습니다. 낱개(제품) 바코드를 넣어 주세요.';
+            if (box) {
+                const [bp, bu] = await Promise.all([F.getDoc(packDoc(box)), F.getDoc(F.doc(db, 'products', box))]);
+                if (bp.exists()) return `이 박스 바코드는 이미 다른 상품(${bp.data().name || bp.data().unit})에 연결되어 있습니다.`;
+                if (bu.exists()) return '이 박스 바코드는 낱개 상품으로 이미 등록되어 있습니다.';
+            }
+            const now = Date.now(), uid = A.me.uid;
+            const cat = catValues(v);
+            const data = { code, name, price, hasPrice: Boolean(rawPrice), createdBy: uid, createdStoreId: '', createdAt: now, updatedBy: uid, updatedAt: now, ...cat };
+            const ops = [{ type: 'set', ref: F.doc(db, 'products', code), data }];
+            const pack = box ? { box, unit: code, qty: Number(qtyRaw), name, createdBy: uid, createdStoreId: '', createdAt: now, updatedBy: uid, updatedAt: now } : null;
+            if (pack) ops.push({ type: 'set', ref: packDoc(box), data: pack });
+            await commitOps(ops, newLog('product_create', { targetName: name, detail: `${code}${data.hasPrice ? ` · ${won(price)}` : ''}${cat.catL ? ` · ${catPathText(cat)}` : ''}${pack ? ` · 박스 ${box} (${pack.qty}개입)` : ''}` }));
+            const m = A.master;
+            if (!m.packsByUnit) m.packsByUnit = new Map();
+            m.packsByUnit.set(code, pack ? [pack] : []);
+            if (Array.isArray(m.list) && !(m.mode === 'packs' && !m.q && !m.cat.L)) m.list.unshift(data);
+            renderMasterList();
+            toast('공용 DB에 상품을 등록했습니다.', 'success');
+            setTimeout(() => openMasterProduct(code), 0);
+            return null;
+        }
+    });
+    wireCatSelects();
+    addScanButtonToField('code', '제품 바코드 스캔');
+    addScanButtonToField('box', '박스 바코드 스캔');
+}
+
+// ---------- 대·중·소 분류 관리 ----------
+const CAT_STARTER = [
+    ['음료', [['탄산음료', ['콜라·사이다', '기타 탄산']], ['커피', ['캔·병커피', '컵커피']], ['생수·차', ['생수', '차']], ['주스·이온', ['주스', '이온·에너지']], ['유제품', ['우유', '요구르트']]]],
+    ['주류', [['맥주', ['국산 맥주', '수입 맥주']], ['소주', ['소주']], ['와인·양주', ['와인', '양주']], ['전통주', ['막걸리']]]],
+    ['담배', [['궐련', ['국산', '수입']], ['전자담배', ['궐련형', '액상형']]]],
+    ['식품', [['간편식', ['도시락', '김밥·주먹밥', '샌드위치·햄버거']], ['라면', ['봉지라면', '컵라면']], ['즉석식품', ['즉석밥', '즉석국·카레']], ['냉동식품', ['냉동식품']]]],
+    ['과자', [['스낵', ['스낵']], ['쿠키·비스킷', ['쿠키·비스킷']], ['초콜릿·사탕', ['초콜릿', '사탕·젤리·껌']]]],
+    ['아이스크림', [['바', ['바']], ['콘·컵', ['콘', '컵']], ['대용량', ['대용량']]]],
+    ['생활용품', [['위생용품', ['화장지', '생리대']], ['세면용품', ['치약·칫솔', '샴푸·비누']], ['기타', ['건전지', '우산']]]]
+].map(([l, ms]) => ({ name: l, children: ms.map(([m, ss]) => ({ name: m, children: ss.map(x => ({ name: x })) })) }));
+function catClone(t) { return JSON.parse(JSON.stringify(t || [])); }
+async function catsSave(tree, detail) {
+    await commitOps([{ type: 'set', ref: F.doc(db, 'productCategories', 'tree'), data: { tree, updatedAt: Date.now(), updatedBy: A.me.uid, updatedByName: String(A.me.name || '').slice(0, 50) } }],
+        newLog('category_edit', { detail }));
+    A.cats = tree;
+    renderCatManager();
+    if ($('master-catbar')) $('master-catbar').innerHTML = masterCatBarHtml();
+}
+async function openCatManager() {
+    openSheet('대·중·소 분류 관리', '공용 DB 상품을 나누는 분류입니다', `<div id="cat-mgr">${loadingBox()}</div>`);
+    await catsLoad(true);
+    renderCatManager();
+}
+function renderCatManager() {
+    const el = $('cat-mgr');
+    if (!el) return;
+    if (A.catsErr) { el.innerHTML = emptyBox(`분류 목록을 불러오지 못했습니다 (${A.catsErr}). 새 보안 규칙을 게시했는지 확인해 주세요.`); return; }
+    const t = A.cats || [];
+    const btn = (label, on, cls = 'border border-slate-400 text-slate-800') => `<button type="button" onclick="${on}" class="h-9 px-3 rounded-xl ${cls} text-xs font-extrabold press-effect shrink-0">${label}</button>`;
+    const q = x => esc(JSON.stringify(x)).replace(/'/g, '&#39;');
+    el.innerHTML = `
+        <p class="text-[11px] font-semibold text-slate-500 leading-relaxed">대분류 › 중분류 › 소분류 순서입니다. 이름을 바꾸면 그 분류를 쓰는 상품도 함께 바뀝니다. 상품이 쓰고 있는 분류는 지울 수 없습니다.</p>
+        <div class="flex gap-2 flex-wrap">
+            ${btn('<span class="msr msr-16" aria-hidden="true">add</span>대분류 추가', 'catAdd([])', 'bg-blue-600 hover:bg-blue-700 text-white inline-flex items-center gap-1')}
+            ${t.length ? '' : btn('편의점 기본 분류 넣기', 'catStarter()', 'border border-blue-300 text-blue-700')}
+        </div>
+        ${t.length ? t.map(l => `
+        <div class="adm-card px-3 py-2.5 flex flex-col gap-2" data-cat-l="${esc(l.name)}">
+            <div class="flex items-center gap-1.5">
+                <span class="min-w-0 flex-1 text-sm font-extrabold text-slate-900 break-words">${esc(l.name)} <span class="text-[10px] font-bold text-slate-500">대분류</span></span>
+                ${btn('+ 중분류', `catAdd(${q([l.name])})`, 'border border-emerald-300 text-emerald-700')}
+                ${btn('이름', `catRename(${q([l.name])})`)}
+                ${btn('삭제', `catDelete(${q([l.name])})`, 'border border-rose-300 text-rose-700')}
+            </div>
+            ${(l.children || []).map(m => `
+            <div class="ml-3 pl-3 border-l-2 border-slate-200 flex flex-col gap-1.5" data-cat-m="${esc(m.name)}">
+                <div class="flex items-center gap-1.5">
+                    <span class="min-w-0 flex-1 text-xs font-extrabold text-slate-800 break-words">${esc(m.name)} <span class="text-[10px] font-bold text-slate-500">중분류</span></span>
+                    ${btn('+ 소분류', `catAdd(${q([l.name, m.name])})`, 'border border-emerald-300 text-emerald-700')}
+                    ${btn('이름', `catRename(${q([l.name, m.name])})`)}
+                    ${btn('삭제', `catDelete(${q([l.name, m.name])})`, 'border border-rose-300 text-rose-700')}
+                </div>
+                ${(m.children || []).length ? `<div class="flex flex-wrap gap-1.5">${m.children.map(x => `
+                    <span class="inline-flex items-center gap-1 h-9 pl-3 pr-1 rounded-full bg-slate-100 text-xs font-bold text-slate-800" data-cat-s="${esc(x.name)}">${esc(x.name)}
+                        <button type="button" onclick="catRename(${q([l.name, m.name, x.name])})" class="w-7 h-7 rounded-full text-slate-600 inline-flex items-center justify-center press-effect" aria-label="${esc(x.name)} 이름 바꾸기"><span class="msr msr-16" aria-hidden="true">edit</span></button>
+                        <button type="button" onclick="catDelete(${q([l.name, m.name, x.name])})" class="w-7 h-7 rounded-full text-rose-700 inline-flex items-center justify-center press-effect" aria-label="${esc(x.name)} 지우기"><span class="msr msr-16" aria-hidden="true">close</span></button>
+                    </span>`).join('')}</div>` : ''}
+            </div>`).join('')}
+        </div>`).join('') : emptyBox('아직 분류가 없습니다. [대분류 추가] 또는 [편의점 기본 분류 넣기]로 시작하세요.')}`;
+}
+const CAT_LV = ['대분류', '중분류', '소분류'];
+function catListAt(tree, path) {   // path 아래의 목록 (path=[] → 대분류 목록)
+    let list = tree;
+    for (const n of path) { const x = list.find(y => y.name === n); if (!x) return null; if (!x.children) x.children = []; list = x.children; }
+    return list;
+}
+function catNameCheck(name, siblings, except = '') {
+    if (!name) return '이름을 입력해 주세요.';
+    if (name.length > 30) return '이름은 30자까지 쓸 수 있습니다.';
+    if (/[›>\/]/.test(name)) return '이름에 › > / 는 쓸 수 없습니다.';
+    if (siblings.some(n => n.name === name && n.name !== except)) return '같은 이름이 이미 있습니다.';
+    return null;
+}
+function catAdd(path) {
+    const lv = path.length;
+    askDialog({
+        title: `${CAT_LV[lv]} 추가`,
+        message: path.length ? `${path.join(' › ')} 아래에 넣습니다.` : '',
+        fields: [{ id: 'name', label: `${CAT_LV[lv]} 이름`, max: 30, placeholder: lv === 0 ? '예: 음료' : lv === 1 ? '예: 커피' : '예: 캔커피' }],
+        confirmText: '추가',
+        onConfirm: async v => {
+            const name = v.name.replace(/\s+/g, ' ').trim();
+            const tree = catClone(A.cats);
+            const list = catListAt(tree, path);
+            if (!list) return '위 분류가 없어졌습니다. 창을 닫고 다시 열어 주세요.';
+            const err = catNameCheck(name, list);
+            if (err) return err;
+            if (lv === 0 && list.length >= 60) return '대분류는 60개까지 만들 수 있습니다.';
+            list.push(lv < 2 ? { name, children: [] } : { name });
+            await catsSave(tree, `추가: ${path.concat(name).join(' › ')}`);
+            toast(`${CAT_LV[lv]} "${name}"을(를) 추가했습니다.`, 'success');
+            return null;
+        }
+    });
+}
+async function catStarter() {
+    if ((A.cats || []).length) return;
+    await catsSave(catClone(CAT_STARTER), '편의점 기본 분류 넣기');
+    toast('편의점 기본 분류를 넣었습니다. 필요 없는 분류는 지우고, 이름은 바꿔 쓰세요.', 'success');
+}
+// path 분류를 쓰는 상품 찾기 (최대 limit개)
+function catProductQuery(path, limit) {
+    const keys = ['catL', 'catM', 'catS'], parts = [];
+    path.forEach((n, i) => parts.push(F.where(keys[i], '==', n)));
+    return F.query(F.collection(db, 'products'), ...parts, F.limit(limit));
+}
+function catRename(path) {
+    const lv = path.length - 1, old = path[lv];
+    askDialog({
+        title: `${CAT_LV[lv]} 이름 바꾸기`,
+        message: `${path.join(' › ')}\n이 분류를 쓰는 공용 DB 상품도 새 이름으로 함께 바뀝니다.`,
+        fields: [{ id: 'name', label: '새 이름', value: old, max: 30 }],
+        confirmText: '바꾸기',
+        onConfirm: async v => {
+            const name = v.name.replace(/\s+/g, ' ').trim();
+            if (name === old) return null;
+            const tree = catClone(A.cats);
+            const list = catListAt(tree, path.slice(0, lv));
+            const node = list && list.find(n => n.name === old);
+            if (!node) return '분류가 없어졌습니다. 창을 닫고 다시 열어 주세요.';
+            const err = catNameCheck(name, list, old);
+            if (err) return err;
+            // 상품 먼저 옮김 (100개씩, 바뀐 상품은 다음 조회에서 빠짐)
+            const key = ['catL', 'catM', 'catS'][lv];
+            let moved = 0;
+            for (let round = 0; round < 100; round++) {
+                const snap = await F.getDocs(catProductQuery(path, 100));
+                if (!snap.docs.length) break;
+                const now = Date.now();
+                await commitOps(snap.docs.map(d => ({ type: 'update', ref: d.ref, data: { [key]: name, updatedBy: A.me.uid, updatedAt: now } })), null);
+                moved += snap.docs.length;
+                (A.master.list || []).forEach(p => { if (snap.docs.some(d => d.id === p.code)) p[key] = name; });
+            }
+            node.name = name;
+            await catsSave(tree, `이름 변경: ${path.join(' › ')} → ${name}${moved ? ` (상품 ${moved}개 함께 변경)` : ''}`);
+            const c = A.master.cat, ck = ['L', 'M', 'S'][lv];
+            if (path.every((n, i) => c[['L', 'M', 'S'][i]] === n)) c[ck] = name;
+            renderMasterList();
+            toast(`이름을 "${name}"(으)로 바꿨습니다${moved ? ` · 상품 ${num(moved)}개도 함께` : ''}.`, 'success');
+            return null;
+        }
+    });
+}
+function catDelete(path) {
+    const lv = path.length - 1, name = path[lv];
+    askDialog({
+        title: `${CAT_LV[lv]} 삭제`,
+        message: `${path.join(' › ')}${lv < 2 ? ' (아래 분류도 함께)' : ''}를 지웁니다.`,
+        confirmText: '삭제', danger: true,
+        onConfirm: async () => {
+            const used = await F.getDocs(catProductQuery(path, 1));
+            if (used.docs.length) return `이 분류를 쓰는 상품이 있어 지울 수 없습니다 (예: ${used.docs[0].data().name || used.docs[0].id}). [분류로 보기]에서 그 상품들의 분류를 먼저 바꿔 주세요.`;
+            const tree = catClone(A.cats);
+            const list = catListAt(tree, path.slice(0, lv));
+            const i = list ? list.findIndex(n => n.name === name) : -1;
+            if (i < 0) return '분류가 이미 없어졌습니다.';
+            list.splice(i, 1);
+            await catsSave(tree, `삭제: ${path.join(' › ')}`);
+            const c = A.master.cat;
+            if (path.every((n, k) => c[['L', 'M', 'S'][k]] === n)) { ['L', 'M', 'S'].slice(lv).forEach(k => { c[k] = ''; }); }
+            toast(`"${name}"을(를) 지웠습니다.`, 'success');
             return null;
         }
     });
@@ -2075,7 +2517,7 @@ async function masterRenderUnitPacks(code) {
             </div>`).join('')}</div>` : '<p class="text-[11px] font-semibold text-slate-500">연결된 박스 바코드가 없습니다. 박스로 들어오는 상품이면 박스 바코드를 연결해 두세요. 모든 매장의 입고 검수에서 박스를 찍으면 낱개 개수만큼 한 번에 들어갑니다.</p>'}`;
 }
 // 확인 창의 박스 바코드 칸 옆에 [스캔] 버튼
-function addScanButtonToField(fieldId) {
+function addScanButtonToField(fieldId, scanTitle = '박스 바코드 스캔') {
     const inp = $(`dlgf-${fieldId}`);
     if (!inp || inp.dataset.scan) return;
     inp.dataset.scan = '1';
@@ -2091,7 +2533,7 @@ function addScanButtonToField(fieldId) {
     b.innerHTML = '<span class="msr msr-18" aria-hidden="true">barcode_scanner</span>스캔';
     b.onclick = async () => {
         $('dlg').classList.add('hidden');
-        const c = await openScanner('박스 바코드 스캔');
+        const c = await openScanner(scanTitle);
         $('dlg').classList.remove('hidden');
         if (c) inp.value = c;
     };
@@ -2196,8 +2638,15 @@ async function masterLookupCode(code) {
                 toast(`박스 바코드입니다 → 낱개 상품 (1박스 ${num(d.qty)}개)`, 'info');
                 openMasterProduct(d.unit);
             }
+            return;
         }
+        if (!(A.master.list || []).length) masterOfferCreate(code);
     } catch (_) {}
+}
+function masterOfferCreate(code) {
+    const el = $('master-list');
+    if (!el || A.master.q !== code) return;
+    el.insertAdjacentHTML('afterbegin', `<div class="adm-card px-4 py-3 mb-2 flex items-center gap-2 border-blue-300 bg-blue-50"><span class="text-xs font-extrabold text-blue-900 flex-1">공용 DB에 없는 바코드입니다: <span class="font-mono">${esc(code)}</span></span><button type="button" id="btn-master-offer-add" onclick="masterCreateProduct('${esc(code)}')" class="h-9 px-3 rounded-xl bg-blue-600 text-white text-xs font-extrabold press-effect shrink-0">이 바코드로 상품 등록</button></div>`);
 }
 
 

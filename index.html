@@ -19,7 +19,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.09-4';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.09-5';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -44,7 +44,7 @@
     <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block">
     <!-- Tailwind CSS v3.4.17 사전 빌드본 · Material Design 3 색·글꼴·모양 토큰 적용 (클래스를 새로 추가하면 다시 빌드해야 합니다) -->
-    <style id="tailwind-prebuilt">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.bottom-0\.5{bottom:.125rem}.bottom-2{bottom:.5rem}.bottom-2\.5{bottom:.625rem}.left-0{left:0}.left-1{left:.25rem}.left-1\/2{left:50%}.left-2{left:.5rem}.left-2\.5{left:.625rem}.left-3{left:.75rem}.left-3\.5{left:.875rem}.right-0{right:0}.right-0\.5{right:.125rem}.right-1{right:.25rem}.right-1\.5{right:.375rem}.right-2{right:.5rem}.right-2\.5{right:.625rem}.right-3{right:.75rem}.right-3\.5{right:.875rem}.top-0{top:0}.top-1{top:.25rem}.top-1\/2{top:50%}.isolate{isolation:isolate}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[110\]{z-index:110}.z-\[115\]{z-index:115}.z-\[118\]{z-index:118}.z-\[120\]{z-index:120}.z-\[130\]{z-index:130}.z-\[131\]{z-index:131}.z-\[140\]{z-index:140}.z-\[150\]{z-index:150}.z-\[48\]{z-index:48}.z-\[80\]{z-index:80}.z-\[85\]{z-index:85}.z-\[86\]{z-index:86}.z-\[90\]{z-index:90}.z-\[95\]{z-index:95}.z-\[96\]{z-index:96}.-mx-4{margin-left:-1rem;margin-right:-1rem}.-mx-5{margin-left:-1.25rem;margin-right:-1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.-mb-1{margin-bottom:-.25rem}.-mb-5{margin-bottom:-1.25rem}.-ml-1{margin-left:-.25rem}.-ml-2{margin-left:-.5rem}.-mr-1{margin-right:-.25rem}.-mr-1\.5{margin-right:-.375rem}.-mt-1{margin-top:-.25rem}.-mt-1\.5{margin-top:-.375rem}.-mt-2{margin-top:-.5rem}.mb-0{margin-bottom:0}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.ml-1{margin-left:.25rem}.ml-auto{margin-left:auto}.mr-1{margin-right:.25rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-5{margin-top:1.25rem}.mt-px{margin-top:1px}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.contents{display:contents}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.h-0{height:0}.h-0\.5{height:.125rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-20{height:5rem}.h-24{height:6rem}.h-4{height:1rem}.h-48{height:12rem}.h-5{height:1.25rem}.h-52{height:13rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[46\%\]{height:46%}.h-\[62vh\]{height:62vh}.h-full{height:100%}.max-h-40{max-height:10rem}.max-h-64{max-height:16rem}.max-h-72{max-height:18rem}.max-h-96{max-height:24rem}.max-h-\[50vh\]{max-height:50vh}.max-h-\[88vh\]{max-height:88vh}.max-h-\[92vh\]{max-height:92vh}.max-h-\[94vh\]{max-height:94vh}.max-h-\[95vh\]{max-height:95vh}.max-h-\[96vh\]{max-height:96vh}.min-h-0{min-height:0}.min-h-14{min-height:3.5rem}.min-h-\[1rem\]{min-height:1rem}.min-h-\[44px\]{min-height:44px}.min-h-\[48px\]{min-height:48px}.min-h-\[52px\]{min-height:52px}.min-h-\[80px\]{min-height:80px}.min-h-full{min-height:100%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-20{width:5rem}.w-24{width:6rem}.w-4{width:1rem}.w-40{width:10rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[6\.5rem\]{width:6.5rem}.w-\[7\.5rem\]{width:7.5rem}.w-\[82\%\]{width:82%}.w-\[84px\]{width:84px}.w-\[92\%\]{width:92%}.w-full{width:100%}.min-w-0{min-width:0}.min-w-full{min-width:100%}.max-w-2xl{max-width:42rem}.max-w-\[45\%\]{max-width:45%}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-none{max-width:none}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.-translate-x-1{--tw-translate-x:-0.25rem}.-translate-x-1,.-translate-x-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-y-1{--tw-translate-y:-0.25rem}.-translate-y-1,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.rotate-180{--tw-rotate:180deg}.rotate-180,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-y{resize:vertical}.resize{resize:both}.snap-x{scroll-snap-type:x var(--tw-scroll-snap-strictness)}.snap-start{scroll-snap-align:start}.list-none{list-style-type:none}.appearance-none{-webkit-appearance:none;-moz-appearance:none;appearance:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(239 237 241/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.overscroll-contain{overscroll-behavior:contain}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.break-keep{word-break:keep-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.rounded-b-3xl{border-bottom-right-radius:28px;border-bottom-left-radius:28px}.rounded-t-3xl{border-top-left-radius:28px;border-top-right-radius:28px}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-solid{border-style:solid}.border-dashed{border-style:dashed}.\!border-blue-600{--tw-border-opacity:1!important;border-color:rgb(0 83 219/var(--tw-border-opacity,1))!important}.border-amber-200{--tw-border-opacity:1;border-color:rgb(255 202 156/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(253 165 76/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(212 131 45/var(--tw-border-opacity,1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(174 101 11/var(--tw-border-opacity,1))}.border-amber-800\/40{border-color:rgba(91,49,0,.4)}.border-blue-100{--tw-border-opacity:1;border-color:rgb(227 231 255/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(199 211 255/var(--tw-border-opacity,1))}.border-blue-200\/90{border-color:rgba(199,211,255,.9)}.border-blue-300{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.border-blue-400{--tw-border-opacity:1;border-color:rgb(106 145 255/var(--tw-border-opacity,1))}.border-blue-400\/85{border-color:rgba(106,145,255,.85)}.border-blue-500{--tw-border-opacity:1;border-color:rgb(52 110 246/var(--tw-border-opacity,1))}.border-blue-600{--tw-border-opacity:1;border-color:rgb(0 83 219/var(--tw-border-opacity,1))}.border-blue-800{--tw-border-opacity:1;border-color:rgb(0 52 143/var(--tw-border-opacity,1))}.border-blue-800\/40{border-color:rgba(0,52,143,.4)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(123 233 181/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(94 205 154/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(53 169 121/var(--tw-border-opacity,1))}.border-emerald-700{--tw-border-opacity:1;border-color:rgb(0 89 59/var(--tw-border-opacity,1))}.border-indigo-300{--tw-border-opacity:1;border-color:rgb(211 173 205/var(--tw-border-opacity,1))}.border-orange-200{--tw-border-opacity:1;border-color:rgb(254 215 170/var(--tw-border-opacity,1))}.border-orange-200\/70{border-color:hsla(32,98%,83%,.7)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(255 199 192/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(255 159 148/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(239 237 241/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(220 220 230/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(220,220,230,.8)}.border-slate-200\/90{border-color:rgba(220,220,230,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(197 198 208/var(--tw-border-opacity,1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(143 144 154/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(41 42 45/var(--tw-border-opacity,1))}.border-l-amber-500{--tw-border-opacity:1;border-left-color:rgb(174 101 11/var(--tw-border-opacity,1))}.border-l-blue-500{--tw-border-opacity:1;border-left-color:rgb(52 110 246/var(--tw-border-opacity,1))}.border-l-emerald-500{--tw-border-opacity:1;border-left-color:rgb(0 136 93/var(--tw-border-opacity,1))}.border-l-indigo-500{--tw-border-opacity:1;border-left-color:rgb(142 108 138/var(--tw-border-opacity,1))}.border-l-rose-500{--tw-border-opacity:1;border-left-color:rgb(222 55 48/var(--tw-border-opacity,1))}.border-l-slate-300{--tw-border-opacity:1;border-left-color:rgb(197 198 208/var(--tw-border-opacity,1))}.\!bg-blue-600{--tw-bg-opacity:1!important;background-color:rgb(0 83 219/var(--tw-bg-opacity,1))!important}.bg-\[\#f4f5fa\]{--tw-bg-opacity:1;background-color:rgb(244 245 250/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(255 227 205/var(--tw-bg-opacity,1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(255 202 156/var(--tw-bg-opacity,1))}.bg-amber-200\/70{background-color:rgba(255,202,156,.7)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 244 238/var(--tw-bg-opacity,1))}.bg-amber-50\/50{background-color:rgba(255,244,238,.5)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(174 101 11/var(--tw-bg-opacity,1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(141 79 0/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(227 231 255/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(246 245 255/var(--tw-bg-opacity,1))}.bg-blue-50\/30{background-color:rgba(246,245,255,.3)}.bg-blue-50\/40{background-color:rgba(246,245,255,.4)}.bg-blue-50\/60{background-color:rgba(246,245,255,.6)}.bg-blue-50\/80{background-color:rgba(246,245,255,.8)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(0 83 219/var(--tw-bg-opacity,1))}.bg-blue-700{--tw-bg-opacity:1;background-color:rgb(0 68 183/var(--tw-bg-opacity,1))}.bg-blue-800{--tw-bg-opacity:1;background-color:rgb(0 52 143/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(143 254 200/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(219 255 232/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(0 136 93/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(0 108 73/var(--tw-bg-opacity,1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(0 89 59/var(--tw-bg-opacity,1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(255 223 248/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(255 243 249/var(--tw-bg-opacity,1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(116 84 112/var(--tw-bg-opacity,1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 226 222/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 244 242/var(--tw-bg-opacity,1))}.bg-rose-50\/40{background-color:hsla(9,100%,97%,.4)}.bg-rose-50\/70{background-color:hsla(9,100%,97%,.7)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(222 55 48/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(186 26 26/var(--tw-bg-opacity,1))}.bg-rose-700{--tw-bg-opacity:1;background-color:rgb(160 0 12/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(239 237 241/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(220 220 230/var(--tw-bg-opacity,1))}.bg-slate-200\/80{background-color:rgba(220,220,230,.8)}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(197 198 208/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(251 248 253/var(--tw-bg-opacity,1))}.bg-slate-50\/60{background-color:rgba(251,248,253,.6)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(41 42 45/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.bg-slate-900\/30{background-color:rgba(27,27,31,.3)}.bg-slate-900\/55{background-color:rgba(27,27,31,.55)}.bg-slate-900\/60{background-color:rgba(27,27,31,.6)}.bg-slate-900\/65{background-color:rgba(27,27,31,.65)}.bg-slate-900\/70{background-color:rgba(27,27,31,.7)}.bg-slate-900\/75{background-color:rgba(27,27,31,.75)}.bg-slate-900\/80{background-color:rgba(27,27,31,.8)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(19 19 22/var(--tw-bg-opacity,1))}.bg-slate-950\/70{background-color:rgba(19,19,22,.7)}.bg-slate-950\/75{background-color:rgba(19,19,22,.75)}.bg-slate-950\/80{background-color:rgba(19,19,22,.8)}.bg-slate-950\/85{background-color:rgba(19,19,22,.85)}.bg-slate-950\/90{background-color:rgba(19,19,22,.9)}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0{padding-bottom:0}.pb-0\.5{padding-bottom:.125rem}.pb-1{padding-bottom:.25rem}.pb-10{padding-bottom:2.5rem}.pb-14{padding-bottom:3.5rem}.pb-2{padding-bottom:.5rem}.pb-2\.5{padding-bottom:.625rem}.pb-28{padding-bottom:7rem}.pb-3{padding-bottom:.75rem}.pb-3\.5{padding-bottom:.875rem}.pb-32{padding-bottom:8rem}.pb-4{padding-bottom:1rem}.pb-44{padding-bottom:11rem}.pb-5{padding-bottom:1.25rem}.pb-6{padding-bottom:1.5rem}.pb-8{padding-bottom:2rem}.pl-10{padding-left:2.5rem}.pl-11{padding-left:2.75rem}.pl-2{padding-left:.5rem}.pl-3{padding-left:.75rem}.pl-3\.5{padding-left:.875rem}.pl-4{padding-left:1rem}.pl-5{padding-left:1.25rem}.pl-7{padding-left:1.75rem}.pl-8{padding-left:2rem}.pr-0{padding-right:0}.pr-0\.5{padding-right:.125rem}.pr-10{padding-right:2.5rem}.pr-11{padding-right:2.75rem}.pr-14{padding-right:3.5rem}.pr-2{padding-right:.5rem}.pr-3{padding-right:.75rem}.pr-4{padding-right:1rem}.pr-7{padding-right:1.75rem}.pr-8{padding-right:2rem}.pr-9{padding-right:2.25rem}.pt-0{padding-top:0}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[17px\]{font-size:17px}.text-\[19px\]{font-size:19px}.text-\[22px\]{font-size:22px}.text-\[26px\]{font-size:26px}.text-\[28px\]{font-size:28px}.text-\[30px\]{font-size:30px}.text-\[40px\]{font-size:40px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:500}.font-extrabold{font-weight:600}.font-medium,.font-semibold{font-weight:500}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-\[1\.45\]{line-height:1.45}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.\!text-rose-700{--tw-text-opacity:1!important;color:rgb(160 0 12/var(--tw-text-opacity,1))!important}.\!text-white{--tw-text-opacity:1!important;color:rgb(255 255 255/var(--tw-text-opacity,1))!important}.text-amber-700{--tw-text-opacity:1;color:rgb(117 65 0/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(91 49 0/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(60 31 0/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(45 22 0/var(--tw-text-opacity,1))}.text-blue-200{--tw-text-opacity:1;color:rgb(199 211 255/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(0 83 219/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(0 68 183/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(0 52 143/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(0 32 97/var(--tw-text-opacity,1))}.text-blue-950{--tw-text-opacity:1;color:rgb(0 23 75/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(94 205 154/var(--tw-text-opacity,1))}.text-emerald-50{--tw-text-opacity:1;color:rgb(219 255 232/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(0 108 73/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(0 89 59/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(0 69 45/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(0 44 27/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(98 68 95/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(78 50 76/var(--tw-text-opacity,1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(54 28 53/var(--tw-text-opacity,1))}.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12/var(--tw-text-opacity,1))}.text-orange-800{--tw-text-opacity:1;color:rgb(154 52 18/var(--tw-text-opacity,1))}.text-orange-900{--tw-text-opacity:1;color:rgb(124 45 18/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(222 55 48/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(186 26 26/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(160 0 12/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(126 0 7/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(84 0 3/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(239 237 241/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(197 198 208/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(105 106 115/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(81 82 90/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(59 59 63/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(41 42 45/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(27 27 31/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(19 19 22/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/70{color:hsla(0,0%,100%,.7)}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-blue-600{accent-color:#0053db}.accent-rose-600{accent-color:#ba1a1a}.opacity-40{opacity:.4}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.shadow-2xl{--tw-shadow:var(--md-elev-3);--tw-shadow-colored:var(--md-elev-3);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xs,.shadow-md{--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000}.shadow-2xs,.shadow-md,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:var(--md-elev-1);--tw-shadow-colored:var(--md-elev-1)}.shadow-xs{--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-1,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-4{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-amber-300{--tw-ring-opacity:1;--tw-ring-color:rgb(253 165 76/var(--tw-ring-opacity,1))}.ring-blue-200{--tw-ring-opacity:1;--tw-ring-color:rgb(199 211 255/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.grayscale{--tw-grayscale:grayscale(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.placeholder\:text-slate-400::-moz-placeholder{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.first\:border-t-0:first-child{border-top-width:0}.empty\:hidden:empty{display:none}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(117 65 0/var(--tw-bg-opacity,1))}.hover\:bg-blue-200:hover{--tw-bg-opacity:1;background-color:rgb(199 211 255/var(--tw-bg-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(0 68 183/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(0 89 59/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 226 222/var(--tw-bg-opacity,1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(160 0 12/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(220 220 230/var(--tw-bg-opacity,1))}.hover\:bg-slate-300\/80:hover{background-color:rgba(197,198,208,.8)}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(251 248 253/var(--tw-bg-opacity,1))}.hover\:text-blue-600:hover{--tw-text-opacity:1;color:rgb(0 83 219/var(--tw-text-opacity,1))}.hover\:text-blue-700:hover{--tw-text-opacity:1;color:rgb(0 68 183/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(52 110 246/var(--tw-border-opacity,1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:bg-slate-300:disabled{--tw-bg-opacity:1;background-color:rgb(197 198 208/var(--tw-bg-opacity,1))}.disabled\:text-slate-400:disabled{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.disabled\:text-slate-500:disabled{--tw-text-opacity:1;color:rgb(105 106 115/var(--tw-text-opacity,1))}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:opacity-40:disabled{opacity:.4}.disabled\:opacity-60:disabled{opacity:.6}.group[open] .group-open\:rotate-180{--tw-rotate:180deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:-mx-6{margin-left:-1.5rem;margin-right:-1.5rem}.sm\:-mb-6{margin-bottom:-1.5rem}.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:max-w-2xl{max-width:42rem}.sm\:max-w-md{max-width:28rem}.sm\:flex-none{flex:none}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:28px}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pb-4{padding-bottom:1rem}.sm\:pb-6{padding-bottom:1.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:max-w-3xl{max-width:48rem}}</style>
+    <style id="tailwind-prebuilt">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.invisible{visibility:hidden}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-0{bottom:0}.bottom-0\.5{bottom:.125rem}.bottom-2{bottom:.5rem}.bottom-2\.5{bottom:.625rem}.left-0{left:0}.left-1{left:.25rem}.left-1\/2{left:50%}.left-2{left:.5rem}.left-2\.5{left:.625rem}.left-3{left:.75rem}.left-3\.5{left:.875rem}.right-0{right:0}.right-0\.5{right:.125rem}.right-1{right:.25rem}.right-1\.5{right:.375rem}.right-2{right:.5rem}.right-2\.5{right:.625rem}.right-3{right:.75rem}.right-3\.5{right:.875rem}.top-0{top:0}.top-1{top:.25rem}.top-1\/2{top:50%}.isolate{isolation:isolate}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.z-\[100\]{z-index:100}.z-\[110\]{z-index:110}.z-\[115\]{z-index:115}.z-\[118\]{z-index:118}.z-\[120\]{z-index:120}.z-\[130\]{z-index:130}.z-\[131\]{z-index:131}.z-\[140\]{z-index:140}.z-\[150\]{z-index:150}.z-\[48\]{z-index:48}.z-\[80\]{z-index:80}.z-\[85\]{z-index:85}.z-\[86\]{z-index:86}.z-\[88\]{z-index:88}.z-\[90\]{z-index:90}.z-\[95\]{z-index:95}.z-\[96\]{z-index:96}.-mx-4{margin-left:-1rem;margin-right:-1rem}.-mx-5{margin-left:-1.25rem;margin-right:-1.25rem}.mx-auto{margin-left:auto;margin-right:auto}.-mb-1{margin-bottom:-.25rem}.-mb-5{margin-bottom:-1.25rem}.-ml-1{margin-left:-.25rem}.-ml-2{margin-left:-.5rem}.-mr-1{margin-right:-.25rem}.-mr-1\.5{margin-right:-.375rem}.-mt-1{margin-top:-.25rem}.-mt-1\.5{margin-top:-.375rem}.-mt-2{margin-top:-.5rem}.mb-0{margin-bottom:0}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.ml-1{margin-left:.25rem}.ml-auto{margin-left:auto}.mr-1{margin-right:.25rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-5{margin-top:1.25rem}.mt-px{margin-top:1px}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.contents{display:contents}.hidden{display:none}.aspect-\[3\/4\]{aspect-ratio:3/4}.aspect-square{aspect-ratio:1/1}.h-0{height:0}.h-0\.5{height:.125rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-20{height:5rem}.h-24{height:6rem}.h-4{height:1rem}.h-48{height:12rem}.h-5{height:1.25rem}.h-52{height:13rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[46\%\]{height:46%}.h-\[62vh\]{height:62vh}.h-full{height:100%}.max-h-40{max-height:10rem}.max-h-64{max-height:16rem}.max-h-72{max-height:18rem}.max-h-96{max-height:24rem}.max-h-\[50vh\]{max-height:50vh}.max-h-\[88vh\]{max-height:88vh}.max-h-\[92vh\]{max-height:92vh}.max-h-\[94vh\]{max-height:94vh}.max-h-\[95vh\]{max-height:95vh}.max-h-\[96vh\]{max-height:96vh}.min-h-0{min-height:0}.min-h-14{min-height:3.5rem}.min-h-\[1rem\]{min-height:1rem}.min-h-\[44px\]{min-height:44px}.min-h-\[48px\]{min-height:48px}.min-h-\[52px\]{min-height:52px}.min-h-\[80px\]{min-height:80px}.min-h-full{min-height:100%}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-20{width:5rem}.w-24{width:6rem}.w-4{width:1rem}.w-40{width:10rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[6\.5rem\]{width:6.5rem}.w-\[7\.5rem\]{width:7.5rem}.w-\[82\%\]{width:82%}.w-\[84px\]{width:84px}.w-\[92\%\]{width:92%}.w-full{width:100%}.min-w-0{min-width:0}.min-w-full{min-width:100%}.max-w-2xl{max-width:42rem}.max-w-\[45\%\]{max-width:45%}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-none{max-width:none}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.-translate-x-1{--tw-translate-x:-0.25rem}.-translate-x-1,.-translate-x-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-y-1{--tw-translate-y:-0.25rem}.-translate-y-1,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.rotate-180{--tw-rotate:180deg}.rotate-180,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-not-allowed{cursor:not-allowed}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-y{resize:vertical}.resize{resize:both}.snap-x{scroll-snap-type:x var(--tw-scroll-snap-strictness)}.snap-start{scroll-snap-align:start}.list-none{list-style-type:none}.appearance-none{-webkit-appearance:none;-moz-appearance:none;appearance:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(239 237 241/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.overscroll-contain{overscroll-behavior:contain}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.break-keep{word-break:keep-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-sm{border-radius:.125rem}.rounded-xl{border-radius:.75rem}.rounded-b-3xl{border-bottom-right-radius:28px;border-bottom-left-radius:28px}.rounded-t-3xl{border-top-left-radius:28px;border-top-right-radius:28px}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-solid{border-style:solid}.border-dashed{border-style:dashed}.\!border-blue-600{--tw-border-opacity:1!important;border-color:rgb(0 83 219/var(--tw-border-opacity,1))!important}.border-amber-200{--tw-border-opacity:1;border-color:rgb(255 202 156/var(--tw-border-opacity,1))}.border-amber-300{--tw-border-opacity:1;border-color:rgb(253 165 76/var(--tw-border-opacity,1))}.border-amber-400{--tw-border-opacity:1;border-color:rgb(212 131 45/var(--tw-border-opacity,1))}.border-amber-500{--tw-border-opacity:1;border-color:rgb(174 101 11/var(--tw-border-opacity,1))}.border-amber-800\/40{border-color:rgba(91,49,0,.4)}.border-blue-100{--tw-border-opacity:1;border-color:rgb(227 231 255/var(--tw-border-opacity,1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(199 211 255/var(--tw-border-opacity,1))}.border-blue-200\/90{border-color:rgba(199,211,255,.9)}.border-blue-300{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.border-blue-400{--tw-border-opacity:1;border-color:rgb(106 145 255/var(--tw-border-opacity,1))}.border-blue-400\/85{border-color:rgba(106,145,255,.85)}.border-blue-500{--tw-border-opacity:1;border-color:rgb(52 110 246/var(--tw-border-opacity,1))}.border-blue-600{--tw-border-opacity:1;border-color:rgb(0 83 219/var(--tw-border-opacity,1))}.border-blue-800{--tw-border-opacity:1;border-color:rgb(0 52 143/var(--tw-border-opacity,1))}.border-blue-800\/40{border-color:rgba(0,52,143,.4)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(123 233 181/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(94 205 154/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(53 169 121/var(--tw-border-opacity,1))}.border-emerald-700{--tw-border-opacity:1;border-color:rgb(0 89 59/var(--tw-border-opacity,1))}.border-indigo-300{--tw-border-opacity:1;border-color:rgb(211 173 205/var(--tw-border-opacity,1))}.border-orange-200{--tw-border-opacity:1;border-color:rgb(254 215 170/var(--tw-border-opacity,1))}.border-orange-200\/70{border-color:hsla(32,98%,83%,.7)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(255 199 192/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(255 159 148/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(239 237 241/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(220 220 230/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(220,220,230,.8)}.border-slate-200\/90{border-color:rgba(220,220,230,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(197 198 208/var(--tw-border-opacity,1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(143 144 154/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(41 42 45/var(--tw-border-opacity,1))}.border-l-amber-500{--tw-border-opacity:1;border-left-color:rgb(174 101 11/var(--tw-border-opacity,1))}.border-l-blue-500{--tw-border-opacity:1;border-left-color:rgb(52 110 246/var(--tw-border-opacity,1))}.border-l-emerald-500{--tw-border-opacity:1;border-left-color:rgb(0 136 93/var(--tw-border-opacity,1))}.border-l-indigo-500{--tw-border-opacity:1;border-left-color:rgb(142 108 138/var(--tw-border-opacity,1))}.border-l-rose-500{--tw-border-opacity:1;border-left-color:rgb(222 55 48/var(--tw-border-opacity,1))}.border-l-slate-300{--tw-border-opacity:1;border-left-color:rgb(197 198 208/var(--tw-border-opacity,1))}.\!bg-blue-600{--tw-bg-opacity:1!important;background-color:rgb(0 83 219/var(--tw-bg-opacity,1))!important}.bg-\[\#f4f5fa\]{--tw-bg-opacity:1;background-color:rgb(244 245 250/var(--tw-bg-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(255 227 205/var(--tw-bg-opacity,1))}.bg-amber-200{--tw-bg-opacity:1;background-color:rgb(255 202 156/var(--tw-bg-opacity,1))}.bg-amber-200\/70{background-color:rgba(255,202,156,.7)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 244 238/var(--tw-bg-opacity,1))}.bg-amber-50\/50{background-color:rgba(255,244,238,.5)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(174 101 11/var(--tw-bg-opacity,1))}.bg-amber-600{--tw-bg-opacity:1;background-color:rgb(141 79 0/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(227 231 255/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(246 245 255/var(--tw-bg-opacity,1))}.bg-blue-50\/30{background-color:rgba(246,245,255,.3)}.bg-blue-50\/40{background-color:rgba(246,245,255,.4)}.bg-blue-50\/60{background-color:rgba(246,245,255,.6)}.bg-blue-50\/80{background-color:rgba(246,245,255,.8)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(0 83 219/var(--tw-bg-opacity,1))}.bg-blue-700{--tw-bg-opacity:1;background-color:rgb(0 68 183/var(--tw-bg-opacity,1))}.bg-blue-800{--tw-bg-opacity:1;background-color:rgb(0 52 143/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(143 254 200/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(219 255 232/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(0 136 93/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(0 108 73/var(--tw-bg-opacity,1))}.bg-emerald-700{--tw-bg-opacity:1;background-color:rgb(0 89 59/var(--tw-bg-opacity,1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(255 223 248/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(255 243 249/var(--tw-bg-opacity,1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(116 84 112/var(--tw-bg-opacity,1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213/var(--tw-bg-opacity,1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 226 222/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 244 242/var(--tw-bg-opacity,1))}.bg-rose-50\/40{background-color:hsla(9,100%,97%,.4)}.bg-rose-50\/70{background-color:hsla(9,100%,97%,.7)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(222 55 48/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(186 26 26/var(--tw-bg-opacity,1))}.bg-rose-700{--tw-bg-opacity:1;background-color:rgb(160 0 12/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(239 237 241/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(220 220 230/var(--tw-bg-opacity,1))}.bg-slate-200\/80{background-color:rgba(220,220,230,.8)}.bg-slate-300{--tw-bg-opacity:1;background-color:rgb(197 198 208/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(251 248 253/var(--tw-bg-opacity,1))}.bg-slate-50\/60{background-color:rgba(251,248,253,.6)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(41 42 45/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.bg-slate-900\/30{background-color:rgba(27,27,31,.3)}.bg-slate-900\/55{background-color:rgba(27,27,31,.55)}.bg-slate-900\/60{background-color:rgba(27,27,31,.6)}.bg-slate-900\/65{background-color:rgba(27,27,31,.65)}.bg-slate-900\/70{background-color:rgba(27,27,31,.7)}.bg-slate-900\/75{background-color:rgba(27,27,31,.75)}.bg-slate-900\/80{background-color:rgba(27,27,31,.8)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(19 19 22/var(--tw-bg-opacity,1))}.bg-slate-950\/70{background-color:rgba(19,19,22,.7)}.bg-slate-950\/75{background-color:rgba(19,19,22,.75)}.bg-slate-950\/80{background-color:rgba(19,19,22,.8)}.bg-slate-950\/85{background-color:rgba(19,19,22,.85)}.bg-slate-950\/90{background-color:rgba(19,19,22,.9)}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.bg-white\/95{background-color:hsla(0,0%,100%,.95)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-0\.5{padding-left:.125rem;padding-right:.125rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-0{padding-bottom:0}.pb-0\.5{padding-bottom:.125rem}.pb-1{padding-bottom:.25rem}.pb-10{padding-bottom:2.5rem}.pb-14{padding-bottom:3.5rem}.pb-2{padding-bottom:.5rem}.pb-2\.5{padding-bottom:.625rem}.pb-28{padding-bottom:7rem}.pb-3{padding-bottom:.75rem}.pb-3\.5{padding-bottom:.875rem}.pb-32{padding-bottom:8rem}.pb-4{padding-bottom:1rem}.pb-44{padding-bottom:11rem}.pb-5{padding-bottom:1.25rem}.pb-6{padding-bottom:1.5rem}.pb-8{padding-bottom:2rem}.pl-10{padding-left:2.5rem}.pl-11{padding-left:2.75rem}.pl-2{padding-left:.5rem}.pl-3{padding-left:.75rem}.pl-3\.5{padding-left:.875rem}.pl-4{padding-left:1rem}.pl-5{padding-left:1.25rem}.pl-7{padding-left:1.75rem}.pl-8{padding-left:2rem}.pr-0{padding-right:0}.pr-0\.5{padding-right:.125rem}.pr-10{padding-right:2.5rem}.pr-11{padding-right:2.75rem}.pr-14{padding-right:3.5rem}.pr-2{padding-right:.5rem}.pr-3{padding-right:.75rem}.pr-4{padding-right:1rem}.pr-7{padding-right:1.75rem}.pr-8{padding-right:2rem}.pr-9{padding-right:2.25rem}.pt-0{padding-top:0}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[17px\]{font-size:17px}.text-\[19px\]{font-size:19px}.text-\[22px\]{font-size:22px}.text-\[26px\]{font-size:26px}.text-\[28px\]{font-size:28px}.text-\[30px\]{font-size:30px}.text-\[40px\]{font-size:40px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:500}.font-extrabold{font-weight:600}.font-medium,.font-semibold{font-weight:500}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-\[1\.45\]{line-height:1.45}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.\!text-rose-700{--tw-text-opacity:1!important;color:rgb(160 0 12/var(--tw-text-opacity,1))!important}.\!text-white{--tw-text-opacity:1!important;color:rgb(255 255 255/var(--tw-text-opacity,1))!important}.text-amber-700{--tw-text-opacity:1;color:rgb(117 65 0/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(91 49 0/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(60 31 0/var(--tw-text-opacity,1))}.text-amber-950{--tw-text-opacity:1;color:rgb(45 22 0/var(--tw-text-opacity,1))}.text-blue-200{--tw-text-opacity:1;color:rgb(199 211 255/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(0 83 219/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(0 68 183/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(0 52 143/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(0 32 97/var(--tw-text-opacity,1))}.text-blue-950{--tw-text-opacity:1;color:rgb(0 23 75/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(94 205 154/var(--tw-text-opacity,1))}.text-emerald-50{--tw-text-opacity:1;color:rgb(219 255 232/var(--tw-text-opacity,1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(0 108 73/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(0 89 59/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(0 69 45/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(0 44 27/var(--tw-text-opacity,1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(98 68 95/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(78 50 76/var(--tw-text-opacity,1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(54 28 53/var(--tw-text-opacity,1))}.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12/var(--tw-text-opacity,1))}.text-orange-800{--tw-text-opacity:1;color:rgb(154 52 18/var(--tw-text-opacity,1))}.text-orange-900{--tw-text-opacity:1;color:rgb(124 45 18/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(255 159 148/var(--tw-text-opacity,1))}.text-rose-500{--tw-text-opacity:1;color:rgb(222 55 48/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(186 26 26/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(160 0 12/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(126 0 7/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(84 0 3/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(239 237 241/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(197 198 208/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(105 106 115/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(81 82 90/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(59 59 63/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(41 42 45/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(27 27 31/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(19 19 22/var(--tw-text-opacity,1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.text-white\/70{color:hsla(0,0%,100%,.7)}.text-white\/85{color:hsla(0,0%,100%,.85)}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-blue-600{accent-color:#0053db}.accent-rose-600{accent-color:#ba1a1a}.opacity-40{opacity:.4}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.shadow-2xl{--tw-shadow:var(--md-elev-3);--tw-shadow-colored:var(--md-elev-3);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xs,.shadow-md{--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000}.shadow-2xs,.shadow-md,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:var(--md-elev-1);--tw-shadow-colored:var(--md-elev-1)}.shadow-xs{--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-1,.ring-2{box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color)}.ring-4{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-amber-300{--tw-ring-opacity:1;--tw-ring-color:rgb(253 165 76/var(--tw-ring-opacity,1))}.ring-blue-200{--tw-ring-opacity:1;--tw-ring-color:rgb(199 211 255/var(--tw-ring-opacity,1))}.blur{--tw-blur:blur(8px)}.blur,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.grayscale{--tw-grayscale:grayscale(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.placeholder\:text-slate-400::-moz-placeholder{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.first\:border-t-0:first-child{border-top-width:0}.empty\:hidden:empty{display:none}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.hover\:bg-amber-700:hover{--tw-bg-opacity:1;background-color:rgb(117 65 0/var(--tw-bg-opacity,1))}.hover\:bg-blue-200:hover{--tw-bg-opacity:1;background-color:rgb(199 211 255/var(--tw-bg-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(0 68 183/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(0 89 59/var(--tw-bg-opacity,1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 226 222/var(--tw-bg-opacity,1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(160 0 12/var(--tw-bg-opacity,1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(220 220 230/var(--tw-bg-opacity,1))}.hover\:bg-slate-300\/80:hover{background-color:rgba(197,198,208,.8)}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(251 248 253/var(--tw-bg-opacity,1))}.hover\:text-blue-600:hover{--tw-text-opacity:1;color:rgb(0 83 219/var(--tw-text-opacity,1))}.hover\:text-blue-700:hover{--tw-text-opacity:1;color:rgb(0 68 183/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(52 110 246/var(--tw-border-opacity,1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:bg-slate-300:disabled{--tw-bg-opacity:1;background-color:rgb(197 198 208/var(--tw-bg-opacity,1))}.disabled\:text-slate-400:disabled{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.disabled\:text-slate-500:disabled{--tw-text-opacity:1;color:rgb(105 106 115/var(--tw-text-opacity,1))}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:opacity-40:disabled{opacity:.4}.disabled\:opacity-60:disabled{opacity:.6}.group[open] .group-open\:rotate-180{--tw-rotate:180deg;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:-mx-6{margin-left:-1.5rem;margin-right:-1.5rem}.sm\:-mb-6{margin-bottom:-1.5rem}.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:max-w-2xl{max-width:42rem}.sm\:max-w-md{max-width:28rem}.sm\:flex-none{flex:none}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:28px}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pb-4{padding-bottom:1rem}.sm\:pb-6{padding-bottom:1.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:768px){.md\:max-w-3xl{max-width:48rem}}</style>
     <style id="md3-theme">
         /* ==========================================================
            Material Design 3 테마 (시드 색 #2563EB → M3 톤 팔레트)
@@ -246,6 +246,28 @@
             border-radius: 0 !important;
         }
         .md-seg + .md-seg { border-left: 1px solid var(--md-outline); }
+        /* 가입·매장 연결 창: 내용이 길어도 위 칸이 눌려 찌그러지지 않게 */
+        .auth-sheet > *, .auth-sheet form > * { flex-shrink: 0; }
+        .auth-sheet { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+        .auth-sheet h3 { font-size: 20px; line-height: 1.3; }
+        .auth-sheet .auth-sub { font-size: 14px; line-height: 1.5; color: #475569; margin-top: 4px; font-weight: 600; }
+        .auth-sheet label.block { font-size: 15px; margin-bottom: 6px; color: #1e293b; }
+        .auth-sheet input[type="text"], .auth-sheet input[type="email"], .auth-sheet input[type="password"] {
+            height: 52px; font-size: 16px !important; border-radius: 14px; background: #fff; border-color: #cbd5e1;
+        }
+        .auth-sheet input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); }
+        .auth-sheet .auth-hint { font-size: 13px; line-height: 1.5; font-weight: 600; color: #64748b; margin-top: 6px; }
+        .auth-sheet .auth-code-btn { height: 52px; font-size: 15px; padding: 0 14px; border-radius: 14px; }
+        .auth-sheet .auth-submit { min-height: 56px; font-size: 17px; border-radius: 16px; }
+        .auth-sheet .md-seg-group { border-radius: 18px; }
+        .auth-sheet .md-seg { min-height: 52px; font-size: 15px; font-weight: 800; }
+        .auth-sheet .md-seg.auth-role { min-height: 72px; flex-direction: column; gap: 2px; padding: 8px 6px; line-height: 1.25; }
+        .auth-role .auth-role-top { display: inline-flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 800; }
+        .auth-role .auth-role-sub { font-size: 13px; font-weight: 600; opacity: .8; }
+        .auth-role .auth-role-check { display: none; }
+        .auth-role.md-seg-selected .auth-role-check { display: inline-block; }
+        .md-seg.auth-role.md-seg-selected::before { content: none; display: none; }
+        .auth-sheet .auth-section { font-size: 13px; font-weight: 800; color: #1d4ed8; letter-spacing: .02em; }
         .md-seg.md-seg-selected { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
         .md-seg.md-seg-selected::before {
             content: 'check';
@@ -559,11 +581,11 @@
     <!-- MODAL 0-0: 비밀번호 재설정 메일 보내기        -->
     <!-- ========================================== -->
     <div id="modal-forgot-password" onclick="if(event.target === this) closeModal('modal-forgot-password')" class="hidden fixed inset-0 z-[100] bg-slate-900/65 flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4">
+        <div class="auth-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4">
             <div class="flex items-center justify-between">
                 <div>
-                    <h3 class="text-base font-extrabold text-slate-900">비밀번호 재설정</h3>
-                    <p class="text-[11px] text-slate-500 mt-0.5">가입한 이메일로 비밀번호 재설정 링크를 보내 드립니다.</p>
+                    <h3 class="font-extrabold text-slate-900">비밀번호 재설정</h3>
+                    <p class="auth-sub">가입한 이메일로 비밀번호 재설정 링크를 보내 드립니다.</p>
                 </div>
                 <button type="button" onclick="closeModal('modal-forgot-password')" class="w-10 h-10 -mr-1 rounded-full text-slate-600 flex items-center justify-center press-effect" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
             </div>
@@ -572,10 +594,10 @@
                     <label for="forgot-email" class="block text-xs font-extrabold text-slate-700 mb-1">가입한 이메일 <span class="text-rose-500">*</span></label>
                     <input id="forgot-email" type="email" inputmode="email" autocapitalize="off" onkeydown="if(event.key==='Enter') handleForgotPasswordSubmit(event)" placeholder="example@email.com" class="w-full h-11 px-3.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 focus:border-blue-500 text-xs font-bold text-slate-900 focus:outline-none">
                 </div>
-                <button id="btn-forgot-submit" type="button" onclick="handleForgotPasswordSubmit(event)" class="w-full py-3.5 mt-1 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-md press-effect disabled:opacity-60">
+                <button id="btn-forgot-submit" type="button" onclick="handleForgotPasswordSubmit(event)" class="auth-submit w-full mt-1 bg-blue-600 hover:bg-blue-700 text-white font-extrabold shadow-md press-effect md-keep-shape disabled:opacity-60">
                     재설정 메일 보내기
                 </button>
-                <p class="text-[11px] font-semibold text-slate-500 leading-relaxed">메일이 오지 않으면 스팸함을 확인해 주세요.</p>
+                <p class="auth-hint">메일이 오지 않으면 스팸함을 확인해 주세요.</p>
             </form>
         </div>
     </div>
@@ -584,26 +606,29 @@
     <!-- MODAL 0-1: 회원가입 (점주: 매장 만들기 / 스태프: 매장코드로 합류) -->
     <!-- ========================================== -->
     <div id="modal-signup" onclick="if(event.target === this) closeModal('modal-signup')" class="hidden fixed inset-0 z-[100] bg-slate-900/65 flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4 max-h-[92vh] overflow-y-auto">
-            <div class="flex items-center justify-between">
-                <div>
-                    <h3 class="text-base font-extrabold text-slate-900">회원가입</h3>
-                    <p id="signup-role-desc" class="text-[11px] text-slate-500 mt-0.5">점주는 매장을 만들고, 스태프는 점주에게 받은 매장코드로 합류합니다.</p>
+        <div class="auth-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                    <h3 class="font-extrabold text-slate-900">회원가입</h3>
+                    <p id="signup-role-desc" class="auth-sub">어떤 분이 가입하시나요? 먼저 골라 주세요.</p>
                 </div>
-                <button type="button" onclick="closeModal('modal-signup')" class="w-10 h-10 -mr-1 rounded-full text-slate-600 flex items-center justify-center press-effect" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
+                <button type="button" onclick="closeModal('modal-signup')" class="w-11 h-11 -mr-1.5 -mt-1 rounded-full text-slate-600 flex items-center justify-center press-effect shrink-0" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
             </div>
 
-            <div class="md-seg-group" role="tablist">
-                <button type="button" id="tab-signup-manager" onclick="setSignupRole('manager')" class="md-seg press-effect md-seg-selected">
-                    점주 · 매장 만들기
+            <div class="md-seg-group" role="tablist" aria-label="가입하는 분">
+                <button type="button" id="tab-signup-manager" onclick="setSignupRole('manager')" class="md-seg auth-role press-effect md-seg-selected" role="tab">
+                    <span class="auth-role-top"><span class="msr msr-20 auth-role-check" aria-hidden="true">check_circle</span><span class="msr msr-20" aria-hidden="true">storefront</span>점주</span>
+                    <span class="auth-role-sub">매장을 새로 만들어요</span>
                 </button>
-                <button type="button" id="tab-signup-staff" onclick="setSignupRole('staff')" class="md-seg press-effect">
-                    스태프 · 매장 합류
+                <button type="button" id="tab-signup-staff" onclick="setSignupRole('staff')" class="md-seg auth-role press-effect" role="tab">
+                    <span class="auth-role-top"><span class="msr msr-20 auth-role-check" aria-hidden="true">check_circle</span><span class="msr msr-20" aria-hidden="true">badge</span>직원</span>
+                    <span class="auth-role-sub">매장코드로 합류해요</span>
                 </button>
             </div>
 
             <form onsubmit="return false;" class="flex flex-col gap-3">
-                <div id="signup-manager-store-fields" class="flex flex-col gap-2.5">
+                <div id="signup-manager-store-fields" class="flex flex-col gap-3">
+                    <p class="auth-section">매장 정보</p>
                     <div>
                         <label for="signup-store-name" class="block text-xs font-extrabold text-slate-700 mb-1">매장명 <span class="text-rose-500">*</span></label>
                         <input id="signup-store-name" type="text" placeholder="예: GS25 강남역본점" class="w-full h-11 px-3.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 focus:border-blue-500 text-xs font-bold text-slate-900 focus:outline-none">
@@ -612,16 +637,20 @@
                         <label for="signup-store-code" class="block text-xs font-extrabold text-slate-700 mb-1">매장코드 (직원 합류용) <span class="text-rose-500">*</span></label>
                         <div class="flex items-center gap-1.5">
                             <input id="signup-store-code" type="text" autocapitalize="characters" placeholder="예: K7Q2-M9XA" class="flex-1 min-w-0 h-11 px-3.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 focus:border-blue-500 text-xs font-mono font-extrabold uppercase tracking-wider text-slate-900 focus:outline-none">
-                            <button type="button" onclick="regenerateStoreCodeInput('signup-store-code')" class="h-11 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold shrink-0 press-effect">새 코드</button>
+                            <button type="button" onclick="regenerateStoreCodeInput('signup-store-code')" class="auth-code-btn bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold shrink-0 inline-flex items-center gap-1 press-effect md-keep-shape"><span class="msr msr-20" aria-hidden="true">refresh</span>새 코드</button>
                         </div>
-                        <p class="text-[10px] font-semibold text-slate-500 mt-1">이 코드를 아는 사람은 누구나 스태프로 합류할 수 있으니 추측하기 어려운 코드를 쓰세요. (영문·숫자·하이픈 6~20자)</p>
+                        <p class="auth-hint">직원이 이 코드로 매장에 들어와요. 아는 사람은 누구나 들어올 수 있으니 남에게 알리지 마세요. (영문·숫자·하이픈 6~20자)</p>
                     </div>
                 </div>
 
-                <div id="signup-staff-store-fields" class="hidden flex flex-col gap-1">
+                <div id="signup-staff-store-fields" class="hidden flex flex-col gap-0">
+                    <p class="auth-section mb-3">매장</p>
                     <label for="signup-join-code" class="block text-xs font-extrabold text-slate-700">점주에게 받은 매장코드 <span class="text-rose-500">*</span></label>
                     <input id="signup-join-code" type="text" autocapitalize="characters" placeholder="예: K7Q2-M9XA" class="w-full h-11 px-3.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 focus:border-blue-500 text-xs font-mono font-extrabold uppercase tracking-wider text-slate-900 focus:outline-none">
+                    <p class="auth-hint">점주님 앱의 [지점·직원] 화면에 있는 코드예요.</p>
                 </div>
+
+                <p class="auth-section pt-2 border-t border-slate-100">내 계정</p>
 
                 <div>
                     <label id="signup-name-label" for="signup-staff-name" class="block text-xs font-extrabold text-slate-700 mb-1">이름 <span class="text-rose-500">*</span></label>
@@ -633,21 +662,31 @@
                     <input id="signup-email" type="email" inputmode="email" autocomplete="username" autocapitalize="off" placeholder="example@email.com" class="w-full h-11 px-3.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 focus:border-blue-500 text-xs font-bold text-slate-900 focus:outline-none">
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="grid grid-cols-1 gap-3">
                     <div>
                         <label for="signup-password" class="block text-xs font-extrabold text-slate-700 mb-1">비밀번호 <span class="text-rose-500">*</span></label>
-                        <input id="signup-password" type="password" autocomplete="new-password" placeholder="6자 이상" class="w-full h-11 px-3.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 focus:border-blue-500 text-xs font-bold text-slate-900 focus:outline-none">
+                        <input id="signup-password" type="password" autocomplete="new-password" placeholder="6자 이상" oninput="signupPwCheck()" class="w-full h-11 px-3.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 focus:border-blue-500 text-xs font-bold text-slate-900 focus:outline-none">
                     </div>
                     <div>
                         <label for="signup-password-confirm" class="block text-xs font-extrabold text-slate-700 mb-1">비밀번호 확인 <span class="text-rose-500">*</span></label>
-                        <input id="signup-password-confirm" type="password" autocomplete="new-password" placeholder="비밀번호 재입력" class="w-full h-11 px-3.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 focus:border-blue-500 text-xs font-bold text-slate-900 focus:outline-none">
+                        <input id="signup-password-confirm" type="password" autocomplete="new-password" placeholder="비밀번호 다시 입력" oninput="signupPwCheck()" class="w-full h-11 px-3.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 focus:border-blue-500 text-xs font-bold text-slate-900 focus:outline-none">
+                        <p id="signup-pw-msg" class="hidden auth-hint"></p>
                     </div>
+                    <label class="inline-flex items-center gap-2.5 min-h-[44px] cursor-pointer select-none self-start">
+                        <input id="signup-pw-show" type="checkbox" onchange="signupPwShow(this.checked)" class="w-5 h-5 accent-blue-600 cursor-pointer">
+                        <span class="text-[15px] font-bold text-slate-700">비밀번호 보이기</span>
+                    </label>
                 </div>
 
-                <button type="button" onclick="handleSignupSubmit(event)" id="btn-signup-submit" class="w-full py-3.5 mt-1 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-md press-effect disabled:opacity-60">
+                <button type="button" onclick="handleSignupSubmit(event)" id="btn-signup-submit" class="auth-submit w-full mt-1 bg-blue-600 hover:bg-blue-700 text-white font-extrabold shadow-md press-effect md-keep-shape disabled:opacity-60">
                     가입하고 매장 만들기
                 </button>
             </form>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                <span class="text-[15px] font-semibold text-slate-600">이미 계정이 있으신가요?</span>
+                <button type="button" onclick="signupGoLogin()" class="min-h-[44px] px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-[15px] font-extrabold press-effect md-keep-shape">로그인</button>
+            </div>
         </div>
     </div>
 
@@ -655,13 +694,13 @@
     <!-- MODAL 0-2: 매장 연결 (로그인했지만 소속 매장이 없을 때) -->
     <!-- ========================================== -->
     <div id="modal-onboarding" class="hidden fixed inset-0 z-[95] bg-slate-900/70 flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4 max-h-[92vh] overflow-y-auto">
+        <div class="auth-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4 max-h-[92vh] overflow-y-auto">
             <div>
-                <h3 class="text-base font-extrabold text-slate-900">매장 연결</h3>
-                <p class="text-[11px] text-slate-500 mt-0.5">이 계정은 아직 매장에 연결되어 있지 않습니다. 매장을 만들거나 매장코드로 합류해 주세요.</p>
-                <p id="onboard-account-label" class="text-[11px] font-bold text-slate-600 mt-1"></p>
+                <h3 class="font-extrabold text-slate-900">매장 연결</h3>
+                <p class="auth-sub">이 계정은 아직 매장에 연결되어 있지 않습니다. 매장을 만들거나 매장코드로 합류해 주세요.</p>
+                <p id="onboard-account-label" class="text-[14px] font-bold text-slate-700 mt-1"></p>
             </div>
-            <div id="onboard-message" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2.5 text-[11px] font-bold text-rose-800 leading-relaxed"></div>
+            <div id="onboard-message" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2.5 text-[14px] font-bold text-rose-800 leading-relaxed"></div>
 
             <div class="md-seg-group" role="tablist">
                 <button type="button" id="tab-onboard-manager" onclick="setOnboardingRole('manager')" class="md-seg press-effect md-seg-selected">
@@ -686,7 +725,7 @@
                         <label for="onboard-store-code" class="block text-xs font-extrabold text-slate-700 mb-1">매장코드 (직원 합류용) <span class="text-rose-500">*</span></label>
                         <div class="flex items-center gap-1.5">
                             <input id="onboard-store-code" type="text" autocapitalize="characters" class="flex-1 min-w-0 h-11 px-3.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 focus:border-blue-500 text-xs font-mono font-extrabold uppercase tracking-wider text-slate-900 focus:outline-none">
-                            <button type="button" onclick="regenerateStoreCodeInput('onboard-store-code')" class="h-11 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold shrink-0 press-effect">새 코드</button>
+                            <button type="button" onclick="regenerateStoreCodeInput('onboard-store-code')" class="auth-code-btn bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold shrink-0 inline-flex items-center gap-1 press-effect md-keep-shape"><span class="msr msr-20" aria-hidden="true">refresh</span>새 코드</button>
                         </div>
                     </div>
                 </div>
@@ -695,10 +734,10 @@
                     <input id="onboard-join-code" type="text" autocapitalize="characters" placeholder="예: K7Q2-M9XA" class="w-full h-11 px-3.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 focus:border-blue-500 text-xs font-mono font-extrabold uppercase tracking-wider text-slate-900 focus:outline-none">
                 </div>
                 <div class="flex items-center gap-2 pt-1">
-                    <button type="button" onclick="handleLogout()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold press-effect">
+                    <button type="button" onclick="handleLogout()" class="auth-submit px-5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold press-effect md-keep-shape">
                         로그아웃
                     </button>
-                    <button id="btn-onboard-submit" type="button" onclick="handleOnboardingSubmit()" class="flex-1 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-md press-effect disabled:opacity-60">
+                    <button id="btn-onboard-submit" type="button" onclick="handleOnboardingSubmit()" class="auth-submit flex-1 bg-blue-600 hover:bg-blue-700 text-white font-extrabold shadow-md press-effect md-keep-shape disabled:opacity-60">
                         매장 만들기
                     </button>
                 </div>
@@ -956,6 +995,18 @@
                 <div id="rcv-progress-chips" class="flex flex-wrap gap-1.5"></div>
                 <p id="rcv-scan-hint" class="text-[13px] font-bold text-blue-900">바코드를 찍을 때마다 1개씩 바로 더해지고 저장돼요.</p>
             </section>
+
+            <div id="rcv-slip-bar" class="hidden flex-col gap-1.5">
+                <div class="flex items-stretch gap-2">
+                    <button id="btn-rcv-slips" type="button" onclick="openRcvSlips()" class="flex-1 min-w-0 h-12 px-3 rounded-2xl border border-slate-300 border-solid bg-white text-slate-900 text-[15px] font-extrabold inline-flex items-center justify-center gap-1.5 press-effect md-keep-shape">
+                        <span class="msr msr-20" aria-hidden="true">receipt_long</span><span class="truncate">찍은 전표 <span id="rcv-slip-bar-count">0장</span></span>
+                    </button>
+                    <button id="btn-rcv-slip-add" type="button" onclick="rcvOpenAppendCapture()" class="flex-1 min-w-0 h-12 px-3 rounded-2xl bg-blue-700 text-white text-[15px] font-extrabold inline-flex items-center justify-center gap-1.5 press-effect md-keep-shape">
+                        <span class="msr msr-20" aria-hidden="true">add_a_photo</span><span class="truncate">전표 추가 촬영</span>
+                    </button>
+                </div>
+                <p id="rcv-slip-saving" class="hidden text-[13px] font-bold text-blue-800 px-1"></p>
+            </div>
 
             <div class="flex items-center gap-2">
                 <div class="flex-1 min-w-0 relative">
@@ -1441,8 +1492,8 @@
         <div class="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col max-h-[94vh]">
             <div class="px-5 pt-5 pb-3 flex items-center justify-between gap-2 border-b border-slate-100">
                 <div class="min-w-0">
-                    <h3 class="text-base font-extrabold text-slate-900">매입전표 인식</h3>
-                    <p class="text-[13px] font-semibold text-slate-600 mt-0.5">전표가 여러 장이면 한 장씩 이어서 찍으세요. 모두 합쳐 검수 하나로 만들어요.</p>
+                    <h3 id="rcv-cap-h" class="text-base font-extrabold text-slate-900">매입전표 인식</h3>
+                    <p id="rcv-cap-sub" class="text-[13px] font-semibold text-slate-600 mt-0.5">전표가 여러 장이면 한 장씩 이어서 찍으세요. 모두 합쳐 검수 하나로 만들어요.</p>
                 </div>
                 <button type="button" onclick="closeReceivingCapture()" class="w-10 h-10 -mr-1 rounded-full text-slate-600 flex items-center justify-center press-effect shrink-0" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
             </div>
@@ -1475,7 +1526,7 @@
             </div>
 
             <div class="px-5 pt-3 pb-5 border-t border-slate-100 flex flex-col gap-2.5 bg-white rounded-b-3xl">
-                <div class="flex items-center gap-2">
+                <div id="rcv-title-row" class="flex items-center gap-2">
                     <label for="rcv-title" class="text-[11px] font-bold text-slate-600 shrink-0">검수 이름</label>
                     <input id="rcv-title" type="text" maxlength="40" class="flex-1 min-w-0 h-10 px-3 rounded-xl border border-slate-300 text-sm font-bold text-slate-900">
                 </div>
@@ -1489,6 +1540,46 @@
         </div>
     </div>
 
+
+    <!-- 입고 검수: 찍은 전표 사진 -->
+    <div id="modal-rcv-slips" onclick="if(event.target === this) closeModal('modal-rcv-slips')" class="hidden fixed inset-0 z-[88] bg-slate-900/65 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="rcv-slips-title">
+        <div class="bg-white w-full max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col max-h-[92vh]">
+            <div class="px-5 pt-5 pb-3 flex items-center justify-between gap-2 border-b border-slate-100">
+                <div class="min-w-0">
+                    <h3 id="rcv-slips-title" class="text-lg font-extrabold text-slate-900">찍은 전표</h3>
+                    <p id="rcv-slips-sub" class="text-[13px] font-semibold text-slate-600 mt-0.5 truncate"></p>
+                </div>
+                <button type="button" onclick="closeModal('modal-rcv-slips')" class="w-11 h-11 -mr-1 rounded-full text-slate-600 flex items-center justify-center press-effect shrink-0" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
+            </div>
+            <div id="rcv-slips-list" class="flex-1 overflow-y-auto px-5 py-4"></div>
+            <div class="px-5 pt-3 border-t border-slate-100 flex items-center gap-2" style="padding-bottom: max(20px, env(safe-area-inset-bottom));">
+                <button id="btn-rcv-slips-add" type="button" onclick="rcvOpenAppendCapture()" class="flex-1 h-14 rounded-2xl bg-blue-700 text-white text-base font-extrabold inline-flex items-center justify-center gap-2 press-effect md-keep-shape">
+                    <span class="msr msr-24" aria-hidden="true">add_a_photo</span>전표 추가 촬영
+                </button>
+                <button type="button" onclick="closeModal('modal-rcv-slips')" class="h-14 px-6 rounded-2xl border border-slate-300 border-solid text-slate-800 text-base font-extrabold press-effect md-keep-shape">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-rcv-slip-viewer" class="hidden fixed inset-0 z-[118] bg-black flex flex-col" role="dialog" aria-modal="true" aria-label="전표 사진 크게 보기" style="padding-bottom: env(safe-area-inset-bottom);">
+        <div class="flex items-center gap-2 px-3 pb-2 text-white" style="padding-top: max(10px, env(safe-area-inset-top));">
+            <p id="rcv-slip-viewer-label" class="flex-1 min-w-0 text-[15px] font-extrabold truncate"></p>
+            <button id="btn-rcv-slip-zoom" type="button" onclick="rcvSlipZoomToggle()" class="h-11 px-3 rounded-xl bg-white/15 text-white text-[14px] font-extrabold inline-flex items-center gap-1 shrink-0 press-effect md-keep-shape"><span id="rcv-slip-zoom-ic" class="msr msr-20" aria-hidden="true">zoom_in</span><span id="rcv-slip-zoom-tx">크게</span></button>
+            <button type="button" onclick="rcvSlipViewerClose()" class="w-11 h-11 rounded-full bg-white/15 text-white flex items-center justify-center shrink-0 press-effect" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
+        </div>
+        <div id="rcv-slip-viewer-scroll" class="relative flex-1 min-h-0 overflow-auto overscroll-contain">
+            <img id="rcv-slip-viewer-img" alt="전표 사진" class="hidden">
+            <p id="rcv-slip-viewer-msg" class="hidden absolute inset-0 flex items-center justify-center px-8 text-center text-white/85 text-[15px] font-bold"></p>
+        </div>
+        <div class="flex items-center gap-2 px-3 pt-2 pb-3 text-white">
+            <button id="btn-rcv-slip-prev" type="button" onclick="rcvSlipStep(-1)" class="h-12 px-4 rounded-xl bg-white/15 text-white text-[15px] font-extrabold inline-flex items-center gap-1 press-effect md-keep-shape disabled:opacity-30"><span class="msr msr-22" aria-hidden="true">chevron_left</span>이전</button>
+            <span id="rcv-slip-viewer-pos" class="flex-1 text-center text-[15px] font-extrabold tabular-nums"></span>
+            <button id="btn-rcv-slip-next" type="button" onclick="rcvSlipStep(1)" class="h-12 px-4 rounded-xl bg-white/15 text-white text-[15px] font-extrabold inline-flex items-center gap-1 press-effect md-keep-shape disabled:opacity-30">다음<span class="msr msr-22" aria-hidden="true">chevron_right</span></button>
+        </div>
+        <div id="rcv-slip-viewer-tools" class="hidden justify-center pb-3">
+            <button id="btn-rcv-slip-del" type="button" onclick="rcvSlipDelete()" class="h-11 px-4 rounded-xl text-rose-300 text-[15px] font-extrabold inline-flex items-center gap-1 press-effect md-keep-shape"><span class="msr msr-18" aria-hidden="true">delete</span>이 사진 지우기</button>
+        </div>
+    </div>
 
     <!-- 재고조사: 스캔한 상품 페이지 (스캔하면 전체 화면으로 열림) -->
     <div id="modal-scan-unsaved" onclick="if(event.target === this) closeModal('modal-scan-unsaved')" class="hidden fixed inset-0 z-[130] bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="scan-unsaved-title">
@@ -1610,6 +1701,7 @@
                     <div class="min-w-0 flex-1 flex flex-col items-start gap-1.5 pt-0.5">
                         <span id="rcv-page-code" class="inline-block px-2.5 py-1 rounded-lg bg-blue-100 text-blue-700 text-sm font-mono font-bold break-all"></span>
                         <span id="rcv-page-where" class="hidden"></span>
+                        <button id="btn-rcv-page-slip" type="button" onclick="rcvOpenSlipAtN(Number(this.dataset.n))" class="hidden h-11 px-3.5 rounded-xl border border-slate-300 border-solid bg-white text-slate-800 text-[15px] font-extrabold items-center gap-1 press-effect md-keep-shape"><span class="msr msr-18" aria-hidden="true">image</span>전표 사진 보기</button>
                         <span id="rcv-page-status" class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-[13px] font-extrabold">검수 중</span>
                         <p id="rcv-page-photo-hint" class="text-[13px] font-semibold text-slate-600">사진을 누르면 크게 보여요</p>
                     </div>
@@ -2171,9 +2263,10 @@
                             <input id="input-manage-item-name" type="text" oninput="validateManageNewItemDuplicate()" placeholder="제품명 (선택 · 나중에 넣어도 돼요)" class="w-full h-12 px-3.5 rounded-xl bg-white border border-slate-300 text-base font-bold">
                             <div class="flex items-center gap-2">
                                 <div class="relative flex-1 min-w-0">
-                                    <input id="input-manage-item-price" type="number" inputmode="numeric" min="0" step="10" placeholder="판매가 (선택)" class="w-full h-12 pl-3.5 pr-8 rounded-xl bg-white border border-slate-300 text-base font-extrabold text-slate-900">
+                                    <input id="input-manage-item-price" type="number" inputmode="numeric" min="0" step="10" oninput="manageNewFormSync()" placeholder="판매가 (선택)" class="w-full h-12 pl-3.5 pr-8 rounded-xl bg-white border border-slate-300 text-base font-extrabold text-slate-900">
                                     <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[13px] font-extrabold text-slate-400">원</span>
                                 </div>
+                                <button id="btn-clear-manage-new-item" type="button" onclick="clearManageNewItemForm()" class="hidden h-12 px-3.5 rounded-xl border border-rose-200 border-solid bg-white text-rose-600 text-[15px] font-extrabold shrink-0 items-center gap-1 press-effect md-keep-shape" aria-label="입력한 내용 삭제"><span class="msr msr-20" aria-hidden="true">delete</span>삭제</button>
                                 <button id="btn-add-manage-single-item" type="button" onclick="addSingleItemToCategoryModal()" class="h-12 px-5 rounded-xl bg-blue-600 text-white text-[15px] font-extrabold shrink-0 press-effect md-keep-shape">추가</button>
                             </div>
                             <p id="manage-item-master-hint" class="hidden"></p>
@@ -2480,7 +2573,7 @@
                         + 새 품목 등록
                     </button>
                 </div>
-                <button id="btn-barcode-unreg-pack" type="button" onclick="auditOpenPackLink(document.getElementById('barcode-unreg-code').textContent.trim())" class="hidden h-12 rounded-2xl bg-slate-900 text-white text-[15px] font-extrabold inline-flex items-center justify-center gap-1.5 press-effect md-keep-shape"><span class="msr msr-20" aria-hidden="true">package_2</span>박스(묶음) 바코드예요 — 낱개 상품과 연결</button>
+                <button id="btn-barcode-unreg-pack" type="button" onclick="unregPackLinkClick()" class="hidden h-12 rounded-2xl bg-slate-900 text-white text-[15px] font-extrabold inline-flex items-center justify-center gap-1.5 press-effect md-keep-shape"><span class="msr msr-20" aria-hidden="true">package_2</span>박스(묶음) 바코드예요 — 낱개 상품과 연결</button>
                 <div class="flex flex-col gap-1.5 bg-white rounded-xl border border-amber-200 p-2.5">
                     <div class="flex items-center justify-between">
                         <span class="text-[11px] font-extrabold text-slate-800">📷 생성된 초고해상도 바코드 사진</span>
@@ -3381,12 +3474,38 @@
             const isManager = state.signupRole === 'manager';
             const ACTIVE = 'md-seg press-effect md-seg-selected';
             const IDLE = 'md-seg press-effect';
-            document.getElementById('tab-signup-manager').className = isManager ? ACTIVE : IDLE;
-            document.getElementById('tab-signup-staff').className = isManager ? IDLE : ACTIVE;
+            document.getElementById('tab-signup-manager').classList.toggle('md-seg-selected', isManager);
+            document.getElementById('tab-signup-staff').classList.toggle('md-seg-selected', !isManager);
             document.getElementById('signup-manager-store-fields').classList.toggle('hidden', !isManager);
             document.getElementById('signup-staff-store-fields').classList.toggle('hidden', isManager);
             const submitBtn = document.getElementById('btn-signup-submit');
             if (submitBtn && !submitBtn.disabled) submitBtn.textContent = isManager ? '가입하고 매장 만들기' : '가입하고 매장 합류하기';
+            document.getElementById('tab-signup-manager').setAttribute('aria-selected', isManager ? 'true' : 'false');
+            document.getElementById('tab-signup-staff').setAttribute('aria-selected', isManager ? 'false' : 'true');
+            const desc = document.getElementById('signup-role-desc');
+            if (desc) desc.textContent = isManager
+                ? '점주님은 매장을 새로 만들고, 직원에게 매장코드를 알려 주세요.'
+                : '직원분은 점주님께 받은 매장코드로 매장에 들어가요.';
+        }
+
+        function signupPwShow(on) {
+            ['signup-password', 'signup-password-confirm'].forEach(id => { const el = document.getElementById(id); if (el) el.type = on ? 'text' : 'password'; });
+        }
+        function signupPwCheck() {
+            const a = document.getElementById('signup-password').value, b = document.getElementById('signup-password-confirm').value;
+            const msg = document.getElementById('signup-pw-msg');
+            if (!msg) return;
+            if (!b) { msg.classList.add('hidden'); return; }
+            const ok = a === b && a.length >= 6;
+            msg.classList.remove('hidden');
+            msg.style.color = ok ? '#047857' : '#be123c';
+            msg.textContent = a !== b ? '⚠️ 비밀번호가 서로 달라요.' : a.length < 6 ? '⚠️ 비밀번호는 6자 이상이어야 해요.' : '✓ 비밀번호가 같아요.';
+        }
+        function signupGoLogin() {
+            const em = document.getElementById('signup-email').value.trim();
+            closeModal('modal-signup');
+            const le = document.getElementById('login-email');
+            if (le) { if (em && !le.value.trim()) le.value = em; setTimeout(() => le.focus(), 50); }
         }
 
         function regenerateStoreCodeInput(inputId) {
@@ -3409,6 +3528,10 @@
             const loginEmail = document.getElementById('login-email');
             if (loginEmail && loginEmail.value.trim()) document.getElementById('signup-email').value = loginEmail.value.trim();
             document.getElementById('signup-store-code').value = generateStoreCode();
+            const pwShow = document.getElementById('signup-pw-show');
+            if (pwShow) pwShow.checked = false;
+            signupPwShow(false);
+            signupPwCheck();
             setSignupRole('manager');
             openModal('modal-signup');
             setTimeout(() => {
@@ -4473,8 +4596,10 @@
             if (!warningEl) return;
             if (!code) {
                 warningEl.classList.add('hidden');
+                manageNewFormSync();
                 return;
             }
+            manageNewFormSync();
             const dup = state.editingCategoryItems.find(i => normalizeBarcodeString(i.code) === code);
             if (dup) {
                 const displayDupName = isPlaceholderItemName(dup.name) ? `미입력 상품 (${dup.code})` : dup.name;
@@ -4500,6 +4625,25 @@
             } else {
                 box.innerHTML = `<span class="msr msr-18" aria-hidden="true">add_a_photo</span><span class="text-[8px] font-extrabold leading-none mt-0.5">필수</span>`;
             }
+            manageNewFormSync();
+        }
+        // 직접 입력 칸에 무엇이든 들어 있으면 [삭제] 버튼을 보여 줌
+        function manageNewFormSync() {
+            const btn = document.getElementById('btn-clear-manage-new-item');
+            if (!btn) return;
+            const v = id => String((document.getElementById(id) || {}).value || '').trim();
+            const any = Boolean(v('input-manage-item-code') || v('input-manage-item-name') || v('input-manage-item-price') || state.manageNewItemPhoto);
+            btn.classList.toggle('hidden', !any);
+            btn.classList.toggle('inline-flex', any);
+        }
+        function clearManageNewItemForm() {
+            ['input-manage-item-code', 'input-manage-item-name', 'input-manage-item-price'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            state.manageNewItemPhoto = '';
+            const hint = document.getElementById('manage-item-master-hint');
+            if (hint) { hint.className = 'hidden'; hint.textContent = ''; }
+            onManageNewItemCodeInput();
+            renderManageNewItemPhotoBox();
+            showToast('입력한 내용을 지웠어요.', 'success');
         }
 
         function addSingleItemToCategoryModal() {
@@ -4682,6 +4826,8 @@
                             </div>
                         </div>
 
+                        <div id="manage-box-sec-${escapedCode}" data-manage-box class="rounded-xl border border-amber-200 border-solid p-2.5 flex flex-col gap-2">${manageBoxSectionHtml(item.code)}</div>
+
                         <div class="flex items-center gap-2">
                             <button type="button" onclick="deleteSingleManageDetailItem('${escapedCode}')" class="h-12 px-4 rounded-xl border border-rose-200 border-solid bg-white text-rose-600 text-[15px] font-extrabold press-effect md-keep-shape">
                                 삭제
@@ -4713,6 +4859,150 @@
                     </div>
                 `;
             }).join('');
+        }
+
+        // ---------- 품목 관리: 박스(묶음) 바코드 ----------
+        // [바코드 스캔] 결과: 박스(묶음) 바코드 버튼을 보여 주고, 이미 연결된 박스면 알려 줌
+        function manageScanPackUi(code) {
+            const box = normalizeBarcodeString(code);
+            const act = document.getElementById('btn-barcode-unreg-action');
+            if (act) act.classList.remove('hidden');
+            auditPackUiReset(true);
+            const btn = document.getElementById('btn-barcode-unreg-pack');
+            if (btn) btn.innerHTML = '<span class="msr msr-20" aria-hidden="true">package_2</span>박스(묶음) 바코드예요 — 낱개 상품과 연결';
+            const known = p => {
+                if (!p || document.getElementById('barcode-unreg-code').textContent.trim() !== box || state.barcodeScannerMode !== 'manage-new') return;
+                const unitItem = (state.editingCategoryItems || []).find(i => i.code === p.unit);
+                const unitName = p.name || (unitItem && !isPlaceholderItemName(unitItem.name) ? unitItem.name : '') || p.unit;
+                const t = document.getElementById('barcode-unreg-title');
+                if (t) t.textContent = `📦 이미 연결된 박스 바코드예요 — ${unitName} ${p.qty}개입${p.common ? ' (공용 DB)' : ''}`;
+                if (act) act.classList.add('hidden');   // 박스 번호는 품목으로 넣지 않음
+                if (btn) btn.innerHTML = '<span class="msr msr-20" aria-hidden="true">package_2</span>박스 연결 바꾸기';
+                const codeInput = document.getElementById('input-manage-item-code');
+                if (codeInput && normalizeBarcodeString(codeInput.value) === box) { codeInput.value = ''; onManageNewItemCodeInput(); }
+            };
+            const local = typeof rcvPackFor === 'function' ? rcvPackFor(box) : null;
+            if (local) known(local);
+            else if (typeof rcvFetchCommonPack === 'function') rcvFetchCommonPack(box).then(known).catch(() => {});
+        }
+        function unregPackLinkClick() {
+            const code = document.getElementById('barcode-unreg-code').textContent.trim();
+            if (state.barcodeScannerMode === 'manage-new') manageOpenPackLink(code);
+            else auditOpenPackLink(code);
+        }
+        function manageOpenPackLink(code, unit) {
+            const box = normalizeBarcodeString(code);
+            if (!PRODUCT_CODE_RE.test(box)) return;
+            if (state.barcodeScanTimer) { clearInterval(state.barcodeScanTimer); state.barcodeScanTimer = null; }
+            const st = document.getElementById('barcode-status-text');
+            if (st) st.textContent = '📦 박스 바코드 연결 중…';
+            const cur = rcvPackFor(box);
+            rcvPackUi.ctx = 'manage';
+            rcvPackUi.box = box;
+            rcvPackUi.apply = false;
+            rcvPackUi.undo = null;
+            const pick = unit || (cur && cur.unit) || '';
+            const pickItem = pick ? (state.editingCategoryItems || []).find(i => i.code === pick) : null;
+            rcvPackUi.sel = pick ? { code: pick, name: (cur && cur.unit === pick && cur.name) || (pickItem && !isPlaceholderItemName(pickItem.name) ? pickItem.name : '') } : null;
+            document.getElementById('pack-box-code').textContent = box;
+            document.getElementById('pack-qty').value = cur ? cur.qty : '';
+            document.getElementById('pack-search').value = '';
+            document.getElementById('btn-pack-unlink').classList.toggle('hidden', !cur || Boolean(cur.common));
+            document.getElementById('pack-title').textContent = cur ? '박스 바코드 연결 바꾸기' : '박스 바코드 연결';
+            rcvPackRender();
+            openModal('modal-pack-link');
+        }
+        // 연결을 만들거나 지운 뒤: 스캔 창을 닫고, 직접 입력 칸에 들어간 박스 번호는 비우고, 품목 목록을 새로 그림
+        function manageAfterPackChange(box, unit) {
+            const codeInput = document.getElementById('input-manage-item-code');
+            if (codeInput && normalizeBarcodeString(codeInput.value) === box) { codeInput.value = ''; onManageNewItemCodeInput(); }
+            if (state.barcodeScannerMode === 'manage-new' && !document.getElementById('modal-barcode-scanner').classList.contains('hidden')) closeBarcodeScannerModal();
+            if (unit && (state.editingCategoryItems || []).some(i => i.code === unit)) state.expandedManageItemCode = unit;
+            manageBoxCommon.clear();
+            renderManageCategoryItemsList();
+        }
+        // 공용 DB에서 이 낱개 상품에 연결된 박스: code → { list:[{box,qty}], at }
+        const manageBoxCommon = new Map();
+        function manageLoadCommonBoxes(code) {
+            if (manageBoxCommon.has(code) || typeof productMasterReady === 'function' && !productMasterReady() || !cloudFns || !cloudDb) return;
+            manageBoxCommon.set(code, { list: [], at: Date.now(), loading: true });
+            cloudFns.getDocs(cloudFns.query(cloudFns.collection(cloudDb, 'productPacks'), cloudFns.where('unit', '==', code), cloudFns.limit(20)))
+                .then(snap => {
+                    const list = snap.docs.map(d => ({ box: d.id, qty: Math.floor(Number(d.data().qty) || 0) })).filter(x => x.qty > 0);
+                    manageBoxCommon.set(code, { list, at: Date.now() });
+                    if (list.length) manageRenderBoxSection(code);
+                })
+                .catch(() => manageBoxCommon.set(code, { list: [], at: Date.now() }));
+        }
+        function manageRenderBoxSection(code) {
+            const el = document.getElementById(`manage-box-sec-${code}`);
+            if (el) el.innerHTML = manageBoxSectionHtml(code);
+        }
+        function manageBoxSectionHtml(code) {
+            manageLoadCommonBoxes(code);
+            const mine = rcvPackLinksForUnit(code);
+            const common = ((manageBoxCommon.get(code) || {}).list || []).filter(c => !mine.some(m => m.box === c.box));
+            const c = escapeHtml(code);
+            const row = (b, own) => `<div data-box-row="${escapeHtml(b.box)}" class="flex items-center gap-2 rounded-lg bg-amber-50 px-2.5 py-1.5">
+                    <span class="msr msr-18 text-amber-700" aria-hidden="true">package_2</span>
+                    <span class="min-w-0 flex-1"><span class="block text-[14px] font-mono font-extrabold text-slate-900 break-all">${escapeHtml(b.box)}</span><span class="block text-[12px] font-bold text-amber-800">1박스 ${b.qty}개${own ? '' : ' · 공용 DB'}</span></span>
+                    ${own ? `<button type="button" onclick="manageBoxUnlink('${c}', '${escapeHtml(b.box)}')" class="h-10 px-3 rounded-xl border border-rose-200 border-solid bg-white text-rose-600 text-[13px] font-extrabold shrink-0 press-effect md-keep-shape">해제</button>` : ''}
+                </div>`;
+            return `<div class="flex items-center justify-between gap-2">
+                    <span class="text-[13px] font-extrabold text-slate-800">박스 바코드</span>
+                    <span class="text-[12px] font-bold text-slate-500">박스를 찍으면 개수만큼 한 번에 세요</span>
+                </div>
+                ${mine.map(b => row(b, true)).join('')}${common.map(b => row(b, false)).join('')}
+                <input id="manage-box-code-${c}" type="text" inputmode="numeric" maxlength="32" placeholder="박스 바코드 번호 입력" class="w-full h-12 px-3 rounded-xl bg-white border border-slate-300 text-base font-mono font-bold text-slate-900">
+                <div class="flex items-center gap-2">
+                    <div class="relative flex-1 min-w-0">
+                        <input id="manage-box-qty-${c}" type="number" inputmode="numeric" min="1" max="999" placeholder="1박스 개수" class="w-full h-12 pl-3 pr-8 rounded-xl bg-white border border-slate-300 text-base font-extrabold text-slate-900">
+                        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[13px] font-extrabold text-slate-400">개</span>
+                    </div>
+                    <button type="button" id="btn-manage-box-link-${c}" onclick="manageBoxLink('${c}')" class="h-12 px-4 rounded-xl bg-slate-900 text-white text-[15px] font-extrabold shrink-0 inline-flex items-center gap-1 press-effect md-keep-shape"><span class="msr msr-20" aria-hidden="true">link</span>박스 연결</button>
+                </div>`;
+        }
+        async function manageBoxLink(code) {
+            const item = (state.editingCategoryItems || []).find(i => i.code === code);
+            if (!item) return;
+            const boxEl = document.getElementById(`manage-box-code-${code}`), qtyEl = document.getElementById(`manage-box-qty-${code}`);
+            const box = normalizeBarcodeString(boxEl ? boxEl.value : '');
+            const qty = parseInt(qtyEl ? qtyEl.value : '', 10);
+            if (!PRODUCT_CODE_RE.test(box)) { showToast('박스 바코드 번호를 입력해 주세요. (숫자·영문 4~32자)', 'error'); if (boxEl) boxEl.focus(); return; }
+            if (box === code) { showToast('박스 바코드가 이 상품 바코드와 같습니다.', 'error'); return; }
+            if (!(qty >= 1 && qty <= 999)) { showToast('1박스에 몇 개 들었는지 입력해 주세요. (1~999)', 'error'); if (qtyEl) qtyEl.focus(); return; }
+            const asItem = (state.editingCategoryItems || []).some(i => i.code === box) || (state.categories || []).some(cat => (cat.items || []).some(i => i && i.code === box));
+            if (asItem) { showToast('이 번호는 낱개 상품으로 등록돼 있어요. 박스에 붙은 바코드를 넣어 주세요.', 'error'); return; }
+            const cur = rcvPacks()[box];
+            if (cur && normalizeBarcodeString(cur.unit) !== code) {
+                if (!await appConfirm(`이 박스 바코드는 이미 "${cur.name || cur.unit}"에 연결돼 있어요. 이 상품으로 바꿀까요?`)) return;
+            }
+            const btn = document.getElementById(`btn-manage-box-link-${code}`);
+            if (btn) btn.disabled = true;
+            const name = isPlaceholderItemName(String(item.name || '').trim()) ? '' : String(item.name || '').trim();
+            try {
+                const entry = { unit: code, qty, name: name.slice(0, 60), byName: rcvMyName(), at: Date.now() };
+                await cloudFns.updateDoc(storeRef(), { [`packs.${box}`]: entry });
+                if (cloud.store) cloud.store.packs = { ...rcvPacks(), [box]: entry };
+                rcvShareCommonPack(box, entry);
+            } catch (err) {
+                if (btn) btn.disabled = false;
+                reportCloudSyncError(err, '박스 바코드 연결');
+                return;
+            }
+            showToast(`연결했습니다: 박스 1개 = ${name || code} ${qty}개`, 'success');
+            manageBoxCommon.delete(code);
+            manageRenderBoxSection(code);
+        }
+        async function manageBoxUnlink(code, box) {
+            if (!await appConfirm(`박스 바코드 ${box} 연결을 지울까요?`)) return;
+            try {
+                await cloudFns.updateDoc(storeRef(), { [`packs.${box}`]: cloudFns.deleteField() });
+            } catch (err) { reportCloudSyncError(err, '박스 바코드 연결'); return; }
+            if (cloud.store && cloud.store.packs) { const n = { ...cloud.store.packs }; delete n[box]; cloud.store.packs = n; }
+            showToast('박스 바코드 연결을 지웠습니다.', 'success');
+            manageBoxCommon.delete(code);
+            manageRenderBoxSection(code);
         }
 
         function toggleManageItemDetailDropdown(code) {
@@ -6923,6 +7213,8 @@
         }
 
         function closeBarcodeScannerModal() {
+            const unregAct = document.getElementById('btn-barcode-unreg-action');
+            if (unregAct) unregAct.classList.remove('hidden');
             barcodeSuffixHide();
             if (typeof unknownPageClose === 'function') unknownPageClose();
             setBarcodeAutoIgnore(null);
@@ -8578,7 +8870,7 @@
                 const unregActionBtn = document.getElementById('btn-barcode-unreg-action');
                 const unregThumb = document.getElementById('barcode-unreg-thumb');
                 if (unregTitle) unregTitle.textContent = '신규 품목 바코드가 인식되었습니다';
-                auditPackUiReset(false);
+                manageScanPackUi(cleanCode);
                 if (unregActionBtn) unregActionBtn.textContent = '적용 및 정면 촬영 →';
                 if (unregThumb) unregThumb.src = state.lastCapturedBarcodeDataUrl || '';
                 runMasterAutofill('manage').then(p => {
@@ -9196,7 +9488,7 @@
         }
         function auditPackUiReset(showBtn) {
             const b = document.getElementById('btn-barcode-unreg-pack');
-            if (b) b.classList.toggle('hidden', !(showBtn && state.barcodeScannerMode === 'workspace'));
+            if (b) b.classList.toggle('hidden', !(showBtn && (state.barcodeScannerMode === 'workspace' || state.barcodeScannerMode === 'manage-new')));
         }
         // 스캔한 바코드가 재고조사에도, 매장 박스 연결에도 없으면 공용 DB에서 찾아 바로 적용
         async function auditTryCommonPack(code, fromScan) {
@@ -11936,7 +12228,7 @@
             lastScan: { code: '', at: 0 },
             deletingId: null
         };
-        const rcvCap = { pages: [], seq: 0, running: false, names: new Map(), engineState: 'idle' };
+        const rcvCap = { pages: [], seq: 0, running: false, names: new Map(), engineState: 'idle', appendTo: null, pageOffset: 0 };
 
         function rcvIsManager() { return Boolean(state.currentUser && state.currentUser.role === 'manager'); }
         function rcvEditable() { return Boolean(rcv.current && rcv.current.status === 'open'); }
@@ -11967,6 +12259,9 @@
         }
 
         function unsubReceivingDetail() {
+            rcvSlipsUnsub();
+            closeModal('modal-rcv-slips');
+            closeModal('modal-rcv-slip-viewer');
             ['rcvDoc', 'rcvItems'].forEach(k => {
                 if (cloud.unsub[k]) { try { cloud.unsub[k](); } catch (_) {} delete cloud.unsub[k]; }
             });
@@ -12128,6 +12423,8 @@
             document.getElementById('rcv-bottom-open').classList.toggle('hidden', !editable);
             document.getElementById('rcv-bottom-done').classList.toggle('hidden', editable || !r);
             document.getElementById('btn-rcv-add-extra').classList.toggle('hidden', !editable);
+            rcvSlipBarRender();
+            rcvSlipsRender();
 
             const s = rcvSummary(rcv.items);
             document.getElementById('rcv-progress-done').textContent = s.checked;
@@ -12257,6 +12554,7 @@
             el.className = named ? 'rounded-xl bg-slate-50 border border-slate-200 px-3 py-2' : 'rounded-xl bg-amber-50 border-2 border-amber-300 px-3 py-2.5';
             el.innerHTML = `<p class="text-[13px] font-extrabold ${named ? 'text-slate-600' : 'text-amber-800'} flex items-center gap-1"><span class="msr msr-16" aria-hidden="true">receipt_long</span>전표 위치</p>`
                 + refs.map(r => `<p class="${named ? 'text-[15px]' : 'text-base'} font-extrabold text-slate-900 break-words">${escapeHtml(r)}</p>`).join('')
+                + (rcvRefPageNo(refs) ? `<button type="button" data-rcv-where-slip onclick="rcvOpenSlipAtN(${rcvRefPageNo(refs)})" class="mt-1.5 h-11 px-3.5 rounded-xl border border-slate-300 border-solid bg-white text-slate-800 text-[15px] font-extrabold inline-flex items-center gap-1 press-effect md-keep-shape"><span class="msr msr-18" aria-hidden="true">image</span>${rcvRefPageNo(refs)}장 전표 사진 보기</button>` : '')
                 + (named ? '' : '<p class="text-[13px] font-bold text-amber-800 mt-0.5">종이 전표의 이 줄에서 상품명을 확인하고 아래에 적어 주세요.</p>');
         }
 
@@ -13245,6 +13543,10 @@
             try {
                 const snap = await F.getDocs(storeColRef('receivings', id, 'items'));
                 const refs = snap.docs.map(d => d.ref);
+                try {
+                    const ss = await F.getDocs(storeColRef('receivings', id, 'slips'));
+                    ss.docs.forEach(d => refs.push(d.ref));
+                } catch (e) { console.warn('[입고] 전표 사진 목록', e); }
                 rcv.deletingId = id;
                 for (let i = 0; i < refs.length; i += 450) {
                     const b = F.writeBatch(cloudDb);
@@ -13769,6 +14071,10 @@
         // ==========================================
         function openReceivingCapture() {
             if (!cloudSessionReady()) { showToast('클라우드에 연결된 뒤 다시 시도해 주세요.', 'error'); return; }
+            if (rcvCap.appendTo) resetReceivingCapture();
+            rcvCap.appendTo = null;
+            rcvCap.pageOffset = 0;
+            rcvCapModeUi();
             const title = document.getElementById('rcv-title');
             if (!rcvCap.pages.length || !title.value.trim()) title.value = rcvDefaultTitle();
             openModal('modal-receiving-capture');
@@ -13787,6 +14093,8 @@
             rcvCap.pages.forEach(p => { if (p.thumb) { try { URL.revokeObjectURL(p.thumb); } catch (_) {} } });
             rcvCap.pages = [];
             rcvCap.running = false;
+            rcvCap.appendTo = null;
+            rcvCap.pageOffset = 0;
         }
 
         function ensureSlipEngine() {
@@ -13942,7 +14250,7 @@
             let order = 0;
             const lineNoMap = typeof rcvLineNumbers === 'function' ? rcvLineNumbers() : new Map();
             rcvCap.pages.filter(p => p.status === 'done' && !p.dupOf).forEach((p, pi) => {
-                const pageNo = rcvCap.pages.indexOf(p) + 1;
+                const pageNo = rcvCap.pages.indexOf(p) + 1 + (rcvCap.pageOffset || 0);
                 const lineNos = lineNoMap.get(p.id) || [];
                 const slipInfo = `${p.meta.slipNo ? '전표 ' + p.meta.slipNo : ''}${p.meta.page ? ' ' + p.meta.page : ''}`.trim();
                 p.rows.forEach((r, ri) => {
@@ -13969,7 +14277,7 @@
             const lineNoMap = rcvLineNumbers();
             wrap.innerHTML = rcvCap.pages.map((p, idx) => {
                 const lineNos = lineNoMap.get(p.id) || [];
-                const head = `${idx + 1}장${p.manual ? ' · 직접 입력' : ''}${p.meta.slipNo ? ` · 전표 ${escapeHtml(p.meta.slipNo)}` : ''}${p.meta.page ? ` · ${escapeHtml(p.meta.page)}쪽` : ''}`;
+                const head = `${idx + 1 + (rcvCap.pageOffset || 0)}장${p.manual ? ' · 직접 입력' : ''}${p.meta.slipNo ? ` · 전표 ${escapeHtml(p.meta.slipNo)}` : ''}${p.meta.page ? ` · ${escapeHtml(p.meta.page)}쪽` : ''}`;
                 let status = '';
                 if (p.status === 'queued') status = '<p class="text-[11px] font-bold text-slate-500">순서를 기다리는 중…</p>';
                 else if (p.status === 'reading') status = `<div class="flex items-center gap-2"><div class="flex-1 h-1.5 rounded-full bg-slate-200 overflow-hidden"><div data-rcv-page-bar="${p.id}" class="h-full bg-blue-600 rounded-full" style="width:${Math.round(p.progress * 100)}%"></div></div><span data-rcv-page-pct="${p.id}" class="text-[11px] font-extrabold text-blue-700 w-9 text-right">${Math.round(p.progress * 100)}%</span></div><p class="text-[11px] font-bold text-slate-500">전표를 읽는 중… (한 장에 몇 초 걸립니다)</p>`;
@@ -14241,6 +14549,16 @@
                     where.title = refs.join(' · ');
                 } else { where.className = 'hidden'; where.textContent = ''; }
             }
+            {
+                const sb = document.getElementById('btn-rcv-page-slip');
+                const n = !it.extra ? rcvRefPageNo(refs) : 0;
+                if (sb) {
+                    sb.classList.toggle('hidden', !n);
+                    sb.classList.toggle('inline-flex', Boolean(n));
+                    sb.dataset.n = String(n || '');
+                    sb.lastChild.textContent = n ? `${n}장 전표 사진 보기` : '전표 사진 보기';
+                }
+            }
             const st = document.getElementById('rcv-page-status');
             if (st) {
                 const done = Boolean(it.checked);
@@ -14387,6 +14705,8 @@
             };
             if (rcvPackUi.ctx === 'audit') {
                 ((state.activeAudit && state.activeAudit.items) || []).forEach(it => { if (it && hit(it.code, it.name)) push(it.code, it.name, '이번 재고조사'); });
+            } else if (rcvPackUi.ctx === 'manage') {
+                (state.editingCategoryItems || []).forEach(it => { if (it && it.code && hit(it.code, it.name) && !isPlaceholderItemName(String(it.name || '').trim())) push(it.code, it.name, '이 카테고리'); });
             } else {
                 rcv.items.slice().sort((a, b) => (a.order || 0) - (b.order || 0)).forEach(it => { if (hit(it.code, it.name)) push(it.code, it.name, '이번 전표', Number(it.expectedQty) || 0); });
             }
@@ -14426,7 +14746,7 @@
                 ? rcvPackUi.list.map((c, i) => `<button type="button" onclick="rcvPackPick(${i})" class="w-full text-left rounded-xl border ${sel && sel.code === c.code ? 'border-blue-500 bg-blue-50' : 'border-slate-200 bg-white'} px-3 py-2 flex items-center gap-2 press-effect md-keep-shape border-solid">
                         <span class="min-w-0 flex-1"><span class="block text-xs font-extrabold text-slate-900 truncate">${escapeHtml(c.name || '이름 없음')}</span><span class="block text-[10px] font-mono font-bold text-slate-500">${escapeHtml(c.code)}${c.exp ? ` · 전표 ${c.exp}개` : ''}</span></span>
                         ${rcvPackLinkedBadge(c.code)}
-                        <span class="shrink-0 px-1.5 py-0.5 rounded-md ${c.tag === '이번 전표' || c.tag === '이번 재고조사' ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-600'} text-[10px] font-extrabold">${escapeHtml(c.tag)}</span>
+                        <span class="shrink-0 px-1.5 py-0.5 rounded-md ${c.tag === '이번 전표' || c.tag === '이번 재고조사' || c.tag === '이 카테고리' ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-600'} text-[10px] font-extrabold">${escapeHtml(c.tag)}</span>
                     </button>`).join('')
                 : '<p class="text-[11px] font-bold text-slate-500 px-1 py-2">찾는 상품이 없습니다. 상품명 일부나 낱개 바코드 번호를 입력해 보세요.</p>';
         }
@@ -14453,7 +14773,7 @@
         }
         function rcvPackClose() {
             closeModal('modal-pack-link');
-            if (rcvPackUi.ctx === 'audit') { rcvPackUi.ctx = ''; return; }
+            if (rcvPackUi.ctx === 'audit' || rcvPackUi.ctx === 'manage') { rcvPackUi.ctx = ''; return; }
             rcvPackResume();
         }
         async function rcvPackSave() {
@@ -14475,6 +14795,13 @@
                 reportCloudSyncError(err, '박스 바코드 연결');
                 return;
             } finally { btn.disabled = false; }
+            if (rcvPackUi.ctx === 'manage') {
+                rcvPackUi.ctx = '';
+                closeModal('modal-pack-link');
+                showToast(`연결했습니다: 박스 1개 = ${name || sel.code} ${qty}개`, 'success');
+                manageAfterPackChange(box, sel.code);
+                return;
+            }
             if (rcvPackUi.ctx === 'audit') {
                 rcvPackUi.ctx = '';
                 closeModal('modal-pack-link');
@@ -14500,6 +14827,13 @@
                 await cloudFns.updateDoc(storeRef(), { [`packs.${box}`]: cloudFns.deleteField() });
             } catch (err) { reportCloudSyncError(err, '박스 바코드 연결'); return; }
             if (cloud.store && cloud.store.packs) { const n = { ...cloud.store.packs }; delete n[box]; cloud.store.packs = n; }
+            if (rcvPackUi.ctx === 'manage') {
+                rcvPackUi.ctx = '';
+                closeModal('modal-pack-link');
+                showToast('박스 바코드 연결을 지웠습니다.', 'success');
+                manageAfterPackChange(box, '');
+                return;
+            }
             if (rcvPackUi.ctx === 'audit') {
                 rcvPackUi.ctx = '';
                 closeModal('modal-pack-link');
@@ -14671,7 +15005,408 @@
             }, 30);
         }
 
+        // ==========================================
+        // 찍은 전표 사진: 저장 · 보기 · 추가 촬영
+        // ==========================================
+        const rcvSlips = { rid: null, list: [], loaded: false, error: false, unsub: null };
+        const rcvSlipSaving = {};
+        const rcvSlipView = { id: null, wantN: null, zoom: false };
+
+        function rcvRefPageNo(refs) {
+            for (const r of refs || []) { const m = /^(\d+)장/.exec(String(r)); if (m) return Number(m[1]); }
+            return 0;
+        }
+
+        function rcvCapModeUi() {
+            const ap = Boolean(rcvCap.appendTo);
+            const h = document.getElementById('rcv-cap-h');
+            const sub = document.getElementById('rcv-cap-sub');
+            if (h) h.textContent = ap ? '전표 추가 촬영' : '매입전표 인식';
+            if (sub) sub.textContent = ap
+                ? `'${(rcv.current && rcv.current.title) || '입고 검수'}'에 더해요. 같은 상품은 전표 수량이 늘고, 새 상품은 목록에 추가돼요.`
+                : '전표가 여러 장이면 한 장씩 이어서 찍으세요. 모두 합쳐 검수 하나로 만들어요.';
+            const row = document.getElementById('rcv-title-row');
+            if (row) row.classList.toggle('hidden', ap);
+            const btn = document.getElementById('btn-rcv-start');
+            if (btn) btn.innerHTML = ap
+                ? '<span class="msr msr-20" aria-hidden="true">add</span>검수에 더하기'
+                : '<span class="msr msr-20" aria-hidden="true">play_arrow</span>검수 시작';
+        }
+
+        // 사진을 화면에서 보기 좋은 크기로 줄임 (문서 한 개 1MB 제한 안으로)
+        function rcvSlipJpeg(file) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        const W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
+                        let maxDim = 1600, q = 0.72, out = '', w = 0, h = 0;
+                        for (let i = 0; i < 7; i++) {
+                            const sc = Math.min(1, maxDim / Math.max(W, H));
+                            w = Math.max(1, Math.round(W * sc)); h = Math.max(1, Math.round(H * sc));
+                            const c = document.createElement('canvas');
+                            c.width = w; c.height = h;
+                            const ctx = c.getContext('2d');
+                            ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+                            ctx.drawImage(img, 0, 0, w, h);
+                            out = c.toDataURL('image/jpeg', q);
+                            if (out.length <= 900000) break;
+                            maxDim = Math.round(maxDim * 0.8); q = Math.max(0.5, q - 0.06);
+                        }
+                        URL.revokeObjectURL(url);
+                        if (!/^data:image\/jpeg;base64,/.test(out) || out.length > 900000) { reject(new Error('사진이 너무 커요')); return; }
+                        resolve({ img: out, w, h });
+                    } catch (e) { URL.revokeObjectURL(url); reject(e); }
+                };
+                img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('사진을 열 수 없어요')); };
+                img.src = url;
+            });
+        }
+
+        function rcvPhotoJobs(pages) {
+            const off = rcvCap.pageOffset || 0;
+            return pages.filter(p => p.file && !p.manual && !p.dupOf).map(p => ({
+                file: p.file, n: rcvCap.pages.indexOf(p) + 1 + off,
+                slipNo: String(p.meta.slipNo || '').slice(0, 40), page: String(p.meta.page || '').slice(0, 20)
+            }));
+        }
+
+        async function rcvSaveSlipPhotos(rid, jobs) {
+            if (!jobs.length) return;
+            const F = cloudFns;
+            rcvSlipSaving[rid] = (rcvSlipSaving[rid] || 0) + jobs.length;
+            rcvSlipBarRender(); rcvSlipsRender();
+            let fail = 0;
+            for (const j of jobs) {
+                try {
+                    const { img, w, h } = await rcvSlipJpeg(j.file);
+                    await F.setDoc(F.doc(storeColRef('receivings', rid, 'slips')), {
+                        img, n: j.n, slipNo: j.slipNo, page: j.page, w, h,
+                        createdBy: myUid(), createdByName: rcvMyName(), createdAt: Date.now()
+                    });
+                } catch (err) {
+                    fail++;
+                    console.warn('[입고] 전표 사진 저장 실패', err);
+                }
+                rcvSlipSaving[rid] = Math.max(0, (rcvSlipSaving[rid] || 0) - 1);
+                rcvSlipBarRender(); rcvSlipsRender();
+            }
+            if (fail) showToast(`전표 사진 ${fail}장을 저장하지 못했어요. 검수 내용은 그대로 저장됐어요.`, 'error');
+        }
+
+        function rcvSlipsUnsub() {
+            if (rcvSlips.unsub) { try { rcvSlips.unsub(); } catch (_) {} }
+            rcvSlips.unsub = null; rcvSlips.rid = null; rcvSlips.list = []; rcvSlips.loaded = false; rcvSlips.error = false;
+        }
+
+        function rcvSlipsEnsure(rid) {
+            if (!rid || (rcvSlips.rid === rid && rcvSlips.unsub)) return;
+            rcvSlipsUnsub();
+            rcvSlips.rid = rid;
+            rcvSlips.unsub = cloudFns.onSnapshot(storeColRef('receivings', rid, 'slips'), snap => {
+                if (rcvSlips.rid !== rid) return;
+                rcvSlips.list = snap.docs.map(d => ({ ...d.data(), id: d.id }))
+                    .sort((a, b) => (Number(a.n) || 0) - (Number(b.n) || 0) || (Number(a.createdAt) || 0) - (Number(b.createdAt) || 0));
+                rcvSlips.loaded = true; rcvSlips.error = false;
+                rcvSlipsRender(); rcvSlipViewerRender(); rcvSlipBarRender();
+            }, err => {
+                console.warn('[입고] 전표 사진 불러오기 실패', err);
+                if (rcvSlips.rid !== rid) return;
+                rcvSlips.loaded = true; rcvSlips.error = true;
+                rcvSlipsRender(); rcvSlipViewerRender();
+            });
+        }
+
+        function rcvSlipLabel(sl) {
+            return `${sl.n}장${sl.slipNo ? ` · 전표 ${sl.slipNo}` : ''}${sl.page ? ` · ${sl.page}쪽` : ''}`;
+        }
+
+        function rcvSlipBarRender() {
+            const bar = document.getElementById('rcv-slip-bar');
+            if (!bar) return;
+            const r = rcv.current;
+            bar.classList.toggle('hidden', !r);
+            bar.classList.toggle('flex', Boolean(r));
+            if (!r) return;
+            const metaN = Array.isArray(r.slips) ? r.slips.length : 0;
+            const photoN = rcvSlips.rid === rcv.currentId && rcvSlips.loaded ? rcvSlips.list.length : 0;
+            document.getElementById('rcv-slip-bar-count').textContent = `${Math.max(metaN, photoN)}장`;
+            document.getElementById('btn-rcv-slip-add').classList.toggle('hidden', !rcvEditable());
+            const saving = rcvSlipSaving[rcv.currentId] || 0;
+            const sv = document.getElementById('rcv-slip-saving');
+            sv.classList.toggle('hidden', !saving);
+            sv.textContent = saving ? `전표 사진을 올리는 중이에요… (${saving}장 남음)` : '';
+        }
+
+        function openRcvSlips() {
+            if (!rcv.currentId) return;
+            rcvSlipsEnsure(rcv.currentId);
+            openModal('modal-rcv-slips');
+            rcvSlipsRender();
+        }
+
+        function rcvSlipsRender() {
+            const modal = document.getElementById('modal-rcv-slips');
+            if (!modal || modal.classList.contains('hidden')) return;
+            const r = rcv.current;
+            const box = document.getElementById('rcv-slips-list');
+            const list = rcvSlips.list;
+            const saving = rcvSlipSaving[rcv.currentId] || 0;
+            const editable = rcvEditable();
+            document.getElementById('btn-rcv-slips-add').classList.toggle('hidden', !editable);
+            document.getElementById('rcv-slips-sub').textContent = `${(r && r.title) || '입고 검수'}${rcvSlips.loaded && !rcvSlips.error ? ` · 사진 ${list.length}장` : ''}`;
+            if (!rcvSlips.loaded) { box.innerHTML = '<p class="py-12 text-center text-[15px] font-bold text-slate-500">전표 사진을 불러오는 중…</p>'; return; }
+            if (rcvSlips.error) { box.innerHTML = '<p class="py-12 px-2 text-center text-[15px] font-bold text-rose-700 leading-relaxed">전표 사진을 불러오지 못했어요.<br><span class="text-[13px] text-slate-600">점주님: Firebase 보안 규칙을 최신으로 게시했는지 확인해 주세요.</span></p>'; return; }
+            const tiles = list.map(sl => `<button type="button" data-rcv-slip="${escapeHtml(sl.id)}" onclick="rcvSlipOpenViewer('${escapeHtml(sl.id)}')" class="rounded-2xl border border-slate-200 bg-white overflow-hidden text-left press-effect md-keep-shape">
+                    <img src="${escapeHtml(String(sl.img || ''))}" alt="${escapeHtml(rcvSlipLabel(sl))}" loading="lazy" class="block w-full aspect-[3/4] object-cover bg-slate-100">
+                    <span class="block px-2.5 py-2">
+                        <span class="block text-[15px] font-extrabold text-slate-900 truncate">${escapeHtml(rcvSlipLabel(sl))}</span>
+                        <span class="block text-[13px] font-semibold text-slate-600 truncate">${escapeHtml(sl.createdByName || '')} ${escapeHtml(rcvFmtDateTime(sl.createdAt))}</span>
+                    </span>
+                </button>`).join('')
+                + Array.from({ length: saving }, () => `<div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 aspect-[3/4] flex flex-col items-center justify-center gap-1 text-slate-500"><span class="msr msr-24" aria-hidden="true">cloud_upload</span><span class="text-[13px] font-bold">올리는 중…</span></div>`).join('');
+            if (!list.length && !saving) {
+                const metaN = r && Array.isArray(r.slips) ? r.slips.length : 0;
+                box.innerHTML = `<div class="py-10 px-2 flex flex-col items-center gap-2 text-center">
+                    <span class="msr msr-28 text-slate-400" aria-hidden="true">image_not_supported</span>
+                    <p class="text-[15px] font-extrabold text-slate-800">저장된 전표 사진이 없어요</p>
+                    <p class="text-[13px] font-semibold text-slate-600 leading-relaxed">${metaN ? '사진 저장 기능이 생기기 전에 만든 검수이거나, 사진 없이 직접 입력한 전표예요.' : '전표를 찍어서 더하면 여기에서 볼 수 있어요.'}</p>
+                </div>`;
+                return;
+            }
+            box.innerHTML = `<p class="text-[13px] font-semibold text-slate-600 mb-3">사진을 누르면 크게 볼 수 있어요.</p><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${tiles}</div>`;
+        }
+
+        function rcvSlipOpenViewer(id) {
+            rcvSlipView.id = id; rcvSlipView.wantN = null; rcvSlipView.zoom = false;
+            openModal('modal-rcv-slip-viewer');
+            rcvSlipViewerRender();
+        }
+
+        function rcvOpenSlipAtN(n) {
+            if (!rcv.currentId || !(n > 0)) return;
+            rcvSlipsEnsure(rcv.currentId);
+            rcvSlipView.id = null; rcvSlipView.wantN = n; rcvSlipView.zoom = false;
+            openModal('modal-rcv-slip-viewer');
+            rcvSlipViewerRender();
+        }
+
+        function rcvSlipViewerClose() {
+            closeModal('modal-rcv-slip-viewer');
+            rcvSlipView.zoom = false;
+        }
+
+        function rcvSlipViewerRender() {
+            const modal = document.getElementById('modal-rcv-slip-viewer');
+            if (!modal || modal.classList.contains('hidden')) return;
+            const list = rcvSlips.list;
+            if (rcvSlipView.wantN != null && rcvSlips.loaded) {
+                const f = list.find(x => Number(x.n) === rcvSlipView.wantN);
+                if (f) { rcvSlipView.id = f.id; rcvSlipView.wantN = null; }
+            }
+            const idx = list.findIndex(x => x.id === rcvSlipView.id);
+            const img = document.getElementById('rcv-slip-viewer-img');
+            const msg = document.getElementById('rcv-slip-viewer-msg');
+            const label = document.getElementById('rcv-slip-viewer-label');
+            const pos = document.getElementById('rcv-slip-viewer-pos');
+            const prev = document.getElementById('btn-rcv-slip-prev');
+            const next = document.getElementById('btn-rcv-slip-next');
+            const tools = document.getElementById('rcv-slip-viewer-tools');
+            const zoomBtn = document.getElementById('btn-rcv-slip-zoom');
+            if (idx < 0) {
+                img.classList.add('hidden');
+                img.removeAttribute('src');
+                msg.classList.remove('hidden');
+                const saving = rcvSlipSaving[rcv.currentId] || 0;
+                msg.textContent = !rcvSlips.loaded ? '전표 사진을 불러오는 중…'
+                    : rcvSlips.error ? '전표 사진을 불러오지 못했어요.'
+                    : rcvSlipView.wantN != null ? (saving ? '전표 사진을 올리는 중이에요. 잠시 뒤에 다시 봐 주세요.' : `${rcvSlipView.wantN}장 전표는 사진이 저장되지 않았어요.`)
+                    : '이 사진은 지워졌어요.';
+                label.textContent = rcvSlipView.wantN != null ? `${rcvSlipView.wantN}장 전표` : '전표 사진';
+                pos.textContent = '';
+                prev.disabled = true; next.disabled = true;
+                tools.classList.add('hidden'); tools.classList.remove('flex');
+                zoomBtn.classList.add('invisible');
+                return;
+            }
+            const sl = list[idx];
+            msg.classList.add('hidden');
+            img.classList.remove('hidden');
+            if (img.getAttribute('src') !== sl.img) img.setAttribute('src', sl.img);
+            label.textContent = rcvSlipLabel(sl);
+            pos.textContent = `${idx + 1} / ${list.length}`;
+            prev.disabled = idx === 0;
+            next.disabled = idx === list.length - 1;
+            const canDel = rcvIsManager();
+            tools.classList.toggle('hidden', !canDel);
+            tools.classList.toggle('flex', canDel);
+            zoomBtn.classList.remove('invisible');
+            rcvSlipZoomApply();
+        }
+
+        function rcvSlipZoomApply() {
+            const img = document.getElementById('rcv-slip-viewer-img');
+            const z = rcvSlipView.zoom;
+            img.className = z ? 'block max-w-none' : 'absolute inset-0 w-full h-full object-contain';
+            img.style.width = z ? '230%' : '';
+            document.getElementById('rcv-slip-zoom-tx').textContent = z ? '화면에 맞추기' : '크게';
+            document.getElementById('rcv-slip-zoom-ic').textContent = z ? 'zoom_out' : 'zoom_in';
+        }
+
+        function rcvSlipZoomToggle() {
+            rcvSlipView.zoom = !rcvSlipView.zoom;
+            rcvSlipZoomApply();
+            const sc = document.getElementById('rcv-slip-viewer-scroll');
+            sc.scrollTop = 0;
+            sc.scrollLeft = rcvSlipView.zoom ? Math.max(0, (sc.scrollWidth - sc.clientWidth) / 2) : 0;
+        }
+
+        function rcvSlipStep(d) {
+            const list = rcvSlips.list;
+            const idx = list.findIndex(x => x.id === rcvSlipView.id);
+            const nx = list[idx + d];
+            if (!nx) return;
+            rcvSlipView.id = nx.id;
+            rcvSlipView.zoom = false;
+            const sc = document.getElementById('rcv-slip-viewer-scroll');
+            sc.scrollTop = 0; sc.scrollLeft = 0;
+            rcvSlipViewerRender();
+        }
+
+        async function rcvSlipDelete() {
+            const list = rcvSlips.list;
+            const idx = list.findIndex(x => x.id === rcvSlipView.id);
+            const sl = list[idx];
+            if (!sl || !rcvIsManager()) return;
+            if (!await appConfirm(`${rcvSlipLabel(sl)} 사진을 지울까요?\n검수 수량은 그대로 남아요.`, { danger: true, ok: '사진 지우기' })) return;
+            const nb = list[idx + 1] || list[idx - 1] || null;
+            // 지우는 동안에도 바로 옆 사진을 보여 줌
+            if (nb) rcvSlipView.id = nb.id;
+            try {
+                await cloudFns.deleteDoc(storeDocRef('receivings', rcvSlips.rid, 'slips', sl.id));
+                showToast('전표 사진을 지웠어요.', 'success');
+                if (nb) rcvSlipViewerRender(); else rcvSlipViewerClose();
+            } catch (err) {
+                rcvSlipView.id = sl.id;
+                rcvSlipViewerRender();
+                reportCloudSyncError(err, '전표 사진 삭제');
+            }
+        }
+
+        // 추가 촬영: 지금 검수에 전표를 더함
+        function rcvAppendOffset() {
+            let mx = rcv.current && Array.isArray(rcv.current.slips) ? rcv.current.slips.length : 0;
+            rcv.items.forEach(it => (it.slipRefs || []).forEach(ref => { const m = /^(\d+)장/.exec(String(ref)); if (m) mx = Math.max(mx, Number(m[1])); }));
+            if (rcvSlips.rid === rcv.currentId) rcvSlips.list.forEach(sl => { mx = Math.max(mx, Number(sl.n) || 0); });
+            return mx;
+        }
+
+        function rcvOpenAppendCapture() {
+            if (!rcvEditable()) { showToast('완료된 검수에는 전표를 더할 수 없어요. 점주가 [다시 열기]를 하면 더할 수 있어요.', 'error'); return; }
+            if (!cloudSessionReady()) { showToast('클라우드에 연결된 뒤 다시 시도해 주세요.', 'error'); return; }
+            closeModal('modal-rcv-slips');
+            if (rcvCap.pages.length && rcvCap.appendTo !== rcv.currentId) resetReceivingCapture();
+            rcvCap.appendTo = rcv.currentId;
+            rcvCap.pageOffset = rcvAppendOffset();
+            rcvCapModeUi();
+            openModal('modal-receiving-capture');
+            renderReceivingCapture();
+            ensureSlipEngine();
+        }
+
+        function rcvSlipMeta(p) {
+            return {
+                slipNo: String(p.meta.slipNo || ''), page: String(p.meta.page || ''), orderDate: String(p.meta.orderDate || ''), deliveryDate: String(p.meta.deliveryDate || ''),
+                totalQty: p.meta.totalQty == null ? null : Number(p.meta.totalQty), readQty: rcvPageCheck(p).sumQty, rows: p.rows.length, manual: Boolean(p.manual), short: rcvPageShorts(p)
+            };
+        }
+
+        async function appendReceivingFromCapture() {
+            const rid = rcvCap.appendTo;
+            const items = rcvMerged();
+            if (!items.length) { showToast('더할 상품이 없습니다. 전표를 찍거나 줄을 추가해 주세요.', 'error'); return; }
+            if (rid !== rcv.currentId || !rcvEditable()) { showToast('이 검수가 완료되었거나 닫혀서 전표를 더할 수 없어요.', 'error'); return; }
+            const pages = rcvCap.pages.filter(p => p.status === 'done' && !p.dupOf);
+            const bad = pages.reduce((s, p) => s + rcvPageCheck(p).bad, 0);
+            const mismatch = pages.filter(p => !p.manual && !p.checked && p.rows.length && !rcvPageCheck(p).qtyOk).length;
+            const warn = [];
+            if (bad) warn.push(`확인이 필요한 줄 ${bad}개 (바코드·수량이 이상한 줄은 빠집니다)`);
+            if (mismatch) warn.push(`전표 합계와 다르거나 합계를 못 읽은 장 ${mismatch}장`);
+            const have = new Set(((rcv.current && rcv.current.slips) || []).filter(x => x && x.slipNo).map(x => `${x.slipNo}|${x.page || ''}`));
+            const dupSlips = pages.filter(p => p.meta.slipNo && have.has(`${p.meta.slipNo}|${p.meta.page || ''}`));
+            if (dupSlips.length) {
+                warn.unshift(`전표 ${[...new Set(dupSlips.map(p => p.meta.slipNo))].join(', ')}은(는) 이 검수에 이미 있어요. 같은 전표를 두 번 더하면 수량이 두 배가 돼요.`);
+                if (!await appConfirm('', { title: '이미 더한 전표 같아요', body: `${warn.join('\n')}\n\n그래도 이 검수에 더할까요?`, ok: '그래도 더하기', danger: true })) return;
+            } else if (warn.length && !await appConfirm(`${warn.join('\n')}\n\n그래도 이 검수에 더할까요?`)) return;
+            const F = cloudFns;
+            const btn = document.getElementById('btn-rcv-start');
+            btn.disabled = true;
+            try {
+                const parentRef = storeDocRef('receivings', rid);
+                const fresh = await F.getDoc(parentRef);
+                if (!fresh.exists() || fresh.data().status !== 'open') { showToast('이 검수가 완료되었거나 삭제되어 전표를 더할 수 없어요.', 'error'); return; }
+                const parentNow = fresh.data();
+                let maxOrder = 0;
+                rcv.items.forEach(it => { const o = Number(it.order) || 0; if (o < 90000 && o > maxOrder) maxOrder = o; });
+                const ops = [];
+                let added = 0, grown = 0;
+                items.forEach(m => {
+                    const ex = rcvFindItem(m.code);
+                    if (ex) {
+                        const exp = Number(ex.expectedQty) || 0, got = Number(ex.checkedQty) || 0;
+                        const nextExp = Math.min(9999, exp + m.expectedQty);
+                        const refs = Array.isArray(ex.slipRefs) ? ex.slipRefs.slice() : [];
+                        m.slipRefs.forEach(r => { if (!refs.includes(r) && refs.length < 40) refs.push(r); });
+                        const patch = { expectedQty: exp + m.expectedQty <= 9999 ? F.increment(m.expectedQty) : nextExp, slipRefs: refs };
+                        if (!ex.name && m.name) patch.name = m.name;
+                        if (!(Number(ex.price) > 0) && m.price > 0) patch.price = m.price;
+                        if (ex.extra) patch.extra = false;
+                        if (ex.checked && got < nextExp) patch.checked = false;
+                        ops.push(['update', storeDocRef('receivings', rid, 'items', ex.code), patch]);
+                        grown++;
+                    } else {
+                        ops.push(['set', storeDocRef('receivings', rid, 'items', m.code), {
+                            code: m.code, name: m.name, expectedQty: m.expectedQty, price: m.price, slipRefs: m.slipRefs, order: maxOrder + m.order,
+                            checkedQty: 0, damagedQty: 0, checked: false, note: '', extra: false, updatedBy: '', updatedByName: '', updatedAt: 0
+                        }]);
+                        added++;
+                    }
+                });
+                const itemCount = rcv.items.length + added;
+                if (itemCount > 1000) { showToast('검수 하나에는 상품을 1000종까지만 넣을 수 있어요.', 'error'); return; }
+                const oldSlips = Array.isArray(parentNow.slips) ? parentNow.slips : [];
+                const parentPatch = {
+                    slips: oldSlips.concat(pages.map(rcvSlipMeta)).slice(0, 40),
+                    itemCount, totalQty: (Number(parentNow.totalQty) || 0) + items.reduce((s, m) => s + m.expectedQty, 0),
+                    updatedAt: Date.now()
+                };
+                for (let i = 0; i < ops.length; i += 400) {
+                    const b = F.writeBatch(cloudDb);
+                    if (i === 0) b.update(parentRef, parentPatch);
+                    ops.slice(i, i + 400).forEach(([k, ref, d]) => { if (k === 'set') b.set(ref, d); else b.update(ref, d); });
+                    await b.commit();
+                }
+                const share = items.filter(m => m.name && (m.nameSrc !== 'ocr' || m.nameScore >= 0.8))
+                    .map(m => ({ code: m.code, name: m.name, price: m.price > 0 ? m.price : 0, hasPrice: m.price > 0 }));
+                if (share.length && productMasterReady()) contributeItemsToMaster(share, { silent: true }).catch(() => {});
+                const formPages = pages.map(p => ({ layout: p.layout, manual: p.manual, dupOf: p.dupOf, file: p.file }));
+                registerSlipFormsFromPages(formPages).catch(err => console.warn('[매입전표 양식]', err));
+                rcvSaveSlipPhotos(rid, rcvPhotoJobs(pages));
+                resetReceivingCapture();
+                closeModal('modal-receiving-capture');
+                showToast(`전표 ${pages.length}장을 더했어요 — 새 상품 ${added}종${grown ? `, 수량이 늘어난 상품 ${grown}종` : ''}`, 'success');
+                renderReceivingView();
+            } catch (err) {
+                reportCloudSyncError(err, '전표 더하기');
+            } finally {
+                btn.disabled = false;
+                renderReceivingCapture();
+            }
+        }
+
         async function startReceivingFromCapture() {
+            if (rcvCap.appendTo) return appendReceivingFromCapture();
             const items = rcvMerged();
             if (!items.length) { showToast('검수할 상품이 없습니다. 전표를 찍거나 줄을 추가해 주세요.', 'error'); return; }
             const pages = rcvCap.pages.filter(p => p.status === 'done' && !p.dupOf);
@@ -14713,6 +15448,7 @@
                 if (share.length && productMasterReady()) contributeItemsToMaster(share, { silent: true }).catch(() => {});
                 const formPages = pages.map(p => ({ layout: p.layout, manual: p.manual, dupOf: p.dupOf, file: p.file }));
                 registerSlipFormsFromPages(formPages).catch(err => console.warn('[매입전표 양식]', err));
+                rcvSaveSlipPhotos(ref.id, rcvPhotoJobs(pages));
                 resetReceivingCapture();
                 closeModal('modal-receiving-capture');
                 showToast(`입고 검수를 시작했습니다 (${items.length}종). 직원들 화면에도 바로 나타납니다.`, 'success');
