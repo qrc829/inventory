@@ -18,7 +18,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.08-8';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.08-9';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -7361,6 +7361,56 @@
         // --- 바코드 해독 엔진 (브라우저 내장 BarcodeDetector → ZXing → Quagga 순) ---
         const NATIVE_BARCODE_FORMATS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf', 'qr_code'];
 
+        // ===== 잘못 읽은 바코드 거르기 =====
+        let barcodeLastFormat = '';
+        // 카메라 화면이 실제로 움직이는지 (스캔을 다시 시작해도 이어서 봄 — 멈춘 장면을 새로 읽지 않게)
+        const barcodeFrameWatch = { src: null, t: -1, at: 0, moved: false, logged: false };
+        const barcodeRejectLogAt = {};
+        function barcodeFmtKey(f) { return String(f || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+        function gtinCheckOk(d) {
+            if (!/^\d{8,18}$/.test(d)) return false;
+            let sum = 0; const n = d.length;
+            for (let i = 0; i < n - 1; i++) { const x = +d[n - 2 - i]; sum += (i % 2 === 0) ? x * 3 : x; }
+            return (10 - sum % 10) % 10 === +d[n - 1];
+        }
+        function upcEOk(d) {
+            if (!/^[01]\d{7}$/.test(d)) return false;
+            const m = d.slice(1, 7), l = m[5];
+            let mfr;
+            if (l <= '2') mfr = m[0] + m[1] + l + '0000' + m[2] + m[3] + m[4];
+            else if (l === '3') mfr = m[0] + m[1] + m[2] + '00000' + m[3] + m[4];
+            else if (l === '4') mfr = m[0] + m[1] + m[2] + m[3] + '00000' + m[4];
+            else mfr = m[0] + m[1] + m[2] + m[3] + m[4] + '0000' + l;
+            return gtinCheckOk(d[0] + mfr + d[7]);
+        }
+        function barcodeRejectLog(code, fmt, why) {
+            const k = code + '|' + why, now = Date.now();
+            if (barcodeRejectLogAt[k] && now - barcodeRejectLogAt[k] < 3000) return;
+            barcodeRejectLogAt[k] = now;
+            try { vlog(`🔍 무시: ${code} (${fmt || '?'}) — ${why}`); } catch (_) {}
+        }
+        // 한 번만 읽혀도 틀린 것이 확실한 번호 → 이유, 괜찮으면 ''
+        function barcodeHardReject(code, fmt) {
+            const c = String(code || ''), f = barcodeFmtKey(fmt);
+            if (!c) return '빈 번호';
+            if (f === 'ean13') return (/^\d{13}$/.test(c) && gtinCheckOk(c)) ? '' : '검사 숫자 틀림';
+            if (f === 'upca') return (/^\d{12,13}$/.test(c) && gtinCheckOk(c)) ? '' : '검사 숫자 틀림';
+            if (f === 'ean8') return (/^\d{8}$/.test(c) && gtinCheckOk(c)) ? '' : '검사 숫자 틀림';
+            if (f === 'upce') return upcEOk(c) ? '' : '검사 숫자 틀림';
+            if (f === 'itf') return (/^\d{14}$/.test(c) && gtinCheckOk(c)) ? '' : '박스 바코드 모양 아님';
+            if (f === 'code39') return c.replace(/[^0-9A-Za-z]/g, '').length >= 6 ? '' : '너무 짧음';
+            if (f === 'code128') return c.replace(/[^0-9A-Za-z]/g, '').length >= 4 ? '' : '너무 짧음';
+            if (!f && /^\d+$/.test(c) && [8, 12, 13, 14].includes(c.length) && !gtinCheckOk(c) && !(c.length === 8 && upcEOk(c))) return '검사 숫자 틀림';
+            return '';
+        }
+        // 잘못 읽기 쉬운 종류: 같은 번호가 몇 번 연달아 읽혀야 인정
+        function barcodeRepeatsNeeded(code, fmt) {
+            const f = barcodeFmtKey(fmt);
+            if (f === 'code39') return 3;
+            if (f === 'itf' || f === 'upce') return 2;
+            if (f === 'code128' && String(code).length < 8) return 2;
+            return 1;
+        }
         function createNativeBarcodeDetector() {
             try {
                 return ('BarcodeDetector' in window) ? new BarcodeDetector({ formats: NATIVE_BARCODE_FORMATS }) : null;
@@ -7373,7 +7423,15 @@
             if (!detector) return '';
             try {
                 const codes = await detector.detect(canvas);
-                return codes && codes[0] && codes[0].rawValue ? codes[0].rawValue.trim() : '';
+                for (const c of (codes || [])) {
+                    const v = c && c.rawValue ? String(c.rawValue).trim() : '';
+                    if (!v) continue;
+                    const why = barcodeHardReject(v, c.format);
+                    if (why) { barcodeRejectLog(v, c.format, why); continue; }
+                    barcodeLastFormat = barcodeFmtKey(c.format);
+                    return v;
+                }
+                return '';
             } catch (_) {
                 return '';
             }
@@ -7398,7 +7456,14 @@
                 source = new ZXing.HTMLCanvasElementLuminanceSource(canvas);
                 const bitmap = new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(source));
                 const result = reader.decodeWithState(bitmap);
-                return result && result.getText ? String(result.getText()).trim() : '';
+                const v = result && result.getText ? String(result.getText()).trim() : '';
+                if (!v) return '';
+                let fmt = '';
+                try { fmt = String(ZXing.BarcodeFormat[result.getBarcodeFormat()] || ''); } catch (_) {}
+                const why = barcodeHardReject(v, fmt);
+                if (why) { barcodeRejectLog(v, fmt, why); return ''; }
+                barcodeLastFormat = barcodeFmtKey(fmt);
+                return v;
             } catch (_) {
                 return ''; // NotFoundException 등: 이번 프레임에 바코드 없음
             } finally {
@@ -7428,7 +7493,12 @@
                         decoder: { readers: ['ean_reader', 'ean_8_reader', 'upc_reader', 'upc_e_reader', 'code_128_reader'] }
                     }, result => {
                         clearTimeout(timer);
-                        resolve(result && result.codeResult && result.codeResult.code ? String(result.codeResult.code).trim() : '');
+                        const v = result && result.codeResult && result.codeResult.code ? String(result.codeResult.code).trim() : '';
+                        const fmt = v ? String(result.codeResult.format || '') : '';
+                        const why = v ? barcodeHardReject(v, fmt) : '';
+                        if (why) { barcodeRejectLog(v, fmt, why); resolve(''); return; }
+                        if (v) barcodeLastFormat = barcodeFmtKey(fmt);
+                        resolve(v);
                     });
                 } catch (_) {
                     clearTimeout(timer);
@@ -7905,6 +7975,7 @@
             const bestCanvas = document.createElement('canvas');
             let bestSharp = -1, lastDeepAt = Date.now(), lastFocusAt = Date.now();
             let quaggaPrev = { code: '', at: 0 };
+            let weakPrev = { code: '', n: 0, at: 0 };
 
             const barcodeScanPaused = () => {
                 const open = id => { const e = document.getElementById(id); return Boolean(e && !e.classList.contains('hidden')); };
@@ -7915,7 +7986,16 @@
                 if (Date.now() - cameraStartedAt < 300) return;
                 if (barcodeShotCoolingDown() || state.barcodeShotBusy) return;   // 방금 읽음: 잠깐 쉼
                 if (barcodeScanPaused()) return;   // 상품 페이지·확인 창이 열려 있는 동안은 쉼 (전지 절약 · 엉뚱한 인식 방지)
+                // 카메라 화면이 멈춰 있으면(아이폰이 잠깐 멈춤) 마지막 장면을 계속 다시 읽지 않음
+                const fw = barcodeFrameWatch, vt = Number(video.currentTime) || 0, tNow = Date.now();
+                if (fw.src !== video.srcObject) { fw.src = video.srcObject; fw.t = vt; fw.at = tNow; fw.moved = false; fw.logged = false; }
+                else if (vt !== fw.t) { fw.moved = true; fw.t = vt; fw.at = tNow; fw.logged = false; }
+                else if (fw.moved && tNow - fw.at > 700) {
+                    if (!fw.logged) { fw.logged = true; try { vlog('📷 카메라 화면이 멈춰 있어 바코드 읽기 쉼'); } catch (_) {} }
+                    return;
+                }
                 busy = true;
+                barcodeLastFormat = '';
                 cycle++;
 
                 try {
@@ -7992,11 +8072,22 @@
                         if (!detectedCode && now - lastFocusAt > 2500) { lastFocusAt = now; requestBarcodeRefocus(); }
                     }
 
+                    if (detectedCode) {
+                        const need = barcodeRepeatsNeeded(detectedCode, barcodeLastFormat);
+                        if (need > 1) {
+                            const t = Date.now();
+                            if (weakPrev.code === detectedCode && t - weakPrev.at < 3000) weakPrev = { code: detectedCode, n: weakPrev.n + 1, at: t };
+                            else weakPrev = { code: detectedCode, n: 1, at: t };
+                            if (weakPrev.n < need) { barcodeRejectLog(detectedCode, barcodeLastFormat, `한 번 더 확인 (${weakPrev.n}/${need})`); detectedCode = ''; }
+                        }
+                    }
                     if (detectedCode && state.barcodeScanTimer === timerId && isBarcodeAutoIgnored(detectedCode)) {
                         // 방금 수량을 입력한 상품: 다른 바코드를 비출 때까지(또는 잠시) 무시하고 계속 탐색
                     } else if (detectedCode && state.barcodeScanTimer === timerId) {
                         clearInterval(timerId);
                         state.barcodeScanTimer = null;
+                        weakPrev = { code: '', n: 0, at: 0 };
+                        try { vlog(`🔍 읽음: ${detectedCode} (${barcodeLastFormat || '?'})`); } catch (_) {}
                         startBarcodeShotCooldown();   // 같은 바코드가 두 번 들어가지 않게 잠깐(1.5초) 쉼
                         state.lastCapturedBarcodeDataUrl = captureCurrentBarcodeSnapshot(detectedCode);
                         playScanBeepFeedback(detectedCode);
