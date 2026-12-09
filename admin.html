@@ -7,7 +7,7 @@
     <title>스마트 재고관리 관리자</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.09-8';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.10-3';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -604,7 +604,7 @@ const A = {
 };
 
 const ACTION_LABEL = {
-    store_suspend: '매장 정지', store_unsuspend: '매장 정지 해제', store_rename: '매장명 변경', store_code: '매장코드 변경',
+    store_approve: '매장 승인', store_suspend: '매장 정지', store_unsuspend: '매장 정지 해제', store_rename: '매장명 변경', store_code: '매장코드 변경',
     owner_transfer: '점주 변경', member_role: '역할 변경', member_suspend: '계정 정지', member_unsuspend: '계정 정지 해제',
     member_remove: '매장에서 내보내기', audit_force_close: '실사 강제 종료', memo: '관리자 메모', password_reset: '비밀번호 재설정 메일',
     price_edit: '공용 DB 가격 정보 수정',
@@ -911,6 +911,7 @@ function indexStores() {
         s._staffCount = ms.filter(m => m.role !== 'manager').length;
         s._lastActive = ms.reduce((mx, m) => Math.max(mx, Number(m.lastActiveAt) || 0), 0);
         s._suspended = s.status === 'suspended';
+        s._pending = s.status === 'pending';
         s._audits = storeOpenAudits(s);
         s._auditing = s._audits.length > 0;
     });
@@ -1009,7 +1010,7 @@ function storeRowHtml(s, right = '') {
     return `<button type="button" onclick="go('store/${encodeURIComponent(s.id)}')" class="adm-row md-keep-shape px-4 py-3 flex items-center gap-3 press-effect">
         <span class="w-9 h-9 rounded-xl ${s._suspended ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-700'} flex items-center justify-center shrink-0"><span class="msr msr-18" aria-hidden="true">${s._suspended ? 'block' : 'storefront'}</span></span>
         <span class="min-w-0 flex-1">
-            <span class="flex items-center gap-1.5 flex-wrap"><span class="text-sm font-extrabold text-slate-900 truncate">${esc(s.name || '(이름 없음)')}</span>${s._suspended ? badge('정지', 'red') : ''}${s._auditing ? badge('실사 중', 'amber') : ''}</span>
+            <span class="flex items-center gap-1.5 flex-wrap"><span class="text-sm font-extrabold text-slate-900 truncate">${esc(s.name || '(이름 없음)')}</span>${s._suspended ? badge('정지', 'red') : ''}${s._pending ? badge('승인 대기', 'amber') : ''}${s._auditing ? badge('실사 중', 'amber') : ''}</span>
             <span class="block text-[11px] font-semibold text-slate-500 truncate mt-0.5">${esc(s.joinCode || '-')} · 점주 ${esc(owner ? owner.name || '-' : '-')}${owner && owner.email ? ` (${esc(owner.email)})` : ''}</span>
         </span>
         <span class="text-right shrink-0">${right}</span>
@@ -1021,6 +1022,7 @@ function renderDash() {
     const staff = A.members.filter(m => m.role !== 'manager');
     const auditing = A.stores.filter(s => s._auditing);
     const suspended = A.stores.filter(s => s._suspended);
+    const pending = A.stores.filter(s => s._pending);
     const new7 = A.stores.filter(s => (Number(s.createdAt) || 0) > now - 7 * DAY);
     const newToday = A.stores.filter(s => (Number(s.createdAt) || 0) >= dayStart(now));
     const active7 = A.members.filter(m => (Number(m.lastActiveAt) || 0) > now - 7 * DAY);
@@ -1038,7 +1040,26 @@ function renderDash() {
             ${statTile('최근 7일 신규 매장', num(new7.length), 'trending_up', 'green')}
             ${statTile('지금 실사 중', num(auditing.length), 'inventory', 'amber', "setStoreFilter('auditing')")}
             ${statTile('정지된 매장', num(suspended.length), 'block', 'red', "setStoreFilter('suspended')")}
+            ${pending.length ? statTile('승인 대기', num(pending.length), 'hourglass_top', 'amber', "setStoreFilter('pending')") : ''}
         </div>
+        ${pending.length ? `<section class="flex flex-col gap-2">
+            ${sectionTitle('승인 대기 매장')}
+            <div class="adm-card overflow-hidden divide-y divide-slate-200">${pending.map(s => {
+                const o = s._owner;
+                return `<div class="px-4 py-3 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0"><span class="msr msr-18" aria-hidden="true">hourglass_top</span></span>
+                    <span class="min-w-0 flex-1">
+                        <span class="block text-sm font-extrabold text-slate-900 truncate">${esc(s.name || '(이름 없음)')}</span>
+                        <span class="block text-[11px] font-semibold text-slate-500 truncate mt-0.5">점주 ${esc(o ? o.name || '-' : '-')}${o && o.email ? ` (${esc(o.email)})` : ''} · ${esc(fmtDate(s.createdAt))}</span>
+                    </span>
+                    <span class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="go('store/${encodeURIComponent(s.id)}')" class="h-9 px-3 rounded-xl border border-slate-400 text-xs font-extrabold text-slate-800 press-effect">보기</button>
+                        <button type="button" onclick="approveStore('${esc(s.id)}')" class="h-9 px-3 rounded-xl bg-emerald-600 text-white text-xs font-extrabold press-effect">승인</button>
+                    </span>
+                </div>`;
+            }).join('')}</div>
+            <p class="text-[10px] font-semibold text-slate-500">점주가 가입 신청을 했습니다. 승인하면 바로 앱을 쓸 수 있습니다.</p>
+        </section>` : ''}
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <section class="flex flex-col gap-2">
                 ${sectionTitle('최근 가입한 매장')}
@@ -1067,7 +1088,7 @@ function setAccFilter(f) { A.ui.accFilter = f; go('accounts'); }
 
 // ---------- 매장 목록 ----------
 function renderStores() {
-    const filters = [['all', '전체'], ['active', '정상'], ['suspended', '정지'], ['auditing', '실사 중']];
+    const filters = [['all', '전체'], ['active', '정상'], ['pending', '승인 대기'], ['suspended', '정지'], ['auditing', '실사 중']];
     $('main').innerHTML = `
         <div class="flex flex-col sm:flex-row gap-2">
             <div class="relative flex-1">
@@ -1088,8 +1109,9 @@ function renderStores() {
 function renderStoreList() {
     const q = A.ui.storeQ.trim().toLowerCase();
     let list = A.stores.filter(s => {
-        if (A.ui.storeFilter === 'active' && s._suspended) return false;
+        if (A.ui.storeFilter === 'active' && (s._suspended || s._pending)) return false;
         if (A.ui.storeFilter === 'suspended' && !s._suspended) return false;
+        if (A.ui.storeFilter === 'pending' && !s._pending) return false;
         if (A.ui.storeFilter === 'auditing' && !s._auditing) return false;
         if (!q) return true;
         const hay = [s.name, s.joinCode, ...(s._members || []).filter(m => m.role === 'manager').flatMap(m => [m.name, m.email])].join(' ').toLowerCase();
@@ -1124,6 +1146,7 @@ function renderStore(storeId, sub) {
     const sid = encodeURIComponent(s.id);
     const actions = isSuper() ? `
         <div class="flex items-center gap-1.5 flex-wrap">
+            ${s._pending ? `<button type="button" onclick="approveStore('${esc(s.id)}')" class="h-9 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">check_circle</span>매장 승인</button>` : ''}
             ${s._suspended
                 ? `<button type="button" onclick="unsuspendStore('${esc(s.id)}')" class="h-9 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">play_circle</span>정지 해제</button>`
                 : `<button type="button" onclick="suspendStore('${esc(s.id)}')" class="h-9 px-3 rounded-xl border border-rose-300 text-rose-700 text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">block</span>매장 정지</button>`}
@@ -1135,15 +1158,17 @@ function renderStore(storeId, sub) {
         <button type="button" onclick="go('stores')" class="self-start h-9 pl-2 pr-3 -ml-2 rounded-full text-slate-700 text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-18" aria-hidden="true">arrow_back</span>매장 목록</button>
         <div class="adm-card p-4 sm:p-5 flex flex-col gap-3">
             <div class="flex items-start gap-3">
-                <span class="w-11 h-11 rounded-2xl ${s._suspended ? 'bg-rose-100 text-rose-800' : 'bg-blue-100 text-blue-900'} flex items-center justify-center shrink-0"><span class="msr msr-24" aria-hidden="true">${s._suspended ? 'block' : 'storefront'}</span></span>
+                <span class="w-11 h-11 rounded-2xl ${s._suspended ? 'bg-rose-100 text-rose-800' : s._pending ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-900'} flex items-center justify-center shrink-0"><span class="msr msr-24" aria-hidden="true">${s._suspended ? 'block' : s._pending ? 'hourglass_top' : 'storefront'}</span></span>
                 <div class="min-w-0 flex-1">
-                    <div class="flex items-center gap-1.5 flex-wrap"><h2 id="store-title" class="text-lg font-extrabold text-slate-900 break-words">${esc(s.name || '(이름 없음)')}</h2>${s._suspended ? badge('정지', 'red') : badge('정상', 'green')}${s._auditing ? badge('실사 중', 'amber') : ''}</div>
+                    <div class="flex items-center gap-1.5 flex-wrap"><h2 id="store-title" class="text-lg font-extrabold text-slate-900 break-words">${esc(s.name || '(이름 없음)')}</h2>${s._suspended ? badge('정지', 'red') : s._pending ? badge('승인 대기', 'amber') : badge('정상', 'green')}${s._auditing ? badge('실사 중', 'amber') : ''}</div>
                     <p class="text-xs font-semibold text-slate-500 mt-0.5">매장코드 <b class="font-mono text-slate-800">${esc(s.joinCode || '-')}</b> · 점주 ${esc(owner ? owner.name || '-' : '-')}${owner && owner.email ? ` (${esc(owner.email)})` : ''}</p>
                     <p class="text-[11px] font-semibold text-slate-500">가입 ${esc(fmtDate(s.createdAt))} · 직원 ${num(s._members.length)}명 · 마지막 접속 ${esc(rel(s._lastActive))}</p>
                 </div>
             </div>
             ${s._suspended ? `<div class="rounded-2xl bg-rose-50 border border-rose-200 px-4 py-3 text-xs font-semibold text-rose-900">
                 <b>${esc(fmtDT(s.suspendedAt))}</b> 정지됨${s.suspendReason ? ` · 사유: ${esc(s.suspendReason)}` : ''}<br>점주와 직원 모두 앱을 사용할 수 없습니다. 데이터는 그대로 보관됩니다.</div>` : ''}
+            ${s._pending ? `<div class="rounded-2xl bg-amber-50 border border-amber-200 px-4 py-3 text-xs font-semibold text-amber-900">
+                점주가 가입 신청을 했습니다. 아직 승인 전이라 앱을 쓸 수 없습니다.<br>아래 <b>매장 승인</b> 버튼을 누르면 바로 사용할 수 있습니다.</div>` : ''}
             ${actions}
         </div>
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">${STORE_TABS.map(([k, l]) => `<button type="button" onclick="go('store/${sid}/${k}')" class="adm-sub press-effect ${sub === k ? 'adm-sub-on' : ''}">${l}${k === 'staff' ? ` ${num(s._members.length)}` : ''}${k === 'audit' && s._auditing ? ' ●' : ''}</button>`).join('')}</div>
@@ -1589,6 +1614,25 @@ async function unsuspendStore(storeId) {
             await refreshStore(storeId);
             route();
             toast('매장 정지를 해제했습니다.', 'success');
+        }
+    });
+}
+async function approveStore(storeId) {
+    const s = A.storeMap.get(storeId);
+    if (!s) return;
+    const owner = s._owner;
+    await askDialog({
+        title: `'${s.name}' 매장 승인`,
+        message: `점주 ${owner ? owner.name || '-' : '-'}${owner && owner.email ? ` (${owner.email})` : ''} 님의 가입 신청을 승인합니다.\n승인하면 점주가 바로 앱을 사용할 수 있고, 매장코드로 직원도 합류할 수 있습니다.`,
+        confirmText: '매장 승인',
+        onConfirm: async () => {
+            await commitOps(
+                [{ type: 'update', ref: storeDoc(storeId), data: { status: 'active', approvedAt: Date.now(), approvedBy: A.me.uid } }],
+                newLog('store_approve', { storeId, storeName: s.name })
+            );
+            await refreshStore(storeId);
+            route();
+            toast('매장을 승인했습니다.', 'success');
         }
     });
 }
