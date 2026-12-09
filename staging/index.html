@@ -19,7 +19,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.10-2';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.10-3';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -2545,7 +2545,7 @@
             <input id="barcode-image-file-input" type="file" accept="image/*" class="hidden" onchange="handleBarcodeImageFileSelected(event)">
             <input id="barcode-camera-file-input" type="file" accept="image/*" capture="environment" class="hidden" onchange="handleBarcodeImageFileSelected(event)">
 
-            <div class="relative w-full h-52 bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 flex items-center justify-center">
+            <div class="relative w-full aspect-square bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 flex items-center justify-center">
                 <video id="barcode-hidden-video" playsinline webkit-playsinline muted autoplay disablepictureinpicture class="absolute inset-0 w-full h-full object-cover bg-slate-950" style="position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;"></video>
                 <canvas id="barcode-capture-canvas" class="hidden"></canvas>
                 <button id="barcode-tap-to-start" type="button" onclick="onBarcodeTapToStart()" class="hidden absolute inset-0 z-10 bg-slate-950/70 text-white text-sm font-extrabold flex flex-col items-center justify-center gap-1">
