@@ -19,7 +19,7 @@
     <title>스마트 재고관리 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.10-5';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.10-6';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -657,7 +657,7 @@
                             <input id="signup-store-code" type="text" autocapitalize="characters" placeholder="예: K7Q2-M9XA" class="flex-1 min-w-0 h-11 px-3.5 rounded-xl bg-slate-50 focus:bg-white border border-slate-200 focus:border-blue-500 text-xs font-mono font-extrabold uppercase tracking-wider text-slate-900 focus:outline-none">
                             <button type="button" onclick="regenerateStoreCodeInput('signup-store-code')" class="auth-code-btn bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold shrink-0 inline-flex items-center gap-1 press-effect md-keep-shape"><span class="msr msr-20" aria-hidden="true">refresh</span>새 코드</button>
                         </div>
-                        <p class="auth-hint">직원이 이 코드로 매장에 들어와요. 아는 사람은 누구나 들어올 수 있으니 남에게 알리지 마세요. (영문·숫자·하이픈 6~20자)</p>
+                        <p class="auth-hint">이 코드로 직원이 매장에 들어와요. 남에게 알리지 마세요. (영문·숫자·하이픈 6~20자)</p>
                     </div>
                 </div>
 
@@ -715,7 +715,7 @@
         <div class="auth-sheet bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-col gap-4 max-h-[92vh] overflow-y-auto">
             <div>
                 <h3 class="font-extrabold text-slate-900">매장 연결</h3>
-                <p class="auth-sub">이 계정은 아직 매장에 연결되어 있지 않습니다. 매장을 만들거나 매장코드로 합류해 주세요.</p>
+                <p class="auth-sub">아직 매장에 연결되지 않았어요. 매장을 만들거나 매장코드로 합류해 주세요.</p>
                 <p id="onboard-account-label" class="text-[14px] font-bold text-slate-700 mt-1"></p>
             </div>
             <div id="onboard-message" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2.5 text-[14px] font-bold text-rose-800 leading-relaxed"></div>
@@ -1012,7 +1012,7 @@
                 <div class="w-full h-2 rounded-full bg-white overflow-hidden"><div id="rcv-progress-bar" class="h-full bg-blue-600 rounded-full" style="width:0%"></div></div>
                 <div id="rcv-progress-chips" class="flex flex-wrap gap-1.5"></div>
                 <div id="rcv-inspectors" class="hidden flex-wrap items-center gap-1.5 pt-0.5"></div>
-                <p id="rcv-scan-hint" class="text-[13px] font-bold text-blue-900">바코드를 찍으면 전표 수량이 칸에 채워져요. 맞으면 아래 [저장]을 눌러 주세요(자동 저장 안 함). 다르면 수량을 고치고 저장하세요.</p>
+                <p id="rcv-scan-hint" class="text-[13px] font-bold text-blue-900">바코드를 찍으면 전표 수량이 칸에 채워져요. 맞으면 [저장], 다르면 수량을 고치고 [저장]을 눌러요.</p>
             </section>
 
             <div id="rcv-slip-bar" class="hidden flex-col gap-1.5">
@@ -1132,7 +1132,7 @@
             </div>
 
             <!-- 필터 탭 -->
-            <p id="ws-search-scope" class="hidden -mb-1 text-[13px] font-extrabold text-blue-800">전체 상품에서 찾는 중이에요 (필터는 검색을 지우면 다시 적용돼요)</p>
+            <p id="ws-search-scope" class="hidden -mb-1 text-[13px] font-extrabold text-blue-800">전체 상품에서 찾는 중 (검색을 지우면 필터로 돌아가요)</p>
             <div id="ws-filter-row" class="ws2-flt">
                 <button type="button" data-ws-filter="all" onclick="setWorkspaceFilter('all')" class="ws-filter-btn ws2-f md-keep-shape press-effect ws2-f-on">전체<em data-ws-count="all"></em></button>
                 <button type="button" data-ws-filter="unchecked" onclick="setWorkspaceFilter('unchecked')" class="ws-filter-btn ws2-f md-keep-shape press-effect">남은 것<em data-ws-count="unchecked"></em></button>
@@ -1250,7 +1250,7 @@
     <div id="modal-ws-logout" onclick="if(event.target === this) closeModal('modal-ws-logout')" class="hidden fixed inset-0 z-[96] bg-slate-900/60 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="ws-logout-title">
         <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl flex flex-col gap-3" style="padding-bottom: max(20px, env(safe-area-inset-bottom));">
             <h3 id="ws-logout-title" class="text-lg font-extrabold text-slate-900">로그아웃할까요?</h3>
-            <p class="text-[15px] font-semibold text-slate-700">저장한 수량은 그대로 남아 있어요. 다시 로그인하면 이어서 셀 수 있어요.</p>
+            <p class="text-[15px] font-semibold text-slate-700">저장한 수량은 그대로예요. 다시 로그인하면 이어서 셀 수 있어요.</p>
             <button type="button" onclick="closeModal('modal-ws-logout'); handleLogout()" class="w-full h-12 rounded-2xl bg-slate-800 text-white text-[15px] font-extrabold press-effect md-keep-shape">로그아웃</button>
             <button type="button" onclick="closeModal('modal-ws-logout')" class="w-full h-12 rounded-2xl border border-slate-300 text-slate-800 text-[15px] font-extrabold press-effect md-keep-shape">취소</button>
         </div>
@@ -1274,7 +1274,7 @@
             <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-3.5 flex flex-col gap-1.5">
                 <p class="text-xs font-extrabold text-rose-900">리포트 없이 삭제되며 되돌릴 수 없습니다.</p>
                 <p id="delete-audit-summary" class="text-[11px] font-semibold text-slate-700 leading-relaxed"></p>
-                <p class="text-[11px] font-semibold text-slate-500 leading-relaxed">참여 중인 다른 근무자 화면에서도 바로 사라집니다. 카테고리 품목과 제품 사진은 그대로 유지됩니다.</p>
+                <p class="text-[11px] font-semibold text-slate-500 leading-relaxed">다른 직원 화면에서도 바로 사라져요. 카테고리 품목과 상품 사진은 그대로예요.</p>
             </div>
 
             <label class="flex items-start gap-2 cursor-pointer select-none">
@@ -1318,7 +1318,7 @@
             <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-3.5 flex flex-col gap-1.5">
                 <p class="text-xs font-extrabold text-rose-900">완료하면 이번 재고조사는 더 이상 고칠 수 없습니다.</p>
                 <p id="confirm-complete-audit-summary" class="text-[11px] font-semibold text-slate-700 leading-relaxed">
-                    완료 확정 시 현재 재고조사 내역이 최종 마감되며, 이후 수량 변경이나 다시 진행하기가 불가능합니다.
+                    완료하면 지금 재고조사가 마감돼요. 이후에는 수량 변경·다시 하기가 안 돼요.
                 </p>
             </div>
 
@@ -1353,7 +1353,7 @@
                         <span id="store-code-role-hint" class="text-[10px] font-extrabold text-blue-600">점주/매니저 변경 가능</span>
                     </div>
                     <input id="input-store-code" type="text" autocapitalize="characters" placeholder="예: K7Q2-M9XA" class="w-full h-11 px-3.5 rounded-xl border border-blue-200 bg-blue-50/30 focus:bg-white focus:border-blue-500 text-sm font-mono font-extrabold uppercase tracking-wider text-slate-900 focus:outline-none">
-                    <p id="store-code-change-note" class="text-[10px] font-semibold text-slate-500 mt-1">코드를 바꾸면 예전 코드로는 더 이상 합류할 수 없습니다. 이미 합류한 직원은 그대로 유지됩니다.</p>
+                    <p id="store-code-change-note" class="text-[10px] font-semibold text-slate-500 mt-1">코드를 바꾸면 예전 코드로는 합류할 수 없어요. 이미 합류한 직원은 그대로예요.</p>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-600 mb-1">내 이름</label>
@@ -1397,7 +1397,7 @@
             </div>
             <div class="rounded-2xl bg-blue-100 text-blue-950 px-3.5 py-3 text-[11px] font-semibold leading-relaxed flex gap-2">
                 <span class="msr msr-18 shrink-0" aria-hidden="true">auto_awesome</span>
-                <span>점주가 등록한 품목 중 공용 DB에 없는 상품은 자동으로 추가되고, 다른 매장에서 같은 바코드를 넣으면 상품명·판매가·사진이 자동으로 채워집니다. 매장 카테고리의 품목 정보는 매장마다 따로 관리됩니다.</span>
+                <span>새 상품은 공용 DB에 자동 등록돼요. 다른 매장에서 같은 바코드를 넣으면 상품명·판매가·사진이 자동으로 채워져요. (매장별 품목 정보는 따로 관리돼요.)</span>
             </div>
             <form onsubmit="event.preventDefault(); searchProductMaster();" class="flex items-center gap-2">
                 <div class="relative flex-1 min-w-0">
@@ -1444,7 +1444,7 @@
             <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
                     <h3 id="pack-title" class="text-base font-extrabold text-slate-900">박스 바코드 연결</h3>
-                    <p class="text-[11px] font-semibold text-slate-500 mt-0.5">박스(묶음) 바코드를 낱개 상품과 연결하면, 다음부터 박스를 찍을 때 들어 있는 개수만큼 한 번에 셉니다. 매장 직원 모두에게 적용됩니다.</p>
+                    <p class="text-[11px] font-semibold text-slate-500 mt-0.5">박스 바코드를 낱개 상품과 연결하면, 다음부터 박스를 찍을 때 든 개수만큼 한 번에 세요. 매장 직원 모두에게 적용돼요.</p>
                 </div>
                 <button type="button" onclick="rcvPackClose()" class="w-10 h-10 -mr-1 rounded-full text-slate-600 flex items-center justify-center press-effect shrink-0" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
             </div>
@@ -1491,7 +1491,7 @@
                 <div id="rcv-engine-box" class="hidden rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-3 flex flex-col gap-1.5">
                     <p id="rcv-engine-text" class="text-xs font-extrabold text-slate-800">전표 인식 엔진 준비 중…</p>
                     <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden"><div id="rcv-engine-bar" class="h-full bg-blue-600 rounded-full" style="width:0%"></div></div>
-                    <p class="text-[10px] font-semibold text-slate-500">처음 한 번만 약 40MB를 내려받습니다 (휴대폰은 와이파이 권장). 다음부터는 이 기기에 저장된 엔진을 씁니다.</p>
+                    <p class="text-[10px] font-semibold text-slate-500">처음 한 번만 약 40MB를 받아요(와이파이 권장). 다음부터는 저장된 걸 써요.</p>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2">
@@ -1502,7 +1502,7 @@
                         <span class="msr msr-24" aria-hidden="true">photo_library</span>앨범에서 선택
                     </button>
                 </div>
-                <p class="text-[11px] font-semibold text-slate-500 leading-relaxed -mt-1">📌 전표 한 장이 화면에 꽉 차게, 위에서 똑바로 찍어 주세요. 그림자·빛 반사가 적을수록 정확합니다.</p>
+                <p class="text-[11px] font-semibold text-slate-500 leading-relaxed -mt-1">📌 전표 한 장을 화면에 꽉 차게, 위에서 똑바로 찍어요. 그림자·빛 반사가 적을수록 정확해요.</p>
 
                 <div id="rcv-pages" class="flex flex-col gap-2.5"></div>
 
@@ -1583,7 +1583,7 @@
             <h3 id="scan-unknown-title" class="flex-1 min-w-0 truncate text-[17px] font-extrabold text-slate-900">처음 보는 바코드</h3>
         </div>
         <div class="flex-1 overflow-y-auto overscroll-contain px-4 pt-4 pb-6 flex flex-col gap-3">
-            <p class="text-[14px] font-bold text-slate-600">✅ 바코드를 읽었어요. 아래에서 고르는 동안 카메라는 다른 바코드를 읽지 않아요.</p>
+            <p class="text-[14px] font-bold text-slate-600">✅ 바코드를 읽었어요. 고르는 동안 카메라는 멈춰 있어요.</p>
             <div id="scan-unknown-slot" class="flex flex-col gap-3"></div>
             <button type="button" onclick="unknownPageBack()" class="mt-1 h-12 rounded-2xl border border-slate-300 border-solid bg-white text-slate-800 text-[15px] font-extrabold inline-flex items-center justify-center gap-1.5 press-effect md-keep-shape"><span class="msr msr-20" aria-hidden="true">barcode_scanner</span>다시 스캔</button>
         </div>
@@ -1772,7 +1772,7 @@
             </div>
             <div class="flex flex-col gap-1.5" data-voice-test>
                 <span class="text-sm font-extrabold text-slate-700">소리 시험</span>
-                <span class="text-[13px] font-semibold text-slate-600 leading-snug">하나씩 눌러 들어 보세요. 소리가 작아지는 번호를 알려 주세요. 상품을 찍고 소리가 작아졌다면 바로 [음성 기록 보기]를 눌러 화면을 찍어 보내 주세요.</span>
+                <span class="text-[13px] font-semibold text-slate-600 leading-snug">하나씩 눌러 들어 보고, 소리가 작아지는 번호를 알려 주세요. 상품을 찍고 소리가 작아지면 [음성 기록 보기]를 눌러 화면을 찍어 보내 주세요.</span>
                 <div class="grid grid-cols-3 gap-2">
                     <button type="button" data-voice-test-btn="beep" onclick="voiceSoundTest('beep')" class="h-12 rounded-xl border border-solid border-slate-300 bg-white text-slate-800 text-[13px] font-extrabold leading-tight press-effect md-keep-shape">① 삑<br>+ 안내</button>
                     <button type="button" data-voice-test-btn="none" onclick="voiceSoundTest('none')" class="h-12 rounded-xl border border-solid border-slate-300 bg-white text-slate-800 text-[13px] font-extrabold leading-tight press-effect md-keep-shape">② 안내만</button>
@@ -1897,7 +1897,7 @@
                 <h3 class="text-lg font-extrabold text-slate-900">전표양식 관리</h3>
                 <button type="button" onclick="closeModal('modal-slip-forms')" class="w-10 h-10 -mr-1 rounded-full text-slate-600 flex items-center justify-center press-effect shrink-0" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
             </div>
-            <p class="shrink-0 text-[14px] font-semibold text-slate-600 -mt-1.5 leading-relaxed">받는 매입전표의 모양(양식)을 등록해 두면, 같은 모양 전표는 칸 위치를 기억해서 읽어요. 등록하지 않은 전표로 검수를 시작하면 그 사진이 자동으로 등록돼요. 같은 모양은 한 번만 등록돼요.</p>
+            <p class="shrink-0 text-[14px] font-semibold text-slate-600 -mt-1.5 leading-relaxed">전표 양식을 등록해 두면 같은 모양 전표의 칸 위치를 기억해서 읽어요. 새 전표로 검수를 시작하면 그 사진이 양식으로 자동 등록돼요(같은 모양은 한 번만).</p>
             <p class="shrink-0 -mt-1 rounded-xl bg-blue-50 px-3 py-2 text-[13px] font-bold text-blue-800 inline-flex items-start gap-1.5"><span class="msr msr-18 mt-px" aria-hidden="true">group</span><span>점주·직원 누가 등록해도 우리 매장 모든 분이 같은 양식을 함께 써요.</span></p>
             <input id="slip-form-file" type="file" accept="image/*" class="hidden" onchange="onSlipFormPhotoPicked(event)">
             <button id="btn-slip-form-add" type="button" onclick="pickSlipFormPhoto()" class="shrink-0 w-full h-12 rounded-2xl bg-blue-600 text-white text-[15px] font-extrabold inline-flex items-center justify-center gap-1.5 press-effect md-keep-shape">
@@ -1951,7 +1951,7 @@
             </section>
             <section class="flex flex-col gap-2">
                 <p class="text-[15px] font-extrabold text-slate-900"><span class="inline-flex w-6 h-6 rounded-full bg-blue-600 text-white text-[13px] items-center justify-center mr-1">2</span>같은 숫자가 적힌 칸을 눌러 주세요</p>
-                <p class="text-[13px] font-semibold text-slate-600 leading-snug -mt-1">전표의 숫자 칸을 왼쪽부터 차례로 보여 줘요. 위에서부터 전표 첫 줄, 둘째 줄… 숫자예요. 금액 칸은 고를 수 없어요.</p>
+                <p class="text-[13px] font-semibold text-slate-600 leading-snug -mt-1">전표의 숫자 칸을 위·왼쪽부터 차례로 보여 줘요. 금액 칸은 고를 수 없어요.</p>
                 <div id="slip-col-cards" class="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 snap-x"></div>
                 <p id="slip-col-sel-text" class="text-[14px] font-bold text-slate-700"></p>
             </section>
@@ -2005,7 +2005,7 @@
                 </div>
                 <label class="inline-flex items-start gap-2 cursor-pointer select-none">
                     <input id="notice-edit-pinned" type="checkbox" class="w-4 h-4 mt-0.5 rounded-sm accent-blue-600 shrink-0">
-                    <span class="text-xs font-bold text-slate-800">상단 고정 · 중요 공지<span class="block text-[10px] font-semibold text-slate-500 mt-0.5">맨 위에 표시하고, 아직 안 읽은 직원에게는 접속할 때 한 번 띄워 줍니다.</span></span>
+                    <span class="text-xs font-bold text-slate-800">상단 고정 · 중요 공지<span class="block text-[10px] font-semibold text-slate-500 mt-0.5">맨 위에 보이고, 안 읽은 직원에게는 접속할 때 한 번 띄워 줘요.</span></span>
                 </label>
                 <button id="notice-edit-save" type="button" onclick="saveNotice()" class="w-full h-12 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold press-effect disabled:opacity-60">저장</button>
             </div>
@@ -2084,7 +2084,7 @@
                             <span id="new-audit-notice-count" class="text-[10px] font-semibold text-slate-400">0 / 1000</span>
                         </div>
                         <textarea id="new-audit-notice" rows="3" maxlength="1000" oninput="updateAuditNoticeCounter('new-audit-notice','new-audit-notice-count')" placeholder="예) 유통기한 임박 상품은 따로 빼 주세요. 진열대 뒤쪽 재고까지 세어 주세요." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 resize-y"></textarea>
-                        <p class="text-[10px] font-semibold text-slate-500 mt-1">참여하는 직원이 재고조사 화면에 들어오면 먼저 보여 줍니다. 재고조사 중에도 고칠 수 있습니다.</p>
+                        <p class="text-[10px] font-semibold text-slate-500 mt-1">직원이 재고조사에 들어오면 먼저 보여 줘요. 진행 중에도 고칠 수 있어요.</p>
                     </div>
                 </div>
             </details>
@@ -2123,7 +2123,7 @@
             <p id="join-assigned-breakdown" class="-mt-1.5 text-[11px] font-bold text-slate-500 text-center leading-relaxed"></p>
             <div id="join-quota-section" class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 flex flex-col gap-2.5">
                 <div id="join-quota-picker" data-label="내가 맡을 목표 품목수"></div>
-                <p class="text-[10px] font-semibold text-slate-500 leading-relaxed">여러 명이 동시에 [참여하기]를 눌러도 선착순으로 처리되어, 남은 미배정 수량보다 많이 배정되지 않습니다.</p>
+                <p class="text-[10px] font-semibold text-slate-500 leading-relaxed">여러 명이 같이 눌러도 선착순으로 배정돼요. 남은 양보다 많이 배정되지 않아요.</p>
             </div>
             <div id="join-no-remaining" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-xs font-bold text-amber-800 leading-relaxed">
                 모든 품목이 이미 배정되었습니다. 전체 보기 모드로 참여합니다.<br><span class="text-[11px] font-semibold text-amber-700">아직 아무도 스캔하지 않은 품목을 찍으면 내 실적으로 집계됩니다.</span>
@@ -2209,7 +2209,7 @@
                         <select id="select-cat-name-dropdown" onchange="onCategoryDropdownChange()" aria-label="카테고리 이름" class="w-full h-14 pl-4 pr-10 rounded-2xl border border-slate-300 border-solid bg-white text-base font-extrabold text-slate-900 appearance-none focus:outline-none focus:border-blue-500 md-keep-shape"></select>
                         <span class="msr msr-20 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true">expand_more</span>
                     </div>
-                    <p id="cat-name-duplicate-warning" class="hidden text-[13px] font-bold text-rose-600">⚠️ 이미 동일한 이름의 카테고리가 등록되어 있습니다. 다른 카테고리를 선택해 주세요.</p>
+                    <p id="cat-name-duplicate-warning" class="hidden text-[13px] font-bold text-rose-600">⚠️ 같은 이름의 카테고리가 이미 있어요. 다른 걸 선택해 주세요.</p>
                 </section>
 
                 <!-- 품목 넣기: 한꺼번에 가져오기 · 바코드 스캔 · 직접 입력 -->
@@ -2389,7 +2389,7 @@
             <div class="rounded-2xl bg-blue-50/80 border border-blue-200/90 p-3 text-[11px] font-semibold text-blue-900 leading-relaxed">
                 • 첫 줄 머리글로 열을 자동 인식합니다: <strong class="font-extrabold">상품코드(바코드) / 상품명 / 가격(판매가)</strong> — 열 순서·다른 열(번호, 분류 등)은 상관없습니다.<br>
                 • 구글 시트 공유 설정에서 <strong class="font-extrabold">‘링크가 있는 모든 사용자(뷰어)’</strong> 권한을 허용해 주세요.<br>
-                • 시트 편집 화면 주소창의 링크(…/edit)를 그대로 붙여넣으면 됩니다. 특정 탭은 그 탭을 연 상태의 링크(…#gid=숫자)를 사용하세요.
+                • 시트 편집 화면 주소(…/edit)를 그대로 붙여넣어요. 특정 탭은 그 탭을 연 주소(…#gid=숫자)를 쓰세요.
             </div>
 
             <div>
@@ -2433,7 +2433,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <h3 class="text-base font-extrabold text-slate-900">⚙️ 전체 카테고리 목록 편집</h3>
-                    <p class="text-[11px] text-slate-500 mt-0.5">드롭다운에 표시되는 카테고리 목록을 추가·이름 변경·삭제합니다.</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">카테고리 목록을 추가·이름 변경·삭제해요.</p>
                 </div>
                 <button type="button" onclick="closeModal('modal-category-preset-editor')" class="w-10 h-10 -mr-1 rounded-full text-slate-600 flex items-center justify-center press-effect" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
             </div>
