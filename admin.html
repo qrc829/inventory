@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>스마트 재고관리 관리자</title>
+    <title>스마트 조사 관리자</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.10-4';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.14-3';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -444,7 +444,7 @@
         <form onsubmit="event.preventDefault(); doLogin();" class="bg-white w-full rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-xl flex flex-col gap-4">
             <div class="flex flex-col items-center text-center gap-2">
                 <div class="w-14 h-14 rounded-2xl bg-blue-100 text-blue-900 flex items-center justify-center"><span class="msr msr-28" aria-hidden="true">admin_panel_settings</span></div>
-                <h1 class="text-lg font-extrabold text-slate-900">스마트 재고관리 관리자</h1>
+                <h1 class="text-lg font-extrabold text-slate-900">스마트 조사 관리자</h1>
                 <p class="text-xs font-semibold text-slate-500">관리자로 지정된 계정만 이용할 수 있습니다.</p>
             </div>
             <div>
@@ -575,7 +575,7 @@
 
 <script>
 // ==========================================
-// 스마트 재고관리 — 마스터 관리자 페이지
+// 스마트 조사 — 마스터 관리자 페이지
 // 최고관리자: 조회 + 정지·해제, 매장 정보 변경, 점주 변경, 역할 변경, 내보내기, 실사 강제 종료, 관리자 지정
 // 운영자: 조회 + 비밀번호 재설정 메일 + 관리자 메모
 // 권한은 화면이 아니라 보안 규칙(firestore.rules)이 서버에서 확인합니다.
@@ -1011,7 +1011,7 @@ function storeRowHtml(s, right = '') {
         <span class="w-9 h-9 rounded-xl ${s._suspended ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-700'} flex items-center justify-center shrink-0"><span class="msr msr-18" aria-hidden="true">${s._suspended ? 'block' : 'storefront'}</span></span>
         <span class="min-w-0 flex-1">
             <span class="flex items-center gap-1.5 flex-wrap"><span class="text-sm font-extrabold text-slate-900 truncate">${esc(s.name || '(이름 없음)')}</span>${s._suspended ? badge('정지', 'red') : ''}${s._pending ? badge('승인 대기', 'amber') : ''}${s._auditing ? badge('실사 중', 'amber') : ''}</span>
-            <span class="block text-[11px] font-semibold text-slate-500 truncate mt-0.5">${esc(s.joinCode || '-')} · 점주 ${esc(owner ? owner.name || '-' : '-')}${owner && owner.email ? ` (${esc(owner.email)})` : ''}</span>
+            <span class="block text-[11px] font-semibold text-slate-500 truncate mt-0.5">점주 ${esc(owner ? owner.name || '-' : '-')}${owner && owner.email ? ` (${esc(owner.email)})` : ''}</span>
         </span>
         <span class="text-right shrink-0">${right}</span>
     </button>`;
@@ -1093,7 +1093,7 @@ function renderStores() {
         <div class="flex flex-col sm:flex-row gap-2">
             <div class="relative flex-1">
                 <span class="msr msr-18 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true">search</span>
-                <input id="store-q" type="search" value="${esc(A.ui.storeQ)}" oninput="A.ui.storeQ=this.value; renderStoreList()" placeholder="매장명 · 매장코드 · 점주 이름/이메일" class="adm-input pl-10">
+                <input id="store-q" type="search" value="${esc(A.ui.storeQ)}" oninput="A.ui.storeQ=this.value; renderStoreList()" placeholder="매장명 · 점주 이름/이메일" class="adm-input pl-10">
             </div>
             <select id="store-sort" onchange="A.ui.storeSort=this.value; renderStoreList()" class="adm-input sm:w-auto">
                 <option value="created" ${A.ui.storeSort === 'created' ? 'selected' : ''}>가입 최신순</option>
@@ -1114,7 +1114,7 @@ function renderStoreList() {
         if (A.ui.storeFilter === 'pending' && !s._pending) return false;
         if (A.ui.storeFilter === 'auditing' && !s._auditing) return false;
         if (!q) return true;
-        const hay = [s.name, s.joinCode, ...(s._members || []).filter(m => m.role === 'manager').flatMap(m => [m.name, m.email])].join(' ').toLowerCase();
+        const hay = [s.name, ...(s._members || []).filter(m => m.role === 'manager').flatMap(m => [m.name, m.email])].join(' ').toLowerCase();
         return hay.includes(q);
     });
     const sorters = {
@@ -1151,7 +1151,6 @@ function renderStore(storeId, sub) {
                 ? `<button type="button" onclick="unsuspendStore('${esc(s.id)}')" class="h-9 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">play_circle</span>정지 해제</button>`
                 : `<button type="button" onclick="suspendStore('${esc(s.id)}')" class="h-9 px-3 rounded-xl border border-rose-300 text-rose-700 text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">block</span>매장 정지</button>`}
             <button type="button" onclick="renameStore('${esc(s.id)}')" class="h-9 px-3 rounded-xl border border-slate-400 text-slate-800 text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">edit</span>매장명</button>
-            <button type="button" onclick="changeStoreCode('${esc(s.id)}')" class="h-9 px-3 rounded-xl border border-slate-400 text-slate-800 text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">key</span>매장코드</button>
             <button type="button" onclick="transferOwner('${esc(s.id)}')" class="h-9 px-3 rounded-xl border border-slate-400 text-slate-800 text-xs font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">swap_horiz</span>점주 변경</button>
         </div>` : '';
     $('main').innerHTML = `
@@ -1161,7 +1160,7 @@ function renderStore(storeId, sub) {
                 <span class="w-11 h-11 rounded-2xl ${s._suspended ? 'bg-rose-100 text-rose-800' : s._pending ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-900'} flex items-center justify-center shrink-0"><span class="msr msr-24" aria-hidden="true">${s._suspended ? 'block' : s._pending ? 'hourglass_top' : 'storefront'}</span></span>
                 <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-1.5 flex-wrap"><h2 id="store-title" class="text-lg font-extrabold text-slate-900 break-words">${esc(s.name || '(이름 없음)')}</h2>${s._suspended ? badge('정지', 'red') : s._pending ? badge('승인 대기', 'amber') : badge('정상', 'green')}${s._auditing ? badge('실사 중', 'amber') : ''}</div>
-                    <p class="text-xs font-semibold text-slate-500 mt-0.5">매장코드 <b class="font-mono text-slate-800">${esc(s.joinCode || '-')}</b> · 점주 ${esc(owner ? owner.name || '-' : '-')}${owner && owner.email ? ` (${esc(owner.email)})` : ''}</p>
+                    <p class="text-xs font-semibold text-slate-500 mt-0.5">점주 ${esc(owner ? owner.name || '-' : '-')}${owner && owner.email ? ` (${esc(owner.email)})` : ''}</p>
                     <p class="text-[11px] font-semibold text-slate-500">가입 ${esc(fmtDate(s.createdAt))} · 직원 ${num(s._members.length)}명 · 마지막 접속 ${esc(rel(s._lastActive))}</p>
                 </div>
             </div>
@@ -1190,7 +1189,6 @@ async function renderStoreOverview(s) {
     const el = $('store-body');
     const info = [
         ['매장 ID', `<span class="font-mono">${esc(s.id)}</span>`],
-        ['매장코드', `<span class="font-mono">${esc(s.joinCode || '-')}</span>`],
         ['가입일', esc(fmtDT(s.createdAt))],
         ['점주', s._owner ? `${esc(s._owner.name || '-')} · ${esc(s._owner.email || '')}` : '-'],
         ['점주 / 스태프', `${num(s._members.filter(m => m.role === 'manager').length)}명 / ${num(s._staffCount)}명`],
@@ -1203,7 +1201,7 @@ async function renderStoreOverview(s) {
         <div class="adm-card p-4 flex flex-col gap-2">
             <div class="flex items-center justify-between gap-2"><h3 class="text-sm font-extrabold text-slate-900">관리자 메모</h3><span id="memo-meta" class="text-[10px] font-semibold text-slate-500"></span></div>
             <p class="text-[11px] font-semibold text-slate-500">관리자끼리만 보입니다. 매장에는 보이지 않습니다.</p>
-            <textarea id="memo-text" rows="4" maxlength="2000" placeholder="예) 2026.11 전화 문의 — 매장코드 재발급" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 resize-y" disabled></textarea>
+            <textarea id="memo-text" rows="4" maxlength="2000" placeholder="예) 2026.11 전화 문의 — 직원 가입 안내" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold text-slate-900 resize-y" disabled></textarea>
             <button id="btn-memo-save" type="button" onclick="saveMemo('${esc(s.id)}')" class="self-end h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold press-effect disabled:opacity-60" disabled>메모 저장</button>
         </div>`;
     const c = storeCache(s.id);
@@ -1623,7 +1621,7 @@ async function approveStore(storeId) {
     const owner = s._owner;
     await askDialog({
         title: `'${s.name}' 매장 승인`,
-        message: `점주 ${owner ? owner.name || '-' : '-'}${owner && owner.email ? ` (${owner.email})` : ''} 님의 가입 신청을 승인합니다.\n승인하면 점주가 바로 앱을 사용할 수 있고, 매장코드로 직원도 합류할 수 있습니다.`,
+        message: `점주 ${owner ? owner.name || '-' : '-'}${owner && owner.email ? ` (${owner.email})` : ''} 님의 가입 신청을 승인합니다.\n승인하면 점주가 바로 앱을 사용할 수 있고, 초대 링크로 직원을 받을 수 있습니다.`,
         confirmText: '매장 승인',
         onConfirm: async () => {
             await commitOps(
@@ -1654,42 +1652,11 @@ async function renameStore(storeId) {
         }
     });
 }
-function generateStoreCode() {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    const buf = new Uint32Array(8);
-    crypto.getRandomValues(buf);
-    const s = Array.from(buf, x => chars[x % chars.length]).join('');
-    return `${s.slice(0, 4)}-${s.slice(4)}`;
-}
-async function changeStoreCode(storeId) {
-    const s = A.storeMap.get(storeId);
-    if (!s) return;
-    await askDialog({
-        title: '매장코드 변경',
-        message: `지금 코드: ${s.joinCode || '-'}\n바꾸면 옛 코드로는 더 이상 합류할 수 없습니다. 이미 합류한 직원은 영향이 없습니다.\n코드가 외부에 알려졌을 때 사용하세요.`,
-        fields: [{ id: 'code', label: '새 매장코드 (영문 대문자·숫자·하이픈 6~20자)', value: generateStoreCode(), max: 20 }],
-        confirmText: '변경',
-        onConfirm: async v => {
-            const code = v.code.toUpperCase().replace(/\s+/g, '');
-            if (!/^[A-Z0-9-]{6,20}$/.test(code)) return '영문 대문자·숫자·하이픈으로 6~20자를 입력해 주세요.';
-            if (code === s.joinCode) return '지금과 같은 코드입니다.';
-            const ex = await F.getDoc(F.doc(db, 'joinCodes', code));
-            if (ex.exists()) return '이미 다른 매장이 쓰는 코드입니다. 다른 코드를 입력해 주세요.';
-            const ops = [{ type: 'set', ref: F.doc(db, 'joinCodes', code), data: { storeId, storeName: s.name || '' } }];
-            if (s.joinCode) ops.push({ type: 'delete', ref: F.doc(db, 'joinCodes', s.joinCode) });
-            ops.push({ type: 'update', ref: storeDoc(storeId), data: { joinCode: code, updatedAt: Date.now() } });
-            await commitOps(ops, newLog('store_code', { storeId, storeName: s.name, detail: `${s.joinCode || '-'} → ${code}` }));
-            await refreshStore(storeId);
-            route();
-            toast(`매장코드를 ${code} 로 바꿨습니다. 점주에게 알려 주세요.`, 'success');
-        }
-    });
-}
 async function transferOwner(storeId) {
     const s = A.storeMap.get(storeId);
     if (!s) return;
     const candidates = s._members.filter(m => m.uid !== s.ownerUid && m.suspended !== true);
-    if (!candidates.length) { toast('점주로 지정할 다른 직원이 없습니다. 먼저 새 점주가 매장코드로 합류해야 합니다.', 'error'); return; }
+    if (!candidates.length) { toast('점주로 지정할 다른 직원이 없습니다. 먼저 새 점주가 초대 링크로 직원 가입을 해야 합니다.', 'error'); return; }
     const old = s._owner;
     await askDialog({
         title: '점주 변경',
@@ -1777,7 +1744,7 @@ async function removeMember(storeId, uid) {
     if (s.ownerUid === uid) { toast('점주는 내보낼 수 없습니다. [점주 변경]을 먼저 해 주세요.', 'error'); return; }
     await askDialog({
         title: `${m.name || ''} 님을 매장에서 내보내기`,
-        message: `'${s.name}' 매장에서 내보냅니다. 계정은 남아 있어 매장코드로 다시 합류할 수 있습니다.\n다시 합류하지 못하게 하려면 [계정 정지]를 쓰거나 매장코드를 바꾸세요.`,
+        message: `'${s.name}' 매장에서 내보냅니다. 계정은 남아 있어 초대 링크로 다시 가입을 요청할 수 있습니다(점주 승인 필요).\n다시 못 들어오게 하려면 [계정 정지]를 쓰세요.`,
         confirmText: '내보내기', danger: true,
         onConfirm: async () => {
             await commitOps([{ type: 'delete', ref: memberDoc(storeId, uid) }],
@@ -2817,7 +2784,7 @@ function renderAdmins() {
         }).join('')}</div>
         <div class="adm-card p-4 flex flex-col gap-2 text-xs font-semibold text-slate-600 leading-relaxed">
             <p class="text-sm font-extrabold text-slate-900">등급별 권한</p>
-            <p><b class="text-slate-900">최고관리자</b> — 모든 조회와 매장·계정 정지/해제, 매장명·매장코드 변경, 점주 변경, 역할 변경, 내보내기, 실사 강제 종료, 공용 DB 상품 수정·삭제, 관리자 지정</p>
+            <p><b class="text-slate-900">최고관리자</b> — 모든 조회와 매장·계정 정지/해제, 매장명 변경, 점주 변경, 역할 변경, 내보내기, 실사 강제 종료, 공용 DB 상품 수정·삭제, 관리자 지정</p>
             <p><b class="text-slate-900">운영자</b> — 모든 매장·계정·재고·실사 조회, 비밀번호 재설정 메일, 관리자 메모, 공용 DB 상품 수정·삭제 (매장·계정 정지·변경·삭제는 불가)</p>
             <p class="text-[11px] text-slate-500">추가할 사람은 먼저 계정이 있어야 합니다. 그 사람이 이 관리자 페이지에 로그인하면 'UID'가 보이니 받아서 입력하거나, 매장 앱에 가입한 사람이면 이메일로 찾을 수 있습니다. 자기 자신의 등급은 바꿀 수 없습니다.</p>
         </div>`;
