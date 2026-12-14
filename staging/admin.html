@@ -7,7 +7,7 @@
     <title>스마트 조사 관리자</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.14-3';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.14-4';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -594,7 +594,7 @@ let F = null, FA = null, db = null, auth = null;
 
 const A = {
     me: null,
-    stores: [], storeMap: new Map(), members: [], users: new Map(), admins: [],
+    stores: [], storeMap: new Map(), members: [], users: new Map(), admins: [], delReqs: [],
     loadedAt: 0, loading: false,
     cache: {},        // 매장별: categories · history · notices · audit · note
     logs: null,
@@ -610,7 +610,8 @@ const ACTION_LABEL = {
     price_edit: '공용 DB 가격 정보 수정',
     pack_link: '공용 DB 박스 연결', pack_edit: '공용 DB 박스 개수 변경', pack_unlink: '공용 DB 박스 연결 해제',
     product_edit: '공용 DB 상품 수정', product_create: '공용 DB 상품 등록', category_edit: '공용 DB 분류 변경', product_delete: '공용 DB 상품 삭제', product_photo_delete: '공용 DB 사진 지우기',
-    admin_add: '관리자 지정', admin_update: '관리자 등급 변경', admin_remove: '관리자 해제'
+    admin_add: '관리자 지정', admin_update: '관리자 등급 변경', admin_remove: '관리자 해제',
+    account_delete: '탈퇴 매장 자료 삭제'
 };
 
 // ---------- 공통 도구 ----------
@@ -886,6 +887,10 @@ async function loadAll() {
         }).map(d => ({ uid: d.id, storeId: d.ref.parent.parent.id, ...d.data() }));
         A.users = new Map(us.docs.map(d => [d.id, { uid: d.id, ...d.data() }]));
         A.admins = ad.docs.map(d => ({ uid: d.id, ...d.data() }));
+        try {
+            const dq = await F.getDocs(F.collection(db, 'deletionRequests'));
+            A.delReqs = dq.docs.map(d => ({ uid: d.id, ...d.data() }));
+        } catch (_) { A.delReqs = []; }
         A.loadedAt = Date.now();
         A.cache = {};
         A.logs = null;
@@ -1023,6 +1028,7 @@ function renderDash() {
     const auditing = A.stores.filter(s => s._auditing);
     const suspended = A.stores.filter(s => s._suspended);
     const pending = A.stores.filter(s => s._pending);
+    const delReqs = (A.delReqs || []).filter(r => r.status !== 'done').sort((a, b) => (Number(a.at) || 0) - (Number(b.at) || 0));
     const new7 = A.stores.filter(s => (Number(s.createdAt) || 0) > now - 7 * DAY);
     const newToday = A.stores.filter(s => (Number(s.createdAt) || 0) >= dayStart(now));
     const active7 = A.members.filter(m => (Number(m.lastActiveAt) || 0) > now - 7 * DAY);
@@ -1042,6 +1048,22 @@ function renderDash() {
             ${statTile('정지된 매장', num(suspended.length), 'block', 'red', "setStoreFilter('suspended')")}
             ${pending.length ? statTile('승인 대기', num(pending.length), 'hourglass_top', 'amber', "setStoreFilter('pending')") : ''}
         </div>
+        ${delReqs.length ? `<section id="sec-delreqs" class="flex flex-col gap-2">
+            ${sectionTitle('회원 탈퇴 요청')}
+            <div class="adm-card overflow-hidden divide-y divide-slate-200">${delReqs.map(r => {
+                const st = A.storeMap.get(r.storeId);
+                const days = Math.floor((now - (Number(r.at) || now)) / DAY);
+                return `<div class="px-4 py-3 flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center shrink-0"><span class="msr msr-18" aria-hidden="true">person_remove</span></span>
+                    <span class="min-w-0 flex-1">
+                        <span class="block text-sm font-extrabold text-slate-900 truncate">${esc(r.storeName || (st && st.name) || '(이름 없음)')}${st ? '' : ' <span class="text-[11px] font-bold text-slate-500">(매장 없음)</span>'}</span>
+                        <span class="block text-[11px] font-semibold text-slate-500 truncate mt-0.5">점주 ${esc(r.name || '-')}${r.email ? ` (${esc(r.email)})` : ''} · ${esc(fmtDT(r.at))} · <b class="${days >= 5 ? 'text-rose-700' : 'text-slate-600'}">${days}일 지남</b></span>
+                    </span>
+                    ${isSuper() ? `<button type="button" onclick="wipeDeletedStore('${esc(r.uid)}')" class="h-9 px-3 rounded-xl bg-rose-600 text-white text-xs font-extrabold press-effect shrink-0">자료 지우기</button>` : ''}
+                </div>`;
+            }).join('')}</div>
+            <p class="text-[10px] font-semibold text-slate-500">점주가 앱에서 탈퇴했습니다. 계정은 이미 지워졌습니다. 개인정보처리방침에 따라 7일 안에 매장과 매장 자료를 모두 지워 주세요.</p>
+        </section>` : ''}
         ${pending.length ? `<section class="flex flex-col gap-2">
             ${sectionTitle('승인 대기 매장')}
             <div class="adm-card overflow-hidden divide-y divide-slate-200">${pending.map(s => {
@@ -1612,6 +1634,69 @@ async function unsuspendStore(storeId) {
             await refreshStore(storeId);
             route();
             toast('매장 정지를 해제했습니다.', 'success');
+        }
+    });
+}
+// (r81) 탈퇴한 점주의 매장과 모든 자료 지우기 (최고관리자만)
+async function storeDataRefs(storeId) {
+    const refs = [];
+    const add = snap => snap.docs.forEach(d => refs.push(d.ref));
+    for (const c of ['members', 'joinRequests', 'categories', 'notices', 'slipForms', 'photos', 'auditHistory']) {
+        add(await F.getDocs(F.collection(db, 'stores', storeId, c)));
+    }
+    const audits = await F.getDocs(F.collection(db, 'stores', storeId, 'audits'));
+    for (const a of audits.docs) {
+        for (const c of ['items', 'members']) add(await F.getDocs(F.collection(a.ref, c)));
+        refs.push(a.ref);
+    }
+    const rcv = await F.getDocs(F.collection(db, 'stores', storeId, 'receivings'));
+    for (const r of rcv.docs) {
+        for (const c of ['items', 'slips']) add(await F.getDocs(F.collection(r.ref, c)));
+        refs.push(r.ref);
+    }
+    for (const c of ['invites', 'storeNames']) {
+        add(await F.getDocs(F.query(F.collection(db, c), F.where('storeId', '==', storeId), F.limit(100))));
+    }
+    return refs;
+}
+async function wipeDeletedStore(uid) {
+    if (!isSuper()) { toast('최고관리자만 할 수 있습니다.', 'error'); return; }
+    const r = (A.delReqs || []).find(x => x.uid === uid);
+    if (!r) return;
+    const st = A.storeMap.get(r.storeId);
+    const name = r.storeName || (st && st.name) || '';
+    await askDialog({
+        title: '탈퇴 매장 자료 지우기',
+        message: `'${name || r.storeId}' 매장과 매장의 모든 자료(재고조사·입고 검수·전표 사진·공지·직원 명단)를 지웁니다.\n지운 자료는 되돌릴 수 없습니다.\n\n점주: ${r.name || '-'}${r.email ? ` (${r.email})` : ''}`,
+        fields: [{ id: 'confirm', label: `확인을 위해 매장명 '${name}'을(를) 그대로 입력해 주세요`, max: 100 }],
+        confirmText: '모두 지우기', danger: true,
+        onConfirm: async v => {
+            if (name && v.confirm !== name) return '매장명이 맞지 않습니다.';
+            const sid = r.storeId;
+            const ops = [];
+            let joinCode = '';
+            if (sid) {
+                let sdoc = null;
+                try { const ss = await F.getDoc(storeDoc(sid)); sdoc = ss.exists() ? ss.data() : null; } catch (_) {}
+                joinCode = (sdoc && sdoc.joinCode) || '';
+                (await storeDataRefs(sid)).forEach(ref => ops.push({ type: 'delete', ref }));
+                if (joinCode) {
+                    try {
+                        const js = await F.getDoc(F.doc(db, 'joinCodes', joinCode));
+                        if (js.exists() && js.data().storeId === sid) ops.push({ type: 'delete', ref: js.ref });
+                    } catch (_) {}
+                }
+                ops.push({ type: 'delete', ref: F.doc(db, 'adminNotes', sid) });
+                if (sdoc) ops.push({ type: 'delete', ref: storeDoc(sid) });
+            }
+            ops.push({ type: 'update', ref: F.doc(db, 'deletionRequests', uid), data: { status: 'done', doneAt: Date.now(), doneBy: A.me.uid } });
+            await commitOps(ops, newLog('account_delete', { storeId: sid, storeName: name, targetUid: uid, targetName: r.name || '', detail: `자료 ${ops.length - 1}건 삭제` }));
+            r.status = 'done';
+            A.stores = A.stores.filter(x => x.id !== sid);
+            A.members = A.members.filter(m => m.storeId !== sid);
+            indexStores();
+            route();
+            toast('매장과 매장 자료를 모두 지웠습니다.', 'success');
         }
     });
 }
