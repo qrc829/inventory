@@ -9,11 +9,11 @@
 <style>
 :root {
     --bg: #fbf8fd; --card: #ffffff; --ink: #0f172a; --ink2: #334155; --ink3: #64748b;
-    --line: #e2e8f0; --accent: #1d4ed8; --soft: #eff6ff; --warn: #9f1239; --warnbg: #fff1f2;
+    --line: #e2e8f0; --accent: #1d4ed8; --soft: #eff6ff; --warn: #92400e; --warnbg: #fffbeb;
 }
 @media (prefers-color-scheme: dark) {
     :root { --bg: #0b1120; --card: #111827; --ink: #f1f5f9; --ink2: #cbd5e1; --ink3: #94a3b8;
-        --line: #1f2937; --accent: #93c5fd; --soft: #172554; --warn: #fda4af; --warnbg: #3f0d1a; }
+        --line: #1f2937; --accent: #93c5fd; --soft: #172554; --warn: #fcd34d; --warnbg: #2a1d05; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -21,11 +21,13 @@ body { margin: 0; background: var(--bg); color: var(--ink2);
     font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', Roboto, sans-serif;
     font-size: 16px; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
 .wrap { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
-header { padding: 8px 0 20px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+header { padding: 8px 0 4px; }
 .app { font-size: 14px; font-weight: 700; color: var(--accent); margin: 0 0 4px; }
 h1 { font-size: 26px; line-height: 1.3; color: var(--ink); margin: 0 0 8px; font-weight: 800; }
-.meta { font-size: 14px; color: var(--ink3); margin: 0; }
-.lead { margin: 16px 0 0; }
+.meta { font-size: 14px; color: var(--ink3); margin: 0 0 12px; }
+.old { display: none; background: var(--warnbg); color: var(--warn); border-radius: 14px; padding: 12px 16px; margin: 0 0 12px; font-weight: 700; }
+.old a { color: inherit; }
+#pp-lead { margin-top: 12px; }
 nav { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; margin: 20px 0 8px; }
 nav p { margin: 0 0 6px; font-size: 14px; font-weight: 800; color: var(--ink); }
 nav ol { margin: 0; padding-left: 22px; font-size: 15px; }
@@ -37,14 +39,16 @@ p { margin: 0 0 10px; }
 ul { margin: 0 0 10px; padding-left: 20px; }
 li { margin: 3px 0; }
 b { color: var(--ink); }
-.tbl { width: 100%; border-collapse: collapse; font-size: 15px; margin: 6px 0 12px; background: var(--card); border-radius: 12px; overflow: hidden; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 15px; margin: 6px 0 12px; background: var(--card); }
 .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 9px 11px; border: 1px solid var(--line); }
 .tbl th { color: var(--ink); font-weight: 800; background: var(--soft); white-space: nowrap; }
 .box { background: var(--soft); border-radius: 14px; padding: 14px 16px; margin: 8px 0 12px; }
-.box.warn { background: var(--warnbg); }
-.box.warn b { color: var(--warn); }
+.box p:last-child { margin-bottom: 0; }
 a { color: var(--accent); }
+#pp-history { display: none; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; }
+#pp-history h2 { font-size: 16px; }
 footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink3); }
+footer p { margin: 0; }
 @media (max-width: 480px) {
     h1 { font-size: 23px; }
     .tbl th { white-space: normal; width: 34%; }
@@ -56,168 +60,196 @@ footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line);
 <header>
     <p class="app">스마트 조사</p>
     <h1>개인정보처리방침</h1>
-    <p class="meta">시행일: 2026년 12월 14일</p>
-    <p class="lead">전일성(이하 ‘운영자’)은 편의점 재고조사·입고 검수 앱 ‘스마트 조사’(이하 ‘서비스’)를 운영하면서 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고, 관련 고충을 빠르게 처리하기 위해 다음과 같이 개인정보처리방침을 둡니다.</p>
+    <p class="meta">시행일: <span id="pp-date">2026년 12월 14일</span></p>
+    <p id="pp-old" class="old"></p>
 </header>
-
-<nav aria-label="목차">
-    <p>목차</p>
-    <ol>
-        <li><a href="#s1">처리하는 개인정보 항목</a></li>
-        <li><a href="#s2">개인정보를 쓰는 목적</a></li>
-        <li><a href="#s3">보관 기간과 파기</a></li>
-        <li><a href="#s4">회원 탈퇴(계정 삭제) 방법</a></li>
-        <li><a href="#s5">개인정보를 보는 사람</a></li>
-        <li><a href="#s6">제3자 제공</a></li>
-        <li><a href="#s7">처리 위탁과 국외 이전</a></li>
-        <li><a href="#s8">이용자의 권리와 행사 방법</a></li>
-        <li><a href="#s9">카메라와 휴대폰 저장 공간</a></li>
-        <li><a href="#s10">안전성 확보 조치</a></li>
-        <li><a href="#s11">만 14세 미만 아동</a></li>
-        <li><a href="#s12">개인정보 보호책임자</a></li>
-        <li><a href="#s13">권익침해 구제 방법</a></li>
-        <li><a href="#s14">방침의 변경</a></li>
-    </ol>
-</nav>
-
-<section id="s1">
-    <h2>1. 처리하는 개인정보 항목</h2>
-    <table class="tbl">
-        <tr><th>가입할 때</th><td>이메일 주소, 비밀번호, 이름, (점주) 매장명</td></tr>
-        <tr><th>직원 가입 요청</th><td>이름, 이메일 주소, 요청한 매장, 요청 시각</td></tr>
-        <tr><th>서비스를 쓰는 동안</th><td>매장 내 역할(점주·직원), 가입 시각, 마지막 접속 시각, 재고조사·입고 검수 기록(작성자 이름 포함), 이용자가 찍어 저장한 매입전표·상품 사진, 매장 공지</td></tr>
-        <tr><th>공용 상품 정보</th><td>이용자가 등록한 바코드·상품명·가격·상품 사진과 등록한 계정의 식별번호</td></tr>
-    </table>
-    <p>비밀번호는 Google Firebase 인증 서비스에 암호화되어 저장되며, 운영자도 볼 수 없습니다. 서비스는 광고, 위치 정보, 연락처, 행태 분석 도구를 쓰지 않습니다.</p>
+<div id="pp-lead"><p>전일성(이하 ‘운영자’)은 편의점 재고조사·입고 검수 앱 ‘스마트 조사’(이하 ‘서비스’)를 운영하면서 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고, 관련 고충을 빠르게 처리하기 위해 다음과 같이 개인정보처리방침을 둡니다.</p>
+</div>
+<nav id="pp-toc" aria-label="목차"><p>목차</p><ol><li><a href="#s1">처리하는 개인정보 항목</a></li><li><a href="#s2">개인정보를 쓰는 목적</a></li><li><a href="#s3">보관 기간과 파기</a></li><li><a href="#s4">회원 탈퇴(계정 삭제) 방법</a></li><li><a href="#s5">개인정보를 보는 사람</a></li><li><a href="#s6">제3자 제공</a></li><li><a href="#s7">처리 위탁과 국외 이전</a></li><li><a href="#s8">이용자의 권리와 행사 방법</a></li><li><a href="#s9">카메라와 휴대폰 저장 공간</a></li><li><a href="#s10">안전성 확보 조치</a></li><li><a href="#s11">만 14세 미만 아동</a></li><li><a href="#s12">개인정보 보호책임자</a></li><li><a href="#s13">권익침해 구제 방법</a></li><li><a href="#s14">방침의 변경</a></li></ol></nav>
+<div id="pp-body">
+<section id="s1"><h2>1. 처리하는 개인정보 항목</h2>
+<table class="tbl"><tr><th>가입할 때</th><td>이메일 주소, 비밀번호, 이름, (점주) 매장명</td></tr><tr><th>직원 가입 요청</th><td>이름, 이메일 주소, 요청한 매장, 요청 시각</td></tr><tr><th>서비스를 쓰는 동안</th><td>매장 내 역할(점주·직원), 가입 시각, 마지막 접속 시각, 재고조사·입고 검수 기록(작성자 이름 포함), 이용자가 찍어 저장한 매입전표·상품 사진, 매장 공지</td></tr><tr><th>공용 상품 정보</th><td>이용자가 등록한 바코드·상품명·가격·상품 사진과 등록한 계정의 식별번호</td></tr></table>
+<p>비밀번호는 Google Firebase 인증 서비스에 암호화되어 저장되며, 운영자도 볼 수 없습니다. 서비스는 광고, 위치 정보, 연락처, 행태 분석 도구를 쓰지 않습니다.</p>
 </section>
-
-<section id="s2">
-    <h2>2. 개인정보를 쓰는 목적</h2>
-    <ul>
-        <li>회원 가입, 로그인, 본인 확인, 비밀번호 재설정</li>
-        <li>매장 만들기, 직원 초대·가입 승인, 매장별 자료 구분</li>
-        <li>재고조사·입고 검수 기록 저장과 작업자 표시</li>
-        <li>부정 이용 방지, 계정·매장 정지 등 서비스 운영</li>
-        <li>문의 응대와 공지 전달</li>
-    </ul>
+<section id="s2"><h2>2. 개인정보를 쓰는 목적</h2>
+<ul><li>회원 가입, 로그인, 본인 확인, 비밀번호 재설정</li><li>매장 만들기, 직원 초대·가입 승인, 매장별 자료 구분</li><li>재고조사·입고 검수 기록 저장과 작업자 표시</li><li>부정 이용 방지, 계정·매장 정지 등 서비스 운영</li><li>문의 응대와 공지 전달</li></ul>
 </section>
-
-<section id="s3">
-    <h2>3. 보관 기간과 파기</h2>
-    <p>개인정보는 <b>회원 탈퇴 때까지</b> 보관하고, 탈퇴하면 지체 없이 지웁니다.</p>
-    <ul>
-        <li><b>직원·소속 없는 계정</b>: 탈퇴하는 즉시 계정, 이름·이메일, 매장 소속 정보, 가입 요청이 지워집니다.</li>
-        <li><b>점주</b>: 탈퇴하는 즉시 계정과 이름·이메일이 지워지고, 매장과 매장의 모든 자료(재고조사, 입고 검수, 전표 사진, 공지 등)는 <b>7일 안에</b> 모두 지워집니다.</li>
-        <li>직원이 남긴 재고조사·입고 검수 기록은 매장의 업무 자료라서 탈퇴 뒤에도 매장에 남고, 매장이 지워질 때 함께 지워집니다. 기록에 남은 내 이름을 지우고 싶으면 아래 문의 메일로 요청해 주세요. 확인 후 지체 없이 지웁니다.</li>
-        <li>공용 상품 정보(바코드·상품명·가격·상품 사진)는 개인을 알아볼 수 있는 정보가 아니어서 다른 매장이 계속 쓸 수 있도록 남습니다.</li>
-    </ul>
-    <p>전자 자료는 다시 살릴 수 없는 방법으로 지웁니다. 법령에 따라 보관해야 하는 정보가 생기면 그 기간 동안만 따로 보관합니다.</p>
+<section id="s3"><h2>3. 보관 기간과 파기</h2>
+<p>개인정보는 <b>회원 탈퇴 때까지</b> 보관하고, 탈퇴하면 지체 없이 지웁니다.</p>
+<ul><li><b>직원·소속 없는 계정</b>: 탈퇴하는 즉시 계정, 이름·이메일, 매장 소속 정보, 가입 요청이 지워집니다.</li><li><b>점주</b>: 탈퇴하는 즉시 계정과 이름·이메일이 지워지고, 매장과 매장의 모든 자료(재고조사, 입고 검수, 전표 사진, 공지 등)는 <b>7일 안에</b> 모두 지워집니다.</li><li>직원이 남긴 재고조사·입고 검수 기록은 매장의 업무 자료라서 탈퇴 뒤에도 매장에 남고, 매장이 지워질 때 함께 지워집니다. 기록에 남은 내 이름을 지우고 싶으면 아래 문의 메일로 요청해 주세요. 확인 후 지체 없이 지웁니다.</li><li>공용 상품 정보(바코드·상품명·가격·상품 사진)는 개인을 알아볼 수 있는 정보가 아니어서 다른 매장이 계속 쓸 수 있도록 남습니다.</li></ul>
+<p>전자 자료는 다시 살릴 수 없는 방법으로 지웁니다. 법령에 따라 보관해야 하는 정보가 생기면 그 기간 동안만 따로 보관합니다.</p>
 </section>
-
-<section id="s4">
-    <h2>4. 회원 탈퇴(계정 삭제) 방법</h2>
-    <div class="box">
-        <p><b>앱에서 직접</b>: 로그인 → 아래쪽 <b>My</b> 탭 → 내 정보의 <b>[회원 탈퇴]</b> → 비밀번호 입력 → <b>[탈퇴하기]</b></p>
-        <p style="margin:0">매장 연결 전이거나 가입 승인을 기다리는 중이면 그 화면 아래의 [회원 탈퇴]를 누르면 됩니다.</p>
-    </div>
-    <ul>
-        <li>점주는 매장에 직원이 남아 있으면 먼저 직원을 모두 내보낸 뒤 탈퇴할 수 있습니다.</li>
-        <li>앱을 쓸 수 없거나 계정이 정지된 경우에는 가입한 이메일 주소에서 <a href="mailto:quanrc829@gmail.com">quanrc829@gmail.com</a>으로 “회원 탈퇴 요청”을 보내 주세요. 본인 확인 후 7일 안에 처리합니다.</li>
-    </ul>
+<section id="s4"><h2>4. 회원 탈퇴(계정 삭제) 방법</h2>
+<div class="box"><p><b>앱에서 직접</b>: 로그인 → 아래쪽 <b>My</b> 탭 → 내 정보의 <b>[회원 탈퇴]</b> → 비밀번호 입력 → <b>[탈퇴하기]</b></p><p>매장 연결 전이거나 가입 승인을 기다리는 중이면 그 화면 아래의 [회원 탈퇴]를 누르면 됩니다.</p></div>
+<ul><li>점주는 매장에 직원이 남아 있으면 먼저 직원을 모두 내보낸 뒤 탈퇴할 수 있습니다.</li><li>앱을 쓸 수 없거나 계정이 정지된 경우에는 가입한 이메일 주소에서 <a href="mailto:quanrc829@gmail.com">quanrc829@gmail.com</a> 으로 “회원 탈퇴 요청”을 보내 주세요. 본인 확인 후 7일 안에 처리합니다.</li></ul>
 </section>
-
-<section id="s5">
-    <h2>5. 개인정보를 보는 사람</h2>
-    <ul>
-        <li><b>같은 매장의 점주</b>: 직원의 이름과 가입 요청 때 보낸 이메일 주소</li>
-        <li><b>같은 매장의 직원</b>: 함께 일하는 사람의 이름과 작업 기록</li>
-        <li><b>서비스 관리자(운영자)</b>: 서비스 운영과 문의 처리에 필요한 범위의 계정·매장 정보</li>
-    </ul>
-    <p>다른 매장 사람은 내 정보와 매장 자료를 볼 수 없습니다.</p>
+<section id="s5"><h2>5. 개인정보를 보는 사람</h2>
+<ul><li><b>같은 매장의 점주</b>: 직원의 이름과 가입 요청 때 보낸 이메일 주소</li><li><b>같은 매장의 직원</b>: 함께 일하는 사람의 이름과 작업 기록</li><li><b>서비스 관리자(운영자)</b>: 서비스 운영과 문의 처리에 필요한 범위의 계정·매장 정보</li></ul>
+<p>다른 매장 사람은 내 정보와 매장 자료를 볼 수 없습니다.</p>
 </section>
-
-<section id="s6">
-    <h2>6. 제3자 제공</h2>
-    <p>운영자는 이용자의 개인정보를 다른 회사나 사람에게 제공하지 않습니다. 다만 법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우에는 예외로 합니다.</p>
+<section id="s6"><h2>6. 제3자 제공</h2>
+<p>운영자는 이용자의 개인정보를 다른 회사나 사람에게 제공하지 않습니다. 다만 법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우에는 예외로 합니다.</p>
 </section>
-
-<section id="s7">
-    <h2>7. 처리 위탁과 국외 이전</h2>
-    <p>서비스는 계정 관리와 자료 저장을 위해 Google의 클라우드 서비스(Firebase)를 씁니다. 이에 따라 개인정보가 Google이 운영하는 해외 서버에 저장될 수 있습니다.</p>
-    <table class="tbl">
-        <tr><th>받는 곳</th><td>Google LLC (Firebase Authentication, Cloud Firestore)<br>연락처: <a href="https://support.google.com/policies/contact/general_privacy_form" rel="noopener">Google 개인정보 문의</a></td></tr>
-        <tr><th>옮겨지는 나라</th><td>미국 등 Google 데이터센터가 있는 나라</td></tr>
-        <tr><th>옮겨지는 정보</th><td>1번 항목의 모든 정보</td></tr>
-        <tr><th>옮기는 때와 방법</th><td>서비스를 쓸 때마다 암호화된 인터넷 연결(HTTPS)로 전송</td></tr>
-        <tr><th>목적</th><td>로그인과 자료 저장(서비스 제공)</td></tr>
-        <tr><th>보관 기간</th><td>회원 탈퇴 또는 위탁 계약이 끝날 때까지</td></tr>
-    </table>
-    <p>국외 이전을 원하지 않으면 회원 가입을 하지 않거나 탈퇴할 수 있습니다. 이 경우 서비스를 쓸 수 없습니다.</p>
+<section id="s7"><h2>7. 처리 위탁과 국외 이전</h2>
+<p>서비스는 계정 관리와 자료 저장을 위해 Google의 클라우드 서비스(Firebase)를 씁니다. 이에 따라 개인정보가 Google이 운영하는 해외 서버에 저장될 수 있습니다.</p>
+<table class="tbl"><tr><th>받는 곳</th><td>Google LLC (Firebase Authentication, Cloud Firestore)</td></tr><tr><th>연락처</th><td><a href="https://support.google.com/policies/contact/general_privacy_form" target="_blank" rel="noopener">Google 개인정보 문의</a></td></tr><tr><th>옮겨지는 나라</th><td>미국 등 Google 데이터센터가 있는 나라</td></tr><tr><th>옮겨지는 정보</th><td>1번 항목의 모든 정보</td></tr><tr><th>옮기는 때와 방법</th><td>서비스를 쓸 때마다 암호화된 인터넷 연결(HTTPS)로 전송</td></tr><tr><th>목적</th><td>로그인과 자료 저장(서비스 제공)</td></tr><tr><th>보관 기간</th><td>회원 탈퇴 또는 위탁 계약이 끝날 때까지</td></tr></table>
+<p>국외 이전을 원하지 않으면 회원 가입을 하지 않거나 탈퇴할 수 있습니다. 이 경우 서비스를 쓸 수 없습니다.</p>
 </section>
-
-<section id="s8">
-    <h2>8. 이용자의 권리와 행사 방법</h2>
-    <p>이용자는 언제든지 자기 개인정보를 열람·정정·삭제하거나 처리를 멈추도록 요구할 수 있습니다.</p>
-    <ul>
-        <li>이름 바꾸기: My 탭 → 내 정보 → 내 이름</li>
-        <li>비밀번호 바꾸기: My 탭 → 내 정보 → 비밀번호 변경</li>
-        <li>삭제: 4번의 회원 탈퇴</li>
-        <li>그 밖의 요청: <a href="mailto:quanrc829@gmail.com">quanrc829@gmail.com</a> (10일 안에 답변)</li>
-    </ul>
+<section id="s8"><h2>8. 이용자의 권리와 행사 방법</h2>
+<p>이용자는 언제든지 자기 개인정보를 열람·정정·삭제하거나 처리를 멈추도록 요구할 수 있습니다.</p>
+<ul><li>이름 바꾸기: My 탭 → 내 정보 → 내 이름</li><li>비밀번호 바꾸기: My 탭 → 내 정보 → 비밀번호 변경</li><li>삭제: 4번의 회원 탈퇴</li><li>그 밖의 요청: <a href="mailto:quanrc829@gmail.com">quanrc829@gmail.com</a> (10일 안에 답변)</li></ul>
 </section>
-
-<section id="s9">
-    <h2>9. 카메라와 휴대폰 저장 공간</h2>
-    <ul>
-        <li><b>카메라</b>: 바코드를 읽고 매입전표·상품 사진을 찍을 때만 씁니다. 바코드와 전표 글자는 휴대폰 안에서 읽고, 사진은 이용자가 저장한 것만 매장 자료로 올라갑니다.</li>
-        <li><b>휴대폰 저장 공간</b>: 화면 설정과 빠른 실행을 위한 자료(앱 파일, 최근 자료 사본)를 브라우저에 저장합니다. 광고나 추적용 쿠키는 쓰지 않습니다. 브라우저 설정에서 사이트 데이터를 지우면 함께 지워집니다.</li>
-    </ul>
+<section id="s9"><h2>9. 카메라와 휴대폰 저장 공간</h2>
+<ul><li><b>카메라</b>: 바코드를 읽고 매입전표·상품 사진을 찍을 때만 씁니다. 바코드와 전표 글자는 휴대폰 안에서 읽고, 사진은 이용자가 저장한 것만 매장 자료로 올라갑니다.</li><li><b>휴대폰 저장 공간</b>: 화면 설정과 빠른 실행을 위한 자료(앱 파일, 최근 자료 사본)를 브라우저에 저장합니다. 광고나 추적용 쿠키는 쓰지 않습니다. 브라우저 설정에서 사이트 데이터를 지우면 함께 지워집니다.</li></ul>
 </section>
-
-<section id="s10">
-    <h2>10. 안전성 확보 조치</h2>
-    <ul>
-        <li>모든 통신은 암호화(HTTPS)됩니다.</li>
-        <li>비밀번호는 암호화되어 저장되고 운영자도 볼 수 없습니다.</li>
-        <li>보안 규칙으로 매장마다 자료를 나누어, 자기 매장 자료만 읽고 쓸 수 있게 막습니다.</li>
-        <li>관리자 권한은 꼭 필요한 사람에게만 주고, 관리자의 작업은 기록으로 남깁니다.</li>
-    </ul>
+<section id="s10"><h2>10. 안전성 확보 조치</h2>
+<ul><li>모든 통신은 암호화(HTTPS)됩니다.</li><li>비밀번호는 암호화되어 저장되고 운영자도 볼 수 없습니다.</li><li>보안 규칙으로 매장마다 자료를 나누어, 자기 매장 자료만 읽고 쓸 수 있게 막습니다.</li><li>관리자 권한은 꼭 필요한 사람에게만 주고, 관리자의 작업은 기록으로 남깁니다.</li></ul>
 </section>
-
-<section id="s11">
-    <h2>11. 만 14세 미만 아동</h2>
-    <p>서비스는 매장 운영을 위한 업무용 서비스로, 만 14세 미만 아동은 가입할 수 없습니다.</p>
+<section id="s11"><h2>11. 만 14세 미만 아동</h2>
+<p>서비스는 매장 운영을 위한 업무용 서비스로, 만 14세 미만 아동은 가입할 수 없습니다.</p>
 </section>
-
-<section id="s12">
-    <h2>12. 개인정보 보호책임자</h2>
-    <table class="tbl">
-        <tr><th>책임자</th><td>전일성 (운영자)</td></tr>
-        <tr><th>연락처</th><td><a href="mailto:quanrc829@gmail.com">quanrc829@gmail.com</a></td></tr>
-    </table>
+<section id="s12"><h2>12. 개인정보 보호책임자</h2>
+<table class="tbl"><tr><th>책임자</th><td>전일성 (운영자)</td></tr><tr><th>연락처</th><td><a href="mailto:quanrc829@gmail.com">quanrc829@gmail.com</a></td></tr></table>
 </section>
-
-<section id="s13">
-    <h2>13. 권익침해 구제 방법</h2>
-    <p>개인정보 침해에 대한 상담이나 신고는 아래 기관에 할 수 있습니다.</p>
-    <ul>
-        <li>개인정보침해신고센터: (국번 없이) 118 · privacy.kisa.or.kr</li>
-        <li>개인정보분쟁조정위원회: 1833-6972 · www.kopico.go.kr</li>
-        <li>대검찰청: (국번 없이) 1301 · www.spo.go.kr</li>
-        <li>경찰청: (국번 없이) 182 · ecrm.police.go.kr</li>
-    </ul>
+<section id="s13"><h2>13. 권익침해 구제 방법</h2>
+<p>개인정보 침해에 대한 상담이나 신고는 아래 기관에 할 수 있습니다.</p>
+<ul><li>개인정보침해신고센터: (국번 없이) 118 · privacy.kisa.or.kr</li><li>개인정보분쟁조정위원회: 1833-6972 · www.kopico.go.kr</li><li>대검찰청: (국번 없이) 1301 · www.spo.go.kr</li><li>경찰청: (국번 없이) 182 · ecrm.police.go.kr</li></ul>
 </section>
-
-<section id="s14">
-    <h2>14. 방침의 변경</h2>
-    <p>이 방침을 바꾸면 시행 7일 전부터 이 페이지와 앱에서 알립니다. 이용자에게 불리한 변경은 30일 전부터 알립니다.</p>
-    <p>이 방침은 2026년 12월 14일부터 시행합니다.</p>
+<section id="s14"><h2>14. 방침의 변경</h2>
+<p>이 방침을 바꾸면 시행 7일 전부터 이 페이지와 앱에서 알립니다. 이용자에게 불리한 변경은 30일 전부터 알립니다.<br>이 방침은 2026년 12월 14일부터 시행합니다.</p>
 </section>
-
+</div>
+<div id="pp-history"><h2>이전 개인정보처리방침</h2><ul id="pp-history-list"></ul></div>
 <footer>
-    <p style="margin:0">© 2026 전일성 · 스마트 조사</p>
-    <p style="margin:0"><a href="./">앱으로 돌아가기</a></p>
+    <p>© 2026 전일성 · 스마트 조사</p>
+    <p><a href="./">앱으로 돌아가기</a></p>
 </footer>
 </div>
+<script>
+// 개인정보처리방침 글 → HTML (관리자 페이지 미리보기 · privacy.html 공개 페이지가 같이 씀)
+// 쓰는 법: '## 제목' 큰 제목 · '- ' 목록 · '| 항목 | 내용 |' 표 · '> ' 강조 상자 · **굵게** · [글자](https://주소)
+// 빈 줄 = 문단 나눔. 이메일·https 주소는 자동으로 링크. HTML 태그는 글자 그대로 보임(안전)
+function ppEsc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function ppInline(s) {
+    const keep = [];
+    const hold = h => { keep.push(h); return '\u0000' + (keep.length - 1) + '\u0000'; };
+    let t = String(s).replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, label, url) => hold(`<a href="${ppEsc(url)}" target="_blank" rel="noopener">${ppEsc(label)}</a>`));
+    t = t.replace(/https?:\/\/[^\s<>"')]+/g, u => hold(`<a href="${ppEsc(u)}" target="_blank" rel="noopener">${ppEsc(u)}</a>`));
+    t = t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, e => hold(`<a href="mailto:${ppEsc(e)}">${ppEsc(e)}</a>`));
+    t = ppEsc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    return t.replace(/\u0000(\d+)\u0000/g, (m, i) => keep[Number(i)]);
+}
+function ppPlain(s) {
+    return String(s).replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '$1');
+}
+function ppRender(text) {
+    const lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+    const out = [];
+    const toc = [];
+    let kind = '', buf = [], open = false;
+    const flush = () => {
+        if (!buf.length) { kind = ''; return; }
+        if (kind === 'p') out.push(`<p>${buf.map(ppInline).join('<br>')}</p>`);
+        else if (kind === 'ul') out.push(`<ul>${buf.map(x => `<li>${ppInline(x)}</li>`).join('')}</ul>`);
+        else if (kind === 'box') out.push(`<div class="box">${buf.map(x => `<p>${ppInline(x)}</p>`).join('')}</div>`);
+        else if (kind === 'tbl') out.push(`<table class="tbl">${buf.map(r => `<tr><th>${ppInline(r[0] || '')}</th><td>${r.slice(1).map(ppInline).join('<br>')}</td></tr>`).join('')}</table>`);
+        buf = []; kind = '';
+    };
+    const add = (k, v) => { if (kind !== k) flush(); kind = k; buf.push(v); };
+    for (const raw of lines) {
+        const line = raw.trim();
+        let m;
+        if (!line) { flush(); continue; }
+        if ((m = line.match(/^#{1,3}\s+(.+)$/))) {
+            flush();
+            if (open) out.push('</section>');
+            const id = 's' + (toc.length + 1);
+            toc.push({ id, title: ppPlain(m[1]) });
+            out.push(`<section id="${id}"><h2>${ppInline(m[1])}</h2>`);
+            open = true;
+            continue;
+        }
+        if ((m = line.match(/^[-•*]\s+(.+)$/))) { add('ul', m[1]); continue; }
+        if ((m = line.match(/^>\s?(.*)$/))) { add('box', m[1]); continue; }
+        if (line.startsWith('|')) {
+            const cells = line.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+            if (cells.every(c => /^:?-{2,}:?$/.test(c) || c === '')) continue; // |---|---| 줄은 건너뜀
+            add('tbl', cells);
+            continue;
+        }
+        add('p', line);
+    }
+    flush();
+    if (open) out.push('</section>');
+    return { html: out.join('\n'), toc };
+}
+function ppTocHtml(toc) {
+    if (!toc.length) return '';
+    return `<p>목차</p><ol>${toc.map(t => `<li><a href="#${t.id}">${ppEsc(t.title.replace(/^\d+\.\s*/, ''))}</a></li>`).join('')}</ol>`;
+}
+function ppDateKo(d) {
+    const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? `${Number(m[1])}년 ${Number(m[2])}월 ${Number(m[3])}일` : '';
+}
+
+(function () {
+    // 처음 글(제목 앞 문단)은 목차 위로
+    function place(html, toc) {
+        var body = document.getElementById('pp-body');
+        body.innerHTML = html;
+        var lead = document.getElementById('pp-lead');
+        lead.innerHTML = '';
+        while (body.firstElementChild && body.firstElementChild.tagName !== 'SECTION') lead.appendChild(body.firstElementChild);
+        var nav = document.getElementById('pp-toc');
+        nav.innerHTML = ppTocHtml(toc);
+        nav.style.display = toc.length ? '' : 'none';
+    }
+    var local = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+    var base = (local ? 'http://127.0.0.1:8080/v1/projects/demo-inventory' : 'https://firestore.googleapis.com/v1/projects/inventory-2256a') + '/databases/(default)/documents/siteContent/privacy';
+    var sv = function (f, k) { return f && f[k] && typeof f[k].stringValue === 'string' ? f[k].stringValue : ''; };
+    var want = (location.search.match(/[?&]v=([A-Za-z0-9]{1,40})/) || [])[1] || '';
+    function show(fields, isOld) {
+        var t = sv(fields, 'text');
+        if (!t) return false;
+        var r = ppRender(t);
+        place(r.html, r.toc);
+        var d = ppDateKo(sv(fields, 'effectiveDate'));
+        if (d) document.getElementById('pp-date').textContent = d;
+        if (isOld) {
+            var o = document.getElementById('pp-old');
+            o.innerHTML = '지금 보고 있는 것은 이전 개인정보처리방침입니다. <a href="privacy.html">지금 방침 보기</a>';
+            o.style.display = 'block';
+            document.title = '이전 개인정보처리방침 · 스마트 조사';
+        }
+        if (location.hash) { var el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+        return true;
+    }
+    function get(url) { return fetch(url, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
+    get(want ? base + '/versions/' + want : base).then(function (doc) {
+        if (doc && doc.fields) show(doc.fields, Boolean(want));
+    });
+    if (!want) {
+        get(base + '/versions?pageSize=30&orderBy=updatedAt%20desc').then(function (j) {
+            var docs = (j && j.documents) || [];
+            // 맨 위(가장 최근 저장)는 지금 방침이라 빼고, 시행일이 다른 이전 방침만
+            var cur = docs.length ? sv(docs[0].fields, 'effectiveDate') : '';
+            var seen = {};
+            var old = docs.slice(1).filter(function (d) {
+                var e = sv(d.fields, 'effectiveDate');
+                if (!e || e === cur || seen[e]) return false;
+                seen[e] = 1; return true;
+            });
+            if (!old.length) return;
+            document.getElementById('pp-history-list').innerHTML = old.map(function (d) {
+                var id = d.name.split('/').pop();
+                return '<li><a href="privacy.html?v=' + encodeURIComponent(id) + '">' + ppEsc(ppDateKo(sv(d.fields, 'effectiveDate'))) + ' 시행</a></li>';
+            }).join('');
+            document.getElementById('pp-history').style.display = 'block';
+        });
+    }
+})();
+</script>
 </body>
 </html>

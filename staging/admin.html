@@ -7,7 +7,7 @@
     <title>스마트 조사 관리자</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.14-4';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.15-1';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block">
-    <style id="tailwind-prebuilt">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.left-1\/2{left:50%}.left-3{left:.75rem}.top-0{top:0}.top-1\/2{top:50%}.isolate{isolation:isolate}.z-30{z-index:30}.z-\[100\]{z-index:100}.z-\[120\]{z-index:120}.z-\[80\]{z-index:80}.z-\[90\]{z-index:90}.mx-auto{margin-left:auto;margin-right:auto}.-ml-2{margin-left:-.5rem}.-mr-1{margin-right:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.ml-3{margin-left:.75rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-\[42\%\]{height:42%}.h-full{height:100%}.max-h-96{max-height:24rem}.max-h-\[92vh\]{max-height:92vh}.max-h-\[96vh\]{max-height:96vh}.min-h-\[1rem\]{min-height:1rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-24{width:6rem}.w-32{width:8rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-\[82\%\]{width:82%}.w-\[92\%\]{width:92%}.w-full{width:100%}.min-w-0{min-width:0}.max-w-5xl{max-width:64rem}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-y{resize:vertical}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-3xl{border-top-left-radius:28px;border-top-right-radius:28px}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(255 202 156/var(--tw-border-opacity,1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(94 205 154/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(53 169 121/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(255 199 192/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(255 159 148/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(239 237 241/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(220 220 230/var(--tw-border-opacity,1))}.border-slate-200\/90{border-color:rgba(220,220,230,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(197 198 208/var(--tw-border-opacity,1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(143 144 154/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(255 227 205/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 244 238/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(227 231 255/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(246 245 255/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(0 83 219/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(143 254 200/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(219 255 232/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(0 108 73/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 226 222/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 244 242/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(186 26 26/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(239 237 241/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(251 248 253/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(41 42 45/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.bg-slate-900\/65{background-color:rgba(27,27,31,.65)}.bg-slate-900\/80{background-color:rgba(27,27,31,.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-16{padding-bottom:4rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-6{padding-bottom:1.5rem}.pl-10{padding-left:2.5rem}.pl-2{padding-left:.5rem}.pl-3{padding-left:.75rem}.pr-1{padding-right:.25rem}.pr-3{padding-right:.75rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-sans{font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:500}.font-extrabold{font-weight:600}.font-semibold{font-weight:500}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-amber-700{--tw-text-opacity:1;color:rgb(117 65 0/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(91 49 0/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(0 68 183/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(0 52 143/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(0 32 97/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(0 89 59/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(0 69 45/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(160 0 12/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(126 0 7/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(84 0 3/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(197 198 208/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(105 106 115/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(81 82 90/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(59 59 63/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(41 42 45/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(27 27 31/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-blue-600{accent-color:#0053db}.shadow-2xl{--tw-shadow:var(--md-elev-3);--tw-shadow-colored:var(--md-elev-3)}.shadow-2xl,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:var(--md-elev-1);--tw-shadow-colored:var(--md-elev-1)}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(0 68 183/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(0 89 59/var(--tw-bg-opacity,1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(160 0 12/var(--tw-bg-opacity,1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.disabled\:opacity-40:disabled{opacity:.4}.disabled\:opacity-60:disabled{opacity:.6}@media (min-width:640px){.sm\:inline{display:inline}.sm\:w-auto{width:auto}.sm\:max-w-md{max-width:28rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:28px}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}}</style>
+    <style id="tailwind-prebuilt">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.left-1\/2{left:50%}.left-3{left:.75rem}.top-0{top:0}.top-1\/2{top:50%}.isolate{isolation:isolate}.z-30{z-index:30}.z-\[100\]{z-index:100}.z-\[120\]{z-index:120}.z-\[80\]{z-index:80}.z-\[90\]{z-index:90}.mx-auto{margin-left:auto;margin-right:auto}.-ml-2{margin-left:-.5rem}.-mr-1{margin-right:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.ml-3{margin-left:.75rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-4{height:1rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-\[42\%\]{height:42%}.h-full{height:100%}.max-h-96{max-height:24rem}.max-h-\[92vh\]{max-height:92vh}.max-h-\[96vh\]{max-height:96vh}.min-h-\[1rem\]{min-height:1rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-24{width:6rem}.w-32{width:8rem}.w-4{width:1rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-\[82\%\]{width:82%}.w-\[92\%\]{width:92%}.w-full{width:100%}.min-w-0{min-width:0}.max-w-5xl{max-width:64rem}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-y{resize:vertical}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-y-1\.5{row-gap:.375rem}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-200>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(220 220 230/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-3xl{border-top-left-radius:28px;border-top-right-radius:28px}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(255 202 156/var(--tw-border-opacity,1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(94 205 154/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(53 169 121/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(255 199 192/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(255 159 148/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(239 237 241/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(220 220 230/var(--tw-border-opacity,1))}.border-slate-200\/90{border-color:rgba(220,220,230,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(197 198 208/var(--tw-border-opacity,1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(143 144 154/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(255 227 205/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 244 238/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(227 231 255/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(246 245 255/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(0 83 219/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(143 254 200/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(219 255 232/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(0 108 73/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 226 222/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 244 242/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(186 26 26/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(239 237 241/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(251 248 253/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(41 42 45/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.bg-slate-900\/65{background-color:rgba(27,27,31,.65)}.bg-slate-900\/80{background-color:rgba(27,27,31,.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-16{padding-bottom:4rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-6{padding-bottom:1.5rem}.pl-10{padding-left:2.5rem}.pl-2{padding-left:.5rem}.pl-3{padding-left:.75rem}.pr-1{padding-right:.25rem}.pr-3{padding-right:.75rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-sans{font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:500}.font-extrabold{font-weight:600}.font-semibold{font-weight:500}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-amber-700{--tw-text-opacity:1;color:rgb(117 65 0/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(91 49 0/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(60 31 0/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(0 68 183/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(0 52 143/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(0 32 97/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(0 89 59/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(0 69 45/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(160 0 12/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(126 0 7/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(84 0 3/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(197 198 208/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(105 106 115/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(81 82 90/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(59 59 63/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(41 42 45/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(27 27 31/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-blue-600{accent-color:#0053db}.shadow-2xl{--tw-shadow:var(--md-elev-3);--tw-shadow-colored:var(--md-elev-3)}.shadow-2xl,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:var(--md-elev-1);--tw-shadow-colored:var(--md-elev-1)}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(0 68 183/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(0 89 59/var(--tw-bg-opacity,1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(160 0 12/var(--tw-bg-opacity,1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.disabled\:opacity-40:disabled{opacity:.4}.disabled\:opacity-60:disabled{opacity:.6}@media (min-width:640px){.sm\:inline{display:inline}.sm\:w-56{width:14rem}.sm\:w-auto{width:auto}.sm\:max-w-md{max-width:28rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:28px}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}}</style>
     <style id="md3-theme">
         /* ==========================================================
            Material Design 3 테마 (시드 색 #2563EB → M3 톤 팔레트)
@@ -340,6 +340,28 @@
         video::-webkit-media-controls-start-playback-button,
         video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none !important; }
     </style>
+    <style id="admin-privacy">
+        .pp-split { display: grid; gap: 12px; }
+        @media (min-width: 900px) { .pp-split { grid-template-columns: 1fr 1fr; } }
+        .pp-text { width: 100%; min-height: 460px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgb(197 198 208); background: #fff; font-size: 16px; line-height: 1.65; color: rgb(15 23 42); resize: vertical; font-family: inherit; }
+        .pp-text:focus { outline: 2px solid rgb(52 110 246); outline-offset: -1px; border-color: transparent; }
+        .pp-text[readonly] { background: rgb(248 250 252); }
+        .pp-preview { min-height: 460px; max-height: 70vh; overflow: auto; padding: 14px 16px; border-radius: 14px; border: 1px solid rgb(220 220 230); background: #fbf8fd; color: #334155; font-size: 15px; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
+        .pp-preview h2 { font-size: 17px; font-weight: 800; color: #0f172a; margin: 0 0 6px; }
+        .pp-preview section { padding-top: 16px; }
+        .pp-preview p { margin: 0 0 8px; }
+        .pp-preview ul { margin: 0 0 8px; padding-left: 20px; list-style: disc; }
+        .pp-preview li { margin: 2px 0; }
+        .pp-preview b { color: #0f172a; font-weight: 800; }
+        .pp-preview a { color: #1d4ed8; text-decoration: underline; }
+        .pp-preview .tbl { width: 100%; border-collapse: collapse; margin: 4px 0 10px; background: #fff; font-size: 14px; }
+        .pp-preview .tbl th, .pp-preview .tbl td { text-align: left; vertical-align: top; padding: 7px 9px; border: 1px solid #e2e8f0; }
+        .pp-preview .tbl th { background: #eff6ff; color: #0f172a; font-weight: 800; width: 34%; }
+        .pp-preview .box { background: #eff6ff; border-radius: 12px; padding: 10px 12px; margin: 6px 0 10px; }
+        .pp-preview .box p:last-child { margin-bottom: 0; }
+        .pp-help summary { cursor: pointer; font-size: 13px; font-weight: 800; color: rgb(30 41 59); }
+        .pp-help code { background: rgb(241 245 249); border-radius: 6px; padding: 1px 6px; font-size: 12px; color: rgb(15 23 42); }
+    </style>
     <style id="admin-extra">
         .adm-tab { height: 40px; padding: 0 14px; border-radius: 9999px; font-size: 13px; font-weight: 600; color: rgb(59 59 63); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0; }
         .adm-tab.adm-tab-on { background: rgb(227 231 255); color: rgb(0 32 97); }
@@ -510,6 +532,7 @@
                 <button type="button" data-tab="accounts" onclick="go('accounts')" class="adm-tab press-effect"><span class="adm-tab-ic"><span class="msr" aria-hidden="true">group</span></span><span class="adm-tab-tx">계정</span></button>
                 <button type="button" data-tab="master" onclick="go('master')" class="adm-tab press-effect"><span class="adm-tab-ic"><span class="msr" aria-hidden="true">database</span></span><span class="adm-tab-tx">공용 DB</span></button>
                 <button type="button" data-tab="logs" onclick="go('logs')" class="adm-tab press-effect"><span class="adm-tab-ic"><span class="msr" aria-hidden="true">history</span></span><span class="adm-tab-tx">작업 기록</span></button>
+                <button type="button" data-tab="privacy" onclick="go('privacy')" class="adm-tab press-effect"><span class="adm-tab-ic"><span class="msr" aria-hidden="true">policy</span></span><span class="adm-tab-tx">개인정보</span></button>
                 <button type="button" data-tab="admins" onclick="go('admins')" class="adm-tab press-effect hidden" id="tab-admins"><span class="adm-tab-ic"><span class="msr" aria-hidden="true">shield_person</span></span><span class="adm-tab-tx">관리자</span></button>
             </nav>
         </header>
@@ -574,6 +597,78 @@
     </div>
 
 <script>
+// 개인정보처리방침 글 → HTML (관리자 페이지 미리보기 · privacy.html 공개 페이지가 같이 씀)
+// 쓰는 법: '## 제목' 큰 제목 · '- ' 목록 · '| 항목 | 내용 |' 표 · '> ' 강조 상자 · **굵게** · [글자](https://주소)
+// 빈 줄 = 문단 나눔. 이메일·https 주소는 자동으로 링크. HTML 태그는 글자 그대로 보임(안전)
+function ppEsc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function ppInline(s) {
+    const keep = [];
+    const hold = h => { keep.push(h); return '\u0000' + (keep.length - 1) + '\u0000'; };
+    let t = String(s).replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, label, url) => hold(`<a href="${ppEsc(url)}" target="_blank" rel="noopener">${ppEsc(label)}</a>`));
+    t = t.replace(/https?:\/\/[^\s<>"')]+/g, u => hold(`<a href="${ppEsc(u)}" target="_blank" rel="noopener">${ppEsc(u)}</a>`));
+    t = t.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, e => hold(`<a href="mailto:${ppEsc(e)}">${ppEsc(e)}</a>`));
+    t = ppEsc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    return t.replace(/\u0000(\d+)\u0000/g, (m, i) => keep[Number(i)]);
+}
+function ppPlain(s) {
+    return String(s).replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g, '$1');
+}
+function ppRender(text) {
+    const lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+    const out = [];
+    const toc = [];
+    let kind = '', buf = [], open = false;
+    const flush = () => {
+        if (!buf.length) { kind = ''; return; }
+        if (kind === 'p') out.push(`<p>${buf.map(ppInline).join('<br>')}</p>`);
+        else if (kind === 'ul') out.push(`<ul>${buf.map(x => `<li>${ppInline(x)}</li>`).join('')}</ul>`);
+        else if (kind === 'box') out.push(`<div class="box">${buf.map(x => `<p>${ppInline(x)}</p>`).join('')}</div>`);
+        else if (kind === 'tbl') out.push(`<table class="tbl">${buf.map(r => `<tr><th>${ppInline(r[0] || '')}</th><td>${r.slice(1).map(ppInline).join('<br>')}</td></tr>`).join('')}</table>`);
+        buf = []; kind = '';
+    };
+    const add = (k, v) => { if (kind !== k) flush(); kind = k; buf.push(v); };
+    for (const raw of lines) {
+        const line = raw.trim();
+        let m;
+        if (!line) { flush(); continue; }
+        if ((m = line.match(/^#{1,3}\s+(.+)$/))) {
+            flush();
+            if (open) out.push('</section>');
+            const id = 's' + (toc.length + 1);
+            toc.push({ id, title: ppPlain(m[1]) });
+            out.push(`<section id="${id}"><h2>${ppInline(m[1])}</h2>`);
+            open = true;
+            continue;
+        }
+        if ((m = line.match(/^[-•*]\s+(.+)$/))) { add('ul', m[1]); continue; }
+        if ((m = line.match(/^>\s?(.*)$/))) { add('box', m[1]); continue; }
+        if (line.startsWith('|')) {
+            const cells = line.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+            if (cells.every(c => /^:?-{2,}:?$/.test(c) || c === '')) continue; // |---|---| 줄은 건너뜀
+            add('tbl', cells);
+            continue;
+        }
+        add('p', line);
+    }
+    flush();
+    if (open) out.push('</section>');
+    return { html: out.join('\n'), toc };
+}
+function ppTocHtml(toc) {
+    if (!toc.length) return '';
+    return `<p>목차</p><ol>${toc.map(t => `<li><a href="#${t.id}">${ppEsc(t.title.replace(/^\d+\.\s*/, ''))}</a></li>`).join('')}</ol>`;
+}
+function ppDateKo(d) {
+    const m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? `${Number(m[1])}년 ${Number(m[2])}월 ${Number(m[3])}일` : '';
+}
+
+const PP_DEFAULT_TEXT = "전일성(이하 ‘운영자’)은 편의점 재고조사·입고 검수 앱 ‘스마트 조사’(이하 ‘서비스’)를 운영하면서 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고, 관련 고충을 빠르게 처리하기 위해 다음과 같이 개인정보처리방침을 둡니다.\n\n## 1. 처리하는 개인정보 항목\n| 가입할 때 | 이메일 주소, 비밀번호, 이름, (점주) 매장명 |\n| 직원 가입 요청 | 이름, 이메일 주소, 요청한 매장, 요청 시각 |\n| 서비스를 쓰는 동안 | 매장 내 역할(점주·직원), 가입 시각, 마지막 접속 시각, 재고조사·입고 검수 기록(작성자 이름 포함), 이용자가 찍어 저장한 매입전표·상품 사진, 매장 공지 |\n| 공용 상품 정보 | 이용자가 등록한 바코드·상품명·가격·상품 사진과 등록한 계정의 식별번호 |\n\n비밀번호는 Google Firebase 인증 서비스에 암호화되어 저장되며, 운영자도 볼 수 없습니다. 서비스는 광고, 위치 정보, 연락처, 행태 분석 도구를 쓰지 않습니다.\n\n## 2. 개인정보를 쓰는 목적\n- 회원 가입, 로그인, 본인 확인, 비밀번호 재설정\n- 매장 만들기, 직원 초대·가입 승인, 매장별 자료 구분\n- 재고조사·입고 검수 기록 저장과 작업자 표시\n- 부정 이용 방지, 계정·매장 정지 등 서비스 운영\n- 문의 응대와 공지 전달\n\n## 3. 보관 기간과 파기\n개인정보는 **회원 탈퇴 때까지** 보관하고, 탈퇴하면 지체 없이 지웁니다.\n- **직원·소속 없는 계정**: 탈퇴하는 즉시 계정, 이름·이메일, 매장 소속 정보, 가입 요청이 지워집니다.\n- **점주**: 탈퇴하는 즉시 계정과 이름·이메일이 지워지고, 매장과 매장의 모든 자료(재고조사, 입고 검수, 전표 사진, 공지 등)는 **7일 안에** 모두 지워집니다.\n- 직원이 남긴 재고조사·입고 검수 기록은 매장의 업무 자료라서 탈퇴 뒤에도 매장에 남고, 매장이 지워질 때 함께 지워집니다. 기록에 남은 내 이름을 지우고 싶으면 아래 문의 메일로 요청해 주세요. 확인 후 지체 없이 지웁니다.\n- 공용 상품 정보(바코드·상품명·가격·상품 사진)는 개인을 알아볼 수 있는 정보가 아니어서 다른 매장이 계속 쓸 수 있도록 남습니다.\n\n전자 자료는 다시 살릴 수 없는 방법으로 지웁니다. 법령에 따라 보관해야 하는 정보가 생기면 그 기간 동안만 따로 보관합니다.\n\n## 4. 회원 탈퇴(계정 삭제) 방법\n> **앱에서 직접**: 로그인 → 아래쪽 **My** 탭 → 내 정보의 **[회원 탈퇴]** → 비밀번호 입력 → **[탈퇴하기]**\n> 매장 연결 전이거나 가입 승인을 기다리는 중이면 그 화면 아래의 [회원 탈퇴]를 누르면 됩니다.\n\n- 점주는 매장에 직원이 남아 있으면 먼저 직원을 모두 내보낸 뒤 탈퇴할 수 있습니다.\n- 앱을 쓸 수 없거나 계정이 정지된 경우에는 가입한 이메일 주소에서 quanrc829@gmail.com 으로 “회원 탈퇴 요청”을 보내 주세요. 본인 확인 후 7일 안에 처리합니다.\n\n## 5. 개인정보를 보는 사람\n- **같은 매장의 점주**: 직원의 이름과 가입 요청 때 보낸 이메일 주소\n- **같은 매장의 직원**: 함께 일하는 사람의 이름과 작업 기록\n- **서비스 관리자(운영자)**: 서비스 운영과 문의 처리에 필요한 범위의 계정·매장 정보\n\n다른 매장 사람은 내 정보와 매장 자료를 볼 수 없습니다.\n\n## 6. 제3자 제공\n운영자는 이용자의 개인정보를 다른 회사나 사람에게 제공하지 않습니다. 다만 법령에 따라 수사기관 등이 적법한 절차로 요구하는 경우에는 예외로 합니다.\n\n## 7. 처리 위탁과 국외 이전\n서비스는 계정 관리와 자료 저장을 위해 Google의 클라우드 서비스(Firebase)를 씁니다. 이에 따라 개인정보가 Google이 운영하는 해외 서버에 저장될 수 있습니다.\n| 받는 곳 | Google LLC (Firebase Authentication, Cloud Firestore) |\n| 연락처 | [Google 개인정보 문의](https://support.google.com/policies/contact/general_privacy_form) |\n| 옮겨지는 나라 | 미국 등 Google 데이터센터가 있는 나라 |\n| 옮겨지는 정보 | 1번 항목의 모든 정보 |\n| 옮기는 때와 방법 | 서비스를 쓸 때마다 암호화된 인터넷 연결(HTTPS)로 전송 |\n| 목적 | 로그인과 자료 저장(서비스 제공) |\n| 보관 기간 | 회원 탈퇴 또는 위탁 계약이 끝날 때까지 |\n\n국외 이전을 원하지 않으면 회원 가입을 하지 않거나 탈퇴할 수 있습니다. 이 경우 서비스를 쓸 수 없습니다.\n\n## 8. 이용자의 권리와 행사 방법\n이용자는 언제든지 자기 개인정보를 열람·정정·삭제하거나 처리를 멈추도록 요구할 수 있습니다.\n- 이름 바꾸기: My 탭 → 내 정보 → 내 이름\n- 비밀번호 바꾸기: My 탭 → 내 정보 → 비밀번호 변경\n- 삭제: 4번의 회원 탈퇴\n- 그 밖의 요청: quanrc829@gmail.com (10일 안에 답변)\n\n## 9. 카메라와 휴대폰 저장 공간\n- **카메라**: 바코드를 읽고 매입전표·상품 사진을 찍을 때만 씁니다. 바코드와 전표 글자는 휴대폰 안에서 읽고, 사진은 이용자가 저장한 것만 매장 자료로 올라갑니다.\n- **휴대폰 저장 공간**: 화면 설정과 빠른 실행을 위한 자료(앱 파일, 최근 자료 사본)를 브라우저에 저장합니다. 광고나 추적용 쿠키는 쓰지 않습니다. 브라우저 설정에서 사이트 데이터를 지우면 함께 지워집니다.\n\n## 10. 안전성 확보 조치\n- 모든 통신은 암호화(HTTPS)됩니다.\n- 비밀번호는 암호화되어 저장되고 운영자도 볼 수 없습니다.\n- 보안 규칙으로 매장마다 자료를 나누어, 자기 매장 자료만 읽고 쓸 수 있게 막습니다.\n- 관리자 권한은 꼭 필요한 사람에게만 주고, 관리자의 작업은 기록으로 남깁니다.\n\n## 11. 만 14세 미만 아동\n서비스는 매장 운영을 위한 업무용 서비스로, 만 14세 미만 아동은 가입할 수 없습니다.\n\n## 12. 개인정보 보호책임자\n| 책임자 | 전일성 (운영자) |\n| 연락처 | quanrc829@gmail.com |\n\n## 13. 권익침해 구제 방법\n개인정보 침해에 대한 상담이나 신고는 아래 기관에 할 수 있습니다.\n- 개인정보침해신고센터: (국번 없이) 118 · privacy.kisa.or.kr\n- 개인정보분쟁조정위원회: 1833-6972 · www.kopico.go.kr\n- 대검찰청: (국번 없이) 1301 · www.spo.go.kr\n- 경찰청: (국번 없이) 182 · ecrm.police.go.kr\n\n## 14. 방침의 변경\n이 방침을 바꾸면 시행 7일 전부터 이 페이지와 앱에서 알립니다. 이용자에게 불리한 변경은 30일 전부터 알립니다.\n이 방침은 2026년 12월 14일부터 시행합니다.";
+const PP_DEFAULT_DATE = '2026-12-14';
+</script>
+<script>
 // ==========================================
 // 스마트 조사 — 마스터 관리자 페이지
 // 최고관리자: 조회 + 정지·해제, 매장 정보 변경, 점주 변경, 역할 변경, 내보내기, 실사 강제 종료, 관리자 지정
@@ -611,7 +706,7 @@ const ACTION_LABEL = {
     pack_link: '공용 DB 박스 연결', pack_edit: '공용 DB 박스 개수 변경', pack_unlink: '공용 DB 박스 연결 해제',
     product_edit: '공용 DB 상품 수정', product_create: '공용 DB 상품 등록', category_edit: '공용 DB 분류 변경', product_delete: '공용 DB 상품 삭제', product_photo_delete: '공용 DB 사진 지우기',
     admin_add: '관리자 지정', admin_update: '관리자 등급 변경', admin_remove: '관리자 해제',
-    account_delete: '탈퇴 매장 자료 삭제'
+    account_delete: '탈퇴 매장 자료 삭제', privacy_edit: '개인정보처리방침 수정'
 };
 
 // ---------- 공통 도구 ----------
@@ -998,6 +1093,7 @@ function route() {
     else if (r === 'logs') renderLogs();
     else if (r === 'master') renderMaster();
     else if (r === 'admins' && isSuper()) renderAdmins();
+    else if (r === 'privacy') renderPrivacy();
     else renderDash();
 }
 
@@ -1700,6 +1796,172 @@ async function wipeDeletedStore(uid) {
         }
     });
 }
+// ---------- (r82) 개인정보처리방침 고치기 ----------
+// siteContent/privacy 에 저장 → 공개 페이지(privacy.html)가 바로 읽어 보여 줌. 저장할 때마다 versions 에 기록
+async function ppLoad() {
+    const P = A.pp || (A.pp = {});
+    try {
+        const [d, vs] = await Promise.all([
+            F.getDoc(F.doc(db, 'siteContent', 'privacy')),
+            F.getDocs(F.query(F.collection(db, 'siteContent', 'privacy', 'versions'), F.orderBy('updatedAt', 'desc'), F.limit(30)))
+        ]);
+        P.meta = d.exists() ? d.data() : null;
+        P.versions = vs.docs.map(x => ({ id: x.id, ...x.data() }));
+        P.err = '';
+    } catch (e) {
+        P.meta = null; P.versions = []; P.err = errText(e);
+    }
+    P.savedText = P.meta ? P.meta.text : PP_DEFAULT_TEXT;
+    P.savedDate = P.meta ? P.meta.effectiveDate : PP_DEFAULT_DATE;
+    P.text = P.savedText;
+    P.date = P.savedDate;
+    P.loaded = true;
+}
+async function renderPrivacy() {
+    if (!A.pp || !A.pp.loaded) {
+        $('main').innerHTML = '<p class="py-10 text-center text-sm font-semibold text-slate-500">불러오는 중…</p>';
+        await ppLoad();
+        if ((location.hash.slice(1) || '') !== 'privacy') return;
+    }
+    ppDraw();
+}
+function ppDirty() {
+    const P = A.pp;
+    return Boolean(P && P.loaded && (P.text !== P.savedText || P.date !== P.savedDate));
+}
+function ppDraw() {
+    const P = A.pp;
+    const sup = isSuper();
+    const ro = sup ? '' : 'readonly';
+    const btnO = 'h-11 px-4 rounded-xl border border-slate-400 text-slate-800 text-sm font-extrabold press-effect inline-flex items-center gap-1';
+    const vers = P.versions || [];
+    $('main').innerHTML = `
+        ${sectionTitle('개인정보처리방침', `<a href="privacy.html" target="_blank" rel="noopener" class="h-9 px-3 rounded-xl border border-slate-400 text-xs font-extrabold text-slate-800 inline-flex items-center gap-1 press-effect"><span class="msr msr-16" aria-hidden="true">open_in_new</span>공개 페이지 보기</a>`)}
+        ${P.err ? `<div class="adm-card p-4 text-xs font-bold text-rose-700 leading-relaxed">저장된 방침을 불러오지 못했습니다 (${esc(P.err)}).<br>Firebase 콘솔에 새 보안 규칙을 게시했는지 확인해 주세요. 아래는 기본 내용입니다.</div>` : ''}
+        <div class="adm-card p-4 flex flex-col gap-3">
+            <p id="pp-status" class="text-xs font-semibold text-slate-600">${P.meta
+                ? `마지막 저장: <b class="text-slate-900">${esc(fmtDT(P.meta.updatedAt))}</b> · ${esc(P.meta.updatedByName || '-')} · 시행일 ${esc(ppDateKo(P.meta.effectiveDate))}`
+                : '아직 관리자 페이지에서 저장한 적이 없습니다. 지금 공개 페이지에는 아래 기본 내용이 보입니다.'}</p>
+            <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+                <div class="sm:w-56 shrink-0">
+                    <label for="pp-date-in" class="block text-[11px] font-bold text-slate-600 mb-1">시행일</label>
+                    <input id="pp-date-in" type="date" class="adm-input" value="${esc(P.date)}" ${ro} oninput="ppInput()">
+                </div>
+                <p class="text-[11px] font-semibold text-slate-500 leading-relaxed">저장하면 공개 페이지에 바로 반영됩니다. 내용이 크게 바뀌면 시행일을 7일 뒤(이용자에게 불리한 변경은 30일 뒤)로 정하고, 앱 공지로도 알려 주세요.</p>
+            </div>
+            <div class="pp-split">
+                <div class="flex flex-col gap-1 min-w-0">
+                    <label for="pp-text" class="text-[11px] font-bold text-slate-600">내용 ${sup ? '' : '(운영자는 볼 수만 있습니다)'}</label>
+                    <textarea id="pp-text" class="pp-text" spellcheck="false" ${ro} oninput="ppInput()">${esc(P.text)}</textarea>
+                </div>
+                <div class="flex flex-col gap-1 min-w-0">
+                    <span class="text-[11px] font-bold text-slate-600">미리보기 (공개 페이지에 이렇게 보입니다)</span>
+                    <div id="pp-preview" class="pp-preview"></div>
+                </div>
+            </div>
+            <details class="pp-help">
+                <summary>쓰는 법</summary>
+                <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-xs font-semibold text-slate-600 leading-relaxed">
+                    <p><code>## 1. 제목</code> 큰 제목 (목차에 자동으로 들어감)</p>
+                    <p><code>- 내용</code> 점 목록</p>
+                    <p><code>| 항목 | 내용 |</code> 표 한 줄 (왼쪽 칸이 굵게)</p>
+                    <p><code>&gt; 내용</code> 파란 강조 상자</p>
+                    <p><code>**굵게**</code> 굵은 글씨</p>
+                    <p><code>[글자](https://주소)</code> 링크 (이메일·https 주소는 자동 링크)</p>
+                    <p>빈 줄 = 문단 나누기</p>
+                </div>
+            </details>
+            <div class="flex items-center gap-2 flex-wrap">
+                ${sup ? `<button id="pp-save" type="button" onclick="ppSave()" class="h-11 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold press-effect disabled:opacity-60 inline-flex items-center gap-1"><span class="msr msr-18" aria-hidden="true">publish</span>저장하고 공개</button>
+                <button type="button" onclick="ppRevert()" class="${btnO}">고친 것 취소</button>
+                <button type="button" onclick="ppUseDefault()" class="${btnO}">처음 기본 내용 넣기</button>` : ''}
+                <span id="pp-dirty" class="hidden text-xs font-extrabold text-amber-700">저장하지 않은 변경이 있습니다</span>
+            </div>
+        </div>
+        <section class="flex flex-col gap-2">
+            ${sectionTitle(`저장 기록 ${vers.length ? num(vers.length) + '건' : ''}`)}
+            <div class="adm-card overflow-hidden divide-y divide-slate-200">${vers.length ? vers.map((v, i) => `<div class="px-4 py-3 flex items-center gap-3">
+                <span class="min-w-0 flex-1">
+                    <span class="flex items-center gap-1.5 flex-wrap"><span class="text-sm font-extrabold text-slate-900">시행일 ${esc(ppDateKo(v.effectiveDate))}</span>${i === 0 ? badge('지금 공개 중', 'green') : ''}</span>
+                    <span class="block text-[11px] font-semibold text-slate-500 truncate mt-0.5">${esc(fmtDT(v.updatedAt))} 저장 · ${esc(v.updatedByName || '-')} · ${num((v.text || '').length)}자</span>
+                </span>
+                <a href="privacy.html?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" class="h-9 px-3 rounded-xl border border-slate-400 text-xs font-extrabold text-slate-800 inline-flex items-center press-effect shrink-0">보기</a>
+                ${sup && i > 0 ? `<button type="button" onclick="ppUseVersion('${esc(v.id)}')" class="h-9 px-3 rounded-xl border border-slate-400 text-xs font-extrabold text-slate-800 press-effect shrink-0">불러오기</button>` : ''}
+            </div>`).join('') : '<p class="px-4 py-6 text-center text-xs font-semibold text-slate-500">아직 저장 기록이 없습니다.</p>'}</div>
+            <p class="text-[10px] font-semibold text-slate-500">저장할 때마다 그때의 내용이 기록으로 남습니다(지울 수 없음). 시행일이 다른 이전 방침은 공개 페이지 맨 아래 '이전 개인정보처리방침'에 자동으로 보입니다.</p>
+        </section>`;
+    ppPreview();
+}
+let ppPreviewTimer = null;
+function ppPreview() {
+    const box = $('pp-preview');
+    if (!box) return;
+    box.innerHTML = ppRender(A.pp.text).html || '<p class="text-slate-500">내용이 비어 있습니다.</p>';
+    const dirty = $('pp-dirty');
+    if (dirty) dirty.classList.toggle('hidden', !ppDirty());
+}
+function ppInput() {
+    const P = A.pp;
+    const t = $('pp-text'), d = $('pp-date-in');
+    if (t) P.text = t.value;
+    if (d) P.date = d.value;
+    clearTimeout(ppPreviewTimer);
+    ppPreviewTimer = setTimeout(ppPreview, 200);
+    const dirty = $('pp-dirty');
+    if (dirty) dirty.classList.toggle('hidden', !ppDirty());
+}
+function ppRevert() {
+    const P = A.pp;
+    P.text = P.savedText; P.date = P.savedDate;
+    ppDraw();
+}
+async function ppUseDefault() {
+    await askDialog({
+        title: '처음 기본 내용 넣기',
+        message: '고치던 내용을 처음 만든 기본 방침으로 바꿉니다. [저장하고 공개]를 눌러야 공개 페이지에 반영됩니다.',
+        confirmText: '바꾸기',
+        onConfirm: async () => { A.pp.text = PP_DEFAULT_TEXT; ppDraw(); return null; }
+    });
+}
+function ppUseVersion(id) {
+    const v = (A.pp.versions || []).find(x => x.id === id);
+    if (!v) return;
+    A.pp.text = v.text || '';
+    A.pp.date = v.effectiveDate || A.pp.date;
+    ppDraw();
+    toast('그때 내용을 불러왔습니다. [저장하고 공개]를 눌러야 반영됩니다.', 'info');
+}
+async function ppSave() {
+    if (!isSuper()) { toast('최고관리자만 할 수 있습니다.', 'error'); return; }
+    const P = A.pp;
+    ppInput();
+    const text = String(P.text || '').replace(/\r\n?/g, '\n').trim();
+    const date = String(P.date || '');
+    if (!text) { toast('내용이 비어 있습니다.', 'error'); return; }
+    if (text.length > 40000) { toast(`내용이 너무 깁니다 (${num(text.length)}자, 최대 40,000자).`, 'error'); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { toast('시행일을 골라 주세요.', 'error'); return; }
+    if (P.meta && text === P.savedText && date === P.savedDate) { toast('바뀐 내용이 없습니다.', 'info'); return; }
+    if (!/^#{1,3}\s/m.test(text) && !confirm('큰 제목(## 제목)이 하나도 없습니다. 이대로 저장할까요?')) return;
+    await askDialog({
+        title: '개인정보처리방침 저장',
+        message: `저장하면 공개 페이지(privacy.html)에 바로 반영됩니다.\n시행일: ${ppDateKo(date)}\n\n지금 내용은 저장 기록으로 남습니다.`,
+        confirmText: '저장하고 공개',
+        onConfirm: async () => {
+            const data = { text, effectiveDate: date, updatedAt: Date.now(), updatedBy: A.me.uid, updatedByName: String(A.me.name || '').slice(0, 50) };
+            await commitOps([
+                { type: 'set', ref: F.doc(db, 'siteContent', 'privacy'), data },
+                { type: 'set', ref: F.doc(F.collection(db, 'siteContent', 'privacy', 'versions')), data }
+            ], newLog('privacy_edit', { detail: `시행일 ${date} · ${text.length}자` }));
+            A.pp.loaded = false;
+            await ppLoad();
+            ppDraw();
+            toast('저장했습니다. 공개 페이지에 바로 반영됩니다.', 'success');
+            return null;
+        }
+    });
+}
+window.addEventListener('beforeunload', e => { if (ppDirty()) { e.preventDefault(); e.returnValue = ''; } });
+
 async function approveStore(storeId) {
     const s = A.storeMap.get(storeId);
     if (!s) return;
