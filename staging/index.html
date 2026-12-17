@@ -19,7 +19,7 @@
     <title>스마트 조사 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.17-8';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.18-2';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -2943,6 +2943,9 @@ const mB=m;(function(D,u){const mN=m,K=D();while(!![]){try{const l=parseInt(mN(0
         .look-chip { min-width:52px; height:44px; padding:0 10px; border-radius:12px; border:1px solid #cbd5e1; background:#fff; font-size:15px; font-weight:800; color:#334155; }
         .look-chip[aria-pressed="true"] { background:#d97706; border-color:#d97706; color:#fff; }
         .look-opt { display:flex; align-items:center; gap:8px; width:100%; min-height:48px; padding:6px 10px; border-radius:12px; border:1px solid #e2e8f0; background:#fff; text-align:left; font-size:15px; font-weight:800; color:#0f172a; }
+        .look-saved-head { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:48px; margin-top:6px; }
+        .look-del { flex-shrink:0; min-height:44px; padding:0 12px; border-radius:12px; border:1px solid #fecdd3; background:#fff1f2; color:#be123c; font-size:13px; font-weight:800; display:inline-flex; align-items:center; gap:4px; }
+        .look-saved-item { display:flex; align-items:center; gap:10px; width:100%; min-height:60px; padding:8px 10px; border-radius:16px; border:1px solid #e2e8f0; background:#fff; }
         .look-shots { display:flex; gap:12px; flex-wrap:wrap; padding-top:8px; }
         .look-shot { position:relative; width:72px; height:72px; }
         .look-shot canvas { width:72px; height:72px; border-radius:12px; border:1px solid #e2e8f0; display:block; }
@@ -3246,6 +3249,11 @@ const mB=m;(function(D,u){const mN=m,K=D();while(!![]){try{const l=parseInt(mN(0
                     '<button type="button" data-act="reg-pack" class="look-btn look-btn-main press-effect md-keep-shape"><span class="msr msr-20" aria-hidden="true">package_2</span>묶음 모양 등록</button>' +
                 '</div>' +
                 '<div id="look-reg" class="look-card look-hidden"></div>' +
+                '<div class="look-saved-head">' +
+                    '<span class="look-card-title"><span class="msr msr-20" aria-hidden="true">list</span>등록한 모양 <span id="look-saved-count" class="look-sub"></span></span>' +
+                    '<button type="button" id="look-saved-toggle" class="look-btn press-effect md-keep-shape" aria-expanded="false">보기</button>' +
+                '</div>' +
+                '<div id="look-saved" class="look-list look-hidden"></div>' +
             '</div>';
         document.body.appendChild(p);
         p.querySelector('#look-back').addEventListener('click', closeLookPage);
@@ -3260,6 +3268,11 @@ const mB=m;(function(D,u){const mN=m,K=D();while(!![]){try{const l=parseInt(mN(0
         });
         p.querySelector('#look-reg').addEventListener('click', regClick);
         p.querySelector('#look-reg').addEventListener('input', regInput);
+        p.querySelector('#look-saved-toggle').addEventListener('click', () => { L.savedOpen = !L.savedOpen; renderSaved(); });
+        p.querySelector('#look-saved').addEventListener('click', ev => {
+            const b = ev.target.closest('[data-del-code]');
+            if (b) deleteSaved(b.getAttribute('data-del-code'));
+        });
         return p;
     }
     function camMsg(t) { const el = document.getElementById('look-cam-msg'); if (el) { el.textContent = t; el.style.display = t ? '' : 'none'; } }
@@ -3278,6 +3291,9 @@ const mB=m;(function(D,u){const mN=m,K=D();while(!![]){try{const l=parseInt(mN(0
                 : '아직 아는 모양이 없어요. 아래 [상품 모양 등록]·[묶음 모양 등록]으로 알려 주세요.';
         }
         st.textContent = s; tip.textContent = t; tip.style.display = t ? '' : 'none';
+        const sh = p.querySelector('.look-saved-head');
+        if (sh) sh.classList.toggle('look-hidden', !L.embedder || !!L.reg);
+        if (L.embedder && !L.reg) renderSaved(); else { const sv = p.querySelector('#look-saved'); if (sv) sv.classList.add('look-hidden'); }
     }
     function candHtml(x, sure) {
         const p = packInfo(x.code);
@@ -3300,6 +3316,55 @@ const mB=m;(function(D,u){const mN=m,K=D();while(!![]){try{const l=parseInt(mN(0
         renderStatus();
     }
     function clearCands() { L.lastCands = []; L.topCode = ''; L.streak = 0; renderCands(); }
+
+    // ---------- 등록한 모양 목록 · 삭제 ----------
+    function savedCodes() {
+        return Object.keys(L.learned).filter(c => L.learned[c].ex.length).sort((a, b) => {
+            const na = displayName(a), nb = displayName(b);
+            if (na !== nb) return na.localeCompare(nb, 'ko');
+            return (packInfo(a) ? packInfo(a).qty : 0) - (packInfo(b) ? packInfo(b).qty : 0);
+        });
+    }
+    function renderSaved() {
+        const box = document.getElementById('look-saved'); if (!box) return;
+        const codes = savedCodes();
+        const cnt = document.getElementById('look-saved-count');
+        if (cnt) cnt.textContent = codes.length + '개';
+        const tg = document.getElementById('look-saved-toggle');
+        if (tg) { tg.textContent = L.savedOpen ? '접기' : '보기'; tg.setAttribute('aria-expanded', String(!!L.savedOpen)); }
+        box.classList.toggle('look-hidden', !L.savedOpen);
+        if (!L.savedOpen) return;
+        if (!codes.length) { box.innerHTML = '<p class="look-tip">아직 등록한 모양이 없어요.</p>'; return; }
+        box.innerHTML = codes.map(code => {
+            const p = packInfo(code), rec = L.learned[code];
+            const ph = photoOf(code);
+            const thumb = ph && /^data:|^blob:|^https?:/.test(ph)
+                ? '<img class="look-thumb" alt="" src="' + esc(ph) + '">'
+                : '<span class="look-thumb"><span class="msr msr-24" aria-hidden="true">' + (p ? 'package_2' : 'inventory_2') + '</span></span>';
+            return '<div class="look-saved-item">' + thumb +
+                '<span class="look-name">' + esc(displayName(code)) + '<br><span class="look-sub">' +
+                    (p ? '<span class="look-pack-badge">' + p.qty + '개 묶음</span>' : '') +
+                    '장면 ' + rec.ex.length + '개 · 끝자리 ' + esc((p ? p.unit : code).slice(-4)) + '</span></span>' +
+                '<button type="button" data-del-code="' + esc(code) + '" class="look-del press-effect md-keep-shape"><span class="msr msr-18" aria-hidden="true">delete</span>삭제</button></div>';
+        }).join('') + '<p class="look-tip">품목 사진으로 아는 모양은 여기 나오지 않아요(품목 사진을 바꾸거나 지우면 함께 바뀌어요).</p>';
+    }
+    async function deleteSaved(code) {
+        const rec = L.learned[code]; if (!rec) return;
+        const p = packInfo(code);
+        const label = displayName(code) + (p ? ' ' + p.qty + '개 묶음' : '');
+        let ok = false;
+        try { ok = await appConfirm(label + ' 모양을 삭제할까요?', { body: '매장 모든 휴대폰에서 지워져요. 다시 쓰려면 새로 등록해야 해요.', danger: true }); }
+        catch (_) { ok = window.confirm(label + ' 모양을 삭제할까요?'); }
+        if (!ok) return;
+        rec.ex = [];
+        L.pending[code] = true;
+        clearCands();
+        await flush();
+        delete L.learned[code];
+        saveLocal();
+        renderSaved(); renderStatus();
+        showToast(label + ' 모양을 삭제했어요.', 'success');
+    }
 
     // 후보를 누르면 "맞아요" → 그 장면을 배움
     function confirmCand(code) {
