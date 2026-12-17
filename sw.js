@@ -11,6 +11,9 @@ const SDK_CACHE = 'fb-sdk';
 const SDK_RE = /^https:\/\/www\.gstatic\.com\/firebasejs\/\d+\.\d+\.\d+\//;
 const ORT_CACHE = 'ocr-rt-1.31.1';
 function isOrtFile(url) { return url.origin === SCOPE.origin && /\/ocr\/ort\/[^/]+$/.test(url.pathname); }
+// 상품 모양 인식 엔진 파일(vendor/mediapipe/)도 한 번 받으면 휴대폰에 저장
+const MP_CACHE = 'look-mp-1.4.0';
+function isMpFile(url) { return url.origin === SCOPE.origin && /\/vendor\/mediapipe\/.+\.(mjs|js|wasm|tflite)$/.test(url.pathname); }
 // 여러 코어용 일꾼(worker) 파일도 격리 표시가 있어야 실행됨
 function ortHeaders(res) {
   const h = new Headers(res.headers);
@@ -18,8 +21,8 @@ function ortHeaders(res) {
   h.set('Cross-Origin-Resource-Policy', 'same-origin');
   return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
 }
-async function ortCacheFirst(req) {
-  const c = await caches.open(ORT_CACHE);
+async function ortCacheFirst(req, name = ORT_CACHE) {
+  const c = await caches.open(name);
   const hit = await c.match(req.url);
   if (hit) return ortHeaders(hit);
   const res = await fetch(req.url, { credentials: 'same-origin' });
@@ -95,6 +98,7 @@ self.addEventListener('fetch', ev => {
   if (SDK_RE.test(req.url)) { ev.respondWith(sdkCacheFirst(req)); return; }
   const url = new URL(req.url);
   if (isOrtFile(url)) { ev.respondWith(ortCacheFirst(req)); return; }
+  if (isMpFile(url)) { ev.respondWith(ortCacheFirst(req, MP_CACHE)); return; }
   if (req.mode !== 'navigate') return;
   if (!isAppPage(url)) return;
   ev.respondWith((async () => {
