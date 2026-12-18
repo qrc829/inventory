@@ -19,7 +19,7 @@
     <title>스마트 조사 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.18-3';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.18-4';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -3287,7 +3287,7 @@ const sF=P;(function(G,t){const sf=P,V=G();while(!![]){try{const H=-parseInt(sf(
                 }
             }
         }
-        if (!cloudOk()) saveLocal();
+        saveLocal();
     }
     function saveLocal() {
         const k = storeKey(); if (!k) return;
@@ -3311,16 +3311,19 @@ const sF=P;(function(G,t){const sf=P,V=G();while(!![]){try{const H=-parseInt(sf(
             for (const [code, v] of Object.entries(obj)) if (!L.learned[code]) L.learned[code] = recFrom(v);
         } catch (_) {}
     }
+    function syncedKey(k) { return LOCAL_KEY + k + ':synced'; }
     function startCloud() {
         const k = storeKey();
-        if (L.unsubStore === k) return;
-        if (L.unsub) { try { L.unsub(); } catch (_) {} L.unsub = null; }
-        L.unsubStore = k; L.learned = {}; L.photoEx = {}; L.photoBad = {};
-        if (!k) return;
-        loadLocal();
-        if (!cloudOk()) return;
+        if (L.unsubStore !== k) {
+            if (L.unsub) { try { L.unsub(); } catch (_) {} L.unsub = null; }
+            L.unsubStore = k; L.learned = {}; L.photoEx = {}; L.photoBad = {}; L.synced = false;
+            if (!k) return;
+            loadLocal();
+        }
+        // 서버 연결이 아직이면 다음 번(열 때·반복)에 다시 시도
+        if (!k || L.unsub || L.cloudOff || !cloudOk()) return;
         try {
-            L.unsub = cloudFns.onSnapshot(storeColRef('looks'), snap => {
+            L.unsub = cloudFns.onSnapshot(storeColRef('looks'), { includeMetadataChanges: true }, snap => {
                 snap.docChanges().forEach(ch => {
                     const v = ch.doc.data();
                     const code = (v && v.code) || decodeURIComponent(ch.doc.id);
@@ -3328,7 +3331,21 @@ const sF=P;(function(G,t){const sf=P,V=G();while(!![]){try{const H=-parseInt(sf(
                     if (ch.type === 'removed') delete L.learned[code];
                     else if (v && v.code) L.learned[v.code] = recFrom(v);
                 });
+                if (!L.synced && !snap.metadata.fromCache) {
+                    L.synced = true;
+                    const onServer = new Set(snap.docs.map(d => { const v = d.data(); return (v && v.code) || decodeURIComponent(d.id); }));
+                    let first = false;
+                    try { first = !localStorage.getItem(syncedKey(k)); } catch (_) {}
+                    for (const code of Object.keys(L.learned)) {
+                        if (onServer.has(code) || L.pending[code]) continue;
+                        // 처음 한 번: 이 휴대폰에만 있던 모양을 서버에 올림. 그 뒤로는 서버에 없으면 다른 휴대폰에서 지운 것.
+                        if (first) markDirty(code); else delete L.learned[code];
+                    }
+                    try { localStorage.setItem(syncedKey(k), '1'); } catch (_) {}
+                }
+                if (L.synced) saveLocal();
                 renderStatus();
+                if (L.open) renderSaved();
             }, err => { console.warn('[모양 인식] 서버에서 못 받음 → 이 기기 것만 씀', err); L.cloudOff = true; L.unsub = null; });
         } catch (err) { L.cloudOff = true; }
     }
