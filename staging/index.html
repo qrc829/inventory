@@ -19,7 +19,7 @@
     <title>스마트 조사 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.18-4';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.18-5';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -508,7 +508,7 @@
 .ap-chip[aria-pressed="true"] { background:#1d4ed8; border-color:#1d4ed8; color:#fff; }
 .ap-chip[aria-pressed="true"] em { color:#dbeafe; }
 #sheet-prod-body { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:0 16px calc(24px + env(safe-area-inset-bottom)); }
-.ap-row { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:10px 14px; overflow:hidden; display:flex; align-items:center; gap:10px; }
+.ap-row { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:10px 14px; overflow:hidden; display:flex; align-items:center; gap:10px; cursor:pointer; }
 .ap-cat { display:inline-flex; align-items:center; height:22px; padding:0 7px; border-radius:7px; background:#eef2ff; color:#3730a3; font-size:12px; font-weight:800; white-space:nowrap; }
 .ap-price { font-size:15px; font-weight:800; color:#0f172a; white-space:nowrap; }
 .ap-price.is-none { font-size:13px; color:#b45309; }
@@ -3007,6 +3007,44 @@ const sF=P;(function(G,t){const sf=P,V=G();while(!![]){try{const H=-parseInt(sf(
         function apSearch(v) { apState.q = String(v || ''); apState.limit = AP_STEP; renderAllProducts(); }
         function apPickCat(id) { apState.cat = id; apState.limit = AP_STEP; renderAllProducts(); const b = document.getElementById('sheet-prod-body'); if (b) b.scrollTop = 0; }
         function apMore() { apState.limit += AP_STEP; renderAllProducts(); }
+        // r95: 상품을 누르면 품목 관리와 같은 상세 화면 → 닫으면 전체 상품 목록 그 자리로
+        let apReturn = null;
+        function apOpenItem(code) {
+            code = String(code || '').trim();
+            const cat = (state.categories || []).find(c => (c.items || []).some(i => String(i.code || '').trim() === code));
+            const item = cat && cat.items.find(i => String(i.code || '').trim() === code);
+            if (!cat || !item) { showToast('이 상품을 찾지 못했어요. 목록을 다시 열어 주세요.', 'error'); return; }
+            const sh = document.getElementById('sheet-prod');
+            const body = document.getElementById('sheet-prod-body');
+            apReturn = { scroll: body ? body.scrollTop : 0 };
+            sh.classList.remove('is-open');
+            sh.classList.add('hidden');
+            document.body.style.overflow = '';
+            openEditCategoryModal(cat.id);
+            toggleManageItemDetailDropdown(item.code);
+            requestAnimationFrame(() => {
+                // 펼친 상품 칸이 창 맨 위에 오게
+                const el = document.getElementById(`manage-detail-name-${item.code}`);
+                const row = el && el.closest('.rounded-2xl');
+                const sc = document.querySelector('#modal-category-db .overflow-y-auto');
+                if (row && sc) sc.scrollTop += row.getBoundingClientRect().top - sc.getBoundingClientRect().top - 12;
+            });
+        }
+        (function () {
+            const m = document.getElementById('modal-category-db');
+            if (!m || typeof MutationObserver !== 'function') return;
+            new MutationObserver(() => {
+                if (!apReturn || !m.classList.contains('hidden')) return;
+                const back = apReturn; apReturn = null;
+                renderAllProducts();
+                const sh = document.getElementById('sheet-prod');
+                sh.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                const body = document.getElementById('sheet-prod-body');
+                if (body) body.scrollTop = back.scroll;
+                requestAnimationFrame(() => requestAnimationFrame(() => sh.classList.add('is-open')));
+            }).observe(m, { attributes: true, attributeFilter: ['class'] });
+        })();
         function renderAllProducts() {
             const all = apAllProducts();
             const cats = state.categories || [];
@@ -3035,12 +3073,13 @@ const sF=P;(function(G,t){const sf=P,V=G();while(!![]){try{const H=-parseInt(sf(
                 return i < 0 ? escapeHtml(raw) : escapeHtml(raw.slice(0, i)) + `<mark class="ap-hit">${escapeHtml(raw.slice(i, i + apState.q.trim().length))}</mark>` + escapeHtml(raw.slice(i + apState.q.trim().length));
             };
             el.innerHTML = list.slice(0, apState.limit).map(p => `
-                <div class="ap-row" data-ap-row="${escapeHtml(p.code)}">
+                <div class="ap-row press-effect" data-ap-row="${escapeHtml(p.code)}" role="button" tabindex="0" aria-label="${escapeHtml(p.name || p.code)} 상세 보기" onclick="apOpenItem(this.getAttribute('data-ap-row'))" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();apOpenItem(this.getAttribute('data-ap-row'))}">
                     <div class="min-w-0 flex-1">
                         <p class="text-[15px] font-extrabold text-slate-900 truncate">${p.name ? hl(p.name) : '<span class="text-slate-500">이름 없음</span>'}</p>
                         <div class="flex items-center gap-1.5 mt-1 min-w-0"><span class="text-[13px] font-semibold text-slate-600 tabular-nums shrink-0">${hl(p.code)}</span>${p.cats.map(c => `<span class="ap-cat">${escapeHtml(c.name)}</span>`).join('')}</div>
                     </div>
                     <span class="ap-price ${p.hasPrice ? '' : 'is-none'}">${p.hasPrice ? `${p.price.toLocaleString()}원` : '가격 없음'}</span>
+                    <span class="msr msr-20 text-slate-400 shrink-0 -mr-1" aria-hidden="true">chevron_right</span>
                 </div>`).join('');
             const left = list.length - apState.limit;
             if (more) {
