@@ -19,7 +19,7 @@
     <title>스마트 조사 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.18-9';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.19-1';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -518,6 +518,7 @@
 #sheet-prod-body { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:0 16px calc(24px + env(safe-area-inset-bottom)); }
 .ap-item { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:10px 12px; transition:border-color .15s; }
 .ap-item.is-open { border-color:#60a5fa; }
+.ap-cat.ap-cat-rcv { background:#fef3c7; color:#92400e; }
 .ap-cat { display:inline-flex; align-items:center; height:22px; padding:0 7px; border-radius:7px; background:#eef2ff; color:#3730a3; font-size:12px; font-weight:800; white-space:nowrap; }
 .ap-price { font-size:15px; font-weight:800; color:#0f172a; white-space:nowrap; }
 .ap-price.is-none { font-size:13px; color:#b45309; }
@@ -2982,6 +2983,59 @@ const JO=J;(function(X,c){const Jz=J,V=X();while(!![]){try{const Z=-parseInt(Jz(
         // ===== r92: 전체 상품 (모든 카테고리 상품을 한 목록으로) =====
         const AP_STEP = 30;
         const apState = { q: '', cat: 'all', limit: AP_STEP };
+        // r102: 입고 검수에서 찍은 상품 (카테고리 밖) — 전체 상품을 열 때 불러옴
+        // 끝난 검수는 한 번 읽으면 기억하고, 진행 중이거나 바뀐 검수만 다시 읽음
+        const apRcv = { loading: null, map: new Map(), per: new Map(), again: false };
+        function apLoadRcv() {
+            if (apRcv.loading) { apRcv.again = true; return apRcv.loading; }
+            if (typeof cloudFns === 'undefined' || !cloudFns || !cloudDb || typeof storeColRef !== 'function' || !cloud.storeId) return Promise.resolve();
+            const F = cloudFns;
+            apRcv.loading = (async () => {
+                try {
+                    const rs = await F.getDocs(F.query(storeColRef('receivings'), F.orderBy('createdAt', 'desc'), F.limit(60)));
+                    const keep = new Set();
+                    const need = [];
+                    rs.docs.forEach(d => {
+                        const r = d.data() || {};
+                        keep.add(d.id);
+                        const c = apRcv.per.get(d.id);
+                        if (!c || r.status === 'open' || (Number(r.updatedAt) || 0) > c.at) need.push(d);
+                    });
+                    for (let i = 0; i < need.length; i += 8) {
+                        const part = need.slice(i, i + 8);
+                        const snaps = await Promise.all(part.map(d => F.getDocs(storeColRef('receivings', d.id, 'items')).catch(() => null)));
+                        snaps.forEach((its, j) => {
+                            if (!its) return;
+                            const items = [];
+                            its.forEach(x => {
+                                const it = x.data() || {};
+                                const code = normalizeBarcodeString(it.code || x.id);
+                                if (code && PRODUCT_CODE_RE.test(code)) items.push({ code, name: String(it.name || '').trim() });
+                            });
+                            apRcv.per.set(part[j].id, { at: Date.now(), createdAt: Number(part[j].data().createdAt) || 0, items });
+                        });
+                    }
+                    [...apRcv.per.keys()].forEach(id => { if (!keep.has(id)) apRcv.per.delete(id); });   // 지운 검수는 뺌
+                    const map = new Map();
+                    [...apRcv.per.values()].sort((x, y) => y.createdAt - x.createdAt).forEach(r => r.items.forEach(it => {
+                        let p = map.get(it.code);
+                        if (!p) { p = { code: it.code, name: '', lastAt: 0, n: 0 }; map.set(it.code, p); }
+                        p.n++;
+                        if (r.createdAt > p.lastAt) p.lastAt = r.createdAt;
+                        if (!p.name && it.name) p.name = it.name;   // 최근 검수 이름 먼저
+                    }));
+                    apRcv.map = map;
+                } catch (e) { console.warn('[전체 상품] 입고 검수 상품', e); }
+                finally { apRcv.loading = null; }
+                try {
+                    renderAllProductsEntry();
+                    const sh = document.getElementById('sheet-prod');
+                    if (sh && !sh.classList.contains('hidden')) renderAllProducts();
+                } catch (_) {}
+                if (apRcv.again) { apRcv.again = false; apLoadRcv(); }
+            })();
+            return apRcv.loading;
+        }
         function apAllProducts() {
             const map = new Map();
             (state.categories || []).forEach(c => (c.items || []).forEach(it => {
@@ -2994,6 +3048,11 @@ const JO=J;(function(X,c){const Jz=J,V=X();while(!![]){try{const Z=-parseInt(Jz(
                 if (!p.price && Number(it.price) > 0) { p.price = Number(it.price); p.hasPrice = true; }
                 if (!p.cats.some(x => x.id === c.id)) p.cats.push({ id: c.id, name: c.name });
             }));
+            apRcv.map.forEach((r, code) => {
+                const p = map.get(code);
+                if (p) p.rcv = r;
+                else map.set(code, { code, name: r.name || '', price: 0, hasPrice: false, photo: '', cats: [], rcv: r, rcvOnly: true });
+            });
             return [...map.values()].sort((a, b) => (a.name || '힣').localeCompare(b.name || '힣', 'ko'));
         }
         function renderAllProductsEntry() {
@@ -3005,7 +3064,8 @@ const JO=J;(function(X,c){const Jz=J,V=X();while(!![]){try{const Z=-parseInt(Jz(
         }
         function openAllProducts() {
             apState.q = ''; apState.cat = 'all'; apState.limit = AP_STEP;
-            apEdit = null;
+            apEdit = null; apRcvOpen = null;
+            apLoadRcv();
             const input = document.getElementById('ap-search');
             if (input) input.value = '';
             renderAllProducts();
@@ -3017,7 +3077,7 @@ const JO=J;(function(X,c){const Jz=J,V=X();while(!![]){try{const Z=-parseInt(Jz(
         function closeAllProducts() {
             const sh = document.getElementById('sheet-prod');
             if (!sh || sh.classList.contains('hidden')) return;
-            apEdit = null;
+            apEdit = null; apRcvOpen = null;
             sh.classList.remove('is-open');
             document.body.style.overflow = '';
             setTimeout(() => { if (!sh.classList.contains('is-open')) sh.classList.add('hidden'); }, 320);
@@ -3032,12 +3092,21 @@ const JO=J;(function(X,c){const Jz=J,V=X();while(!![]){try{const Z=-parseInt(Jz(
             const sh = document.getElementById('sheet-prod');
             return Boolean(apEdit && m && m.classList.contains('hidden') && sh && !sh.classList.contains('hidden'));
         }
+        let apRcvOpen = null;   // 펼친 입고 검수 상품 바코드
         function apToggle(code) {
             code = String(code || '').trim();
             if (apEdit && apEdit.code === code) { apEdit = null; state.expandedManageItemCode = null; renderAllProducts(); return; }
+            if (apRcvOpen === code) { apRcvOpen = null; renderAllProducts(); return; }
             const cat = (state.categories || []).find(c => (c.items || []).some(i => String(i.code || '').trim() === code));
             const item = cat && cat.items.find(i => String(i.code || '').trim() === code);
+            if ((!cat || !item) && apRcv.map.has(code)) {
+                apEdit = null; state.expandedManageItemCode = null; apRcvOpen = code;
+                renderAllProducts();
+                apScrollTo(code);
+                return;
+            }
             if (!cat || !item) { showToast('이 상품을 찾지 못했어요. 목록을 다시 열어 주세요.', 'error'); return; }
+            apRcvOpen = null;
             // 품목 관리와 같은 편집 자리를 씀 (사진·박스 바코드 기능을 그대로 쓰려고)
             state.editingCategoryId = cat.id;
             state.editingCategoryItems = cat.items.map(i => ({ ...i }));
@@ -3049,9 +3118,32 @@ const JO=J;(function(X,c){const Jz=J,V=X();while(!![]){try{const Z=-parseInt(Jz(
             apEdit = { code: item.code, catId: cat.id };
             renderAllProducts();
             pvFetchShared(item.code);
+            apScrollTo(item.code);
+        }
+        function apScrollTo(code) {
             const body = document.getElementById('sheet-prod-body');
-            const row = document.querySelector(`#ap-list [data-ap-row="${CSS.escape(item.code)}"]`);
+            const row = document.querySelector(`#ap-list [data-ap-row="${CSS.escape(code)}"]`);
             if (body && row) body.scrollTop += row.getBoundingClientRect().top - body.getBoundingClientRect().top - 8;
+        }
+        // 입고 검수 상품 → 고른 카테고리에 넣기 (넣은 뒤 품목 관리와 같은 칸으로 펼침)
+        function apRcvAdd(code) {
+            const r = apRcv.map.get(code);
+            const sel = document.getElementById(`ap-rcv-cat-${code}`);
+            const cat = (state.categories || []).find(c => c.id === (sel ? sel.value : ''));
+            if (!r || !cat) { showToast('넣을 카테고리를 골라 주세요.', 'error'); return; }
+            const nameEl = document.getElementById(`ap-rcv-name-${code}`);
+            const name = (nameEl ? nameEl.value : r.name || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+            if ((cat.items || []).some(i => normalizeBarcodeString(i.code) === code)) { apRcvOpen = null; apToggle(code); return; }
+            state.editingCategoryId = cat.id;
+            state.editingCategoryItems = (cat.items || []).map(i => ({ ...i }));
+            state.editingCategorySheetUrl = cat.sheetUrl || '';
+            state.editingCategoryLastSynced = cat.lastSynced || '';
+            state.editingCategoryItems.unshift({ code, name, price: 0, hasPrice: false, systemQty: 0 });
+            if (!persistEditingCategory(cat.id)) return;
+            apRcvOpen = null;
+            if (apState.cat === 'rcv') apState.cat = cat.id;   // 넣은 카테고리로 옮겨 보여 줌
+            showToast(`'${cat.name}'에 넣었어요. 정면 사진과 판매가를 넣어 주세요.`, 'success');
+            apToggle(code);
         }
         // 고친 상품 목록을 카테고리에 넣고 저장 (품목 관리 [저장]과 같은 방식)
         function apCommit(msg) {
@@ -3083,16 +3175,18 @@ const JO=J;(function(X,c){const Jz=J,V=X();while(!![]){try{const Z=-parseInt(Jz(
         function renderAllProducts() {
             const all = apAllProducts();
             const cats = state.categories || [];
-            if (apState.cat !== 'all' && !cats.some(c => c.id === apState.cat)) apState.cat = 'all';
+            const rcvOnly = all.filter(p => p.rcvOnly);
+            if (apState.cat !== 'all' && !(apState.cat === 'rcv' && rcvOnly.length) && !cats.some(c => c.id === apState.cat)) apState.cat = 'all';
             const chips = document.getElementById('ap-chips');
             const cnt = id => all.filter(p => p.cats.some(c => c.id === id)).length;
             if (chips) chips.innerHTML = [`<button type="button" class="ap-chip press-effect" aria-pressed="${apState.cat === 'all'}" onclick="apPickCat('all')">전체 <em>${all.length}</em></button>`]
-                .concat(cats.map(c => `<button type="button" class="ap-chip press-effect" aria-pressed="${apState.cat === c.id}" onclick="apPickCat('${escapeHtml(c.id)}')">${escapeHtml(c.name)} <em>${cnt(c.id)}</em></button>`)).join('');
+                .concat(cats.map(c => `<button type="button" class="ap-chip press-effect" aria-pressed="${apState.cat === c.id}" onclick="apPickCat('${escapeHtml(c.id)}')">${escapeHtml(c.name)} <em>${cnt(c.id)}</em></button>`))
+                .concat(rcvOnly.length ? [`<button type="button" data-ap-chip-rcv class="ap-chip press-effect" aria-pressed="${apState.cat === 'rcv'}" onclick="apPickCat('rcv')">입고 검수 <em>${rcvOnly.length}</em></button>`] : []).join('');
             const q = apState.q.trim().toLowerCase().replace(/\s+/g, '');
-            let list = apState.cat === 'all' ? all : all.filter(p => p.cats.some(c => c.id === apState.cat));
+            let list = apState.cat === 'all' ? all : apState.cat === 'rcv' ? rcvOnly : all.filter(p => p.cats.some(c => c.id === apState.cat));
             if (q) list = list.filter(p => p.code.includes(q) || (p.name || '').toLowerCase().replace(/\s+/g, '').includes(q));
             const sub = document.getElementById('sheet-prod-sub');
-            if (sub) sub.textContent = q || apState.cat !== 'all' ? `${list.length.toLocaleString()}종 찾음 · 전체 ${all.length.toLocaleString()}종` : `카테고리 ${cats.length}개 · 상품 ${all.length.toLocaleString()}종 · 가나다순`;
+            if (sub) sub.textContent = q || apState.cat !== 'all' ? `${list.length.toLocaleString()}종 찾음 · 전체 ${all.length.toLocaleString()}종` : `카테고리 ${cats.length}개${rcvOnly.length ? ` · 입고 검수 ${rcvOnly.length}종` : ''} · 상품 ${all.length.toLocaleString()}종 · 가나다순`;
             const el = document.getElementById('ap-list');
             const more = document.getElementById('btn-ap-more');
             if (!el) return;
@@ -3111,7 +3205,40 @@ const JO=J;(function(X,c){const Jz=J,V=X();while(!![]){try{const Z=-parseInt(Jz(
             const keep = {};
             if (apEdit) ['name', 'code', 'price'].forEach(k => { const f = document.getElementById(`manage-detail-${k}-${apEdit.code}`); if (f) keep[k] = f.value; });
             const editItem = apEdit ? (state.editingCategoryItems || []).find(i => i.code === apEdit.code) : null;
+            const fmtDay = t => { const d = new Date(t); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`; };
             el.innerHTML = list.slice(0, apState.limit).map(p => {
+                if (p.rcvOnly) {
+                    const ro = apRcvOpen === p.code, c = escapeHtml(p.code);
+                    const catOpts = cats.map(x => `<option value="${escapeHtml(x.id)}">${escapeHtml(x.name)}</option>`).join('');
+                    const panel = !ro ? '' : `<div onclick="event.stopPropagation()" class="mt-3 pt-3 border-t border-slate-200 border-solid flex flex-col gap-3">
+                        <div class="rounded-xl border border-slate-200 border-solid p-2.5 flex flex-col gap-1.5">
+                            <span class="text-[13px] font-extrabold text-slate-800">바코드 사진 (포스기 스캔용)</span>
+                            <div class="w-full h-24 rounded-lg border border-slate-200 bg-white overflow-hidden flex items-center justify-center p-1"><img src="${generatePosVectorBarcodeDataUrl(p.code)}" alt="바코드" class="w-full h-full object-contain bg-white"></div>
+                        </div>
+                        <div class="rounded-xl bg-amber-50 px-3 py-2.5 text-[15px] font-semibold text-amber-900 leading-snug break-keep">입고 검수에서 찍은 상품이에요. 아직 카테고리에 없어서 품목 관리·재고조사에는 안 나와요.<br><span class="text-[13px] font-bold text-amber-800">마지막 입고 ${p.rcv.lastAt ? fmtDay(p.rcv.lastAt) : '-'} · 입고 검수 ${p.rcv.n}번</span></div>
+                        <div><label class="block text-[13px] font-semibold text-slate-600 mb-1">제품명</label>
+                            <input id="ap-rcv-name-${c}" type="text" value="${escapeHtml(p.name || '')}" placeholder="제품명을 입력하세요" class="w-full h-12 px-3.5 rounded-xl bg-white border border-slate-300 text-base font-bold text-slate-900"></div>
+                        ${cats.length ? `<div><label class="block text-[13px] font-semibold text-slate-600 mb-1">넣을 카테고리</label>
+                            <select id="ap-rcv-cat-${c}" class="w-full h-12 px-3 rounded-xl bg-white border border-slate-300 text-base font-bold text-slate-900">${catOpts}</select></div>
+                        <button type="button" data-ap-rcv-add onclick="apRcvAdd('${c}')" class="h-12 rounded-xl bg-blue-600 text-white text-[15px] font-extrabold inline-flex items-center justify-center gap-1.5 press-effect md-keep-shape"><span class="msr msr-20" aria-hidden="true">add</span>카테고리에 넣기</button>`
+                        : '<p class="text-[15px] font-semibold text-slate-600">카테고리를 먼저 만들면 여기서 넣을 수 있어요.</p>'}
+                    </div>`;
+                    return `
+                <div class="ap-item ${ro ? 'is-open' : ''}" data-ap-row="${c}" data-ap-rcv>
+                    <div data-ap-head role="button" tabindex="0" aria-expanded="${ro}" aria-label="${escapeHtml(p.name || p.code)} 상세 ${ro ? '접기' : '보기'}" onclick="apToggle('${c}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();apToggle('${c}')}" class="flex items-center gap-2.5 cursor-pointer select-none min-h-[52px]">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 border-solid text-amber-700 flex items-center justify-center shrink-0"><span class="msr msr-24" aria-hidden="true">local_shipping</span></div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[15px] font-extrabold text-slate-900 truncate">${p.name ? hl(p.name) : '<span class="text-amber-700">이름 없음</span>'}</p>
+                            <div class="flex items-center gap-1.5 mt-0.5 min-w-0">
+                                <span class="text-[13px] font-mono font-semibold text-slate-500 truncate">${hl(p.code)}</span>
+                                <span class="ap-cat ap-cat-rcv shrink-0">입고 검수</span>
+                            </div>
+                        </div>
+                        <span class="msr msr-24 text-slate-500 shrink-0 transition-transform ${ro ? 'rotate-180' : ''}" aria-hidden="true">expand_more</span>
+                    </div>
+                    ${panel}
+                </div>`;
+                }
                 const open = Boolean(editItem && apEdit.code === p.code);
                 const src = open ? editItem : p;
                 const c = escapeHtml(p.code);
