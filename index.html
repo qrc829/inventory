@@ -20,7 +20,7 @@
     <title>스마트 조사 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.20-8';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.20-9';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -1906,6 +1906,17 @@ mark.ap-hit { background:#fef08a; color:inherit; border-radius:3px; padding:0 1p
                 <p id="barcode-match-claim" class="hidden text-[13px] font-extrabold mt-1"></p>
                 <div id="barcode-match-pack" class="hidden"></div>
             </div>
+            <div id="barcode-pos-fold" class="bg-white border border-slate-200 rounded-3xl px-4 pt-3 pb-3">
+                <div id="barcode-captured-photo-section" class="flex flex-col gap-2">
+                    <div class="flex flex-col gap-0.5">
+                        <p class="text-[15px] font-extrabold text-slate-700 whitespace-nowrap">포스기 스캔용 바코드</p>
+                        <span id="barcode-captured-status-hint" class="text-[13px] font-semibold text-slate-600">포스기 스캐너를 아래 바코드에 대면 찍혀요</span>
+                    </div>
+                    <div onclick="openCapturedBarcodePhotoPreview()" class="w-full h-24 rounded-xl border border-slate-200 bg-white overflow-hidden flex items-center justify-center p-1 cursor-pointer press-effect">
+                        <img id="barcode-captured-thumb" src="" alt="포스기 스캔용 바코드" class="w-full h-full object-contain bg-white">
+                    </div>
+                </div>
+            </div>
             <div id="scan-page-qty" class="bg-white border border-slate-200 rounded-3xl p-4 flex flex-col gap-4">
                 <div>
                     <div class="flex items-baseline justify-between mb-1.5"><label for="barcode-match-sys-input" class="text-[15px] font-extrabold text-slate-700">전산재고 <span class="text-[13px] font-semibold text-slate-600">(포스기 숫자)</span></label></div>
@@ -1926,17 +1937,6 @@ mark.ap-hit { background:#fef08a; color:inherit; border-radius:3px; padding:0 1p
             </div>
             <div id="scan-page-pv" class="bg-white border border-slate-200 rounded-3xl"></div>
 
-            <div id="barcode-pos-fold" class="bg-white border border-slate-200 rounded-3xl px-4 pt-3 pb-3">
-                <div id="barcode-captured-photo-section" class="flex flex-col gap-2">
-                    <div class="flex flex-col gap-0.5">
-                        <p class="text-[15px] font-extrabold text-slate-700 whitespace-nowrap">포스기 스캔용 바코드</p>
-                        <span id="barcode-captured-status-hint" class="text-[13px] font-semibold text-slate-600">포스기 스캐너를 아래 바코드에 대면 찍혀요</span>
-                    </div>
-                    <div onclick="openCapturedBarcodePhotoPreview()" class="w-full h-24 rounded-xl border border-slate-200 bg-white overflow-hidden flex items-center justify-center p-1 cursor-pointer press-effect">
-                        <img id="barcode-captured-thumb" src="" alt="포스기 스캔용 바코드" class="w-full h-full object-contain bg-white">
-                    </div>
-                </div>
-            </div>
 
 
 
