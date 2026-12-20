@@ -20,7 +20,7 @@
     <title>스마트 조사 beta</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.21-2';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.21-3';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -964,7 +964,7 @@ mark.ap-hit { background:#fef08a; color:inherit; border-radius:3px; padding:0 1p
                         <select id="dash-audit-cat" aria-label="재고조사할 카테고리" onchange="dashAuditCatPicked(this.value)" class="w-full h-14 pl-3.5 pr-9 rounded-2xl border border-slate-300 border-solid bg-white text-slate-800 text-base font-extrabold appearance-none truncate disabled:text-slate-500 md-keep-shape"></select>
                         <span class="msr msr-20 pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-500" aria-hidden="true">expand_more</span>
                     </div>
-                    <button id="btn-dash-audit-start" type="button" onclick="dashStartAudit()" class="h-14 rounded-2xl bg-blue-600 text-white text-[15px] font-extrabold inline-flex items-center justify-center gap-1.5 press-effect md-keep-shape">
+                    <button id="btn-dash-audit-start" type="button" onclick="dashStartAudit()" class="h-14 rounded-2xl border border-solid border-blue-200 bg-blue-100 text-blue-900 text-[15px] font-extrabold inline-flex items-center justify-center gap-1.5 press-effect md-keep-shape">
                         <span class="msr msr-20" aria-hidden="true">barcode_scanner</span>재고조사 시작
                     </button>
                 </div>
@@ -1011,7 +1011,7 @@ mark.ap-hit { background:#fef08a; color:inherit; border-radius:3px; padding:0 1p
                     <button id="btn-dash-exp-cal" type="button" onclick="expOpenCalendar()" class="min-h-[44px] pl-2 pr-1 rounded-xl text-blue-700 text-[13px] font-extrabold inline-flex items-center gap-1 press-effect"><span class="msr msr-18" aria-hidden="true">calendar_month</span>달력<span class="msr msr-16" aria-hidden="true">chevron_right</span></button>
                 </div>
                 <div id="dash-exp-card" class="w-full bg-white rounded-3xl border border-slate-200 px-4 py-3.5 flex flex-col"></div>
-                <button id="btn-dash-exp-add" type="button" onclick="expOpenAdd()" class="w-full h-14 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white text-base font-extrabold inline-flex items-center justify-center gap-2 press-effect md-keep-shape"><span class="msr msr-24" aria-hidden="true">add_circle</span>유통기한 등록</button>
+                <button id="btn-dash-exp-add" type="button" onclick="expOpenAdd()" class="w-full h-14 rounded-2xl border border-solid border-blue-200 bg-blue-100 text-blue-900 text-base font-extrabold inline-flex items-center justify-center gap-2 press-effect md-keep-shape"><span class="msr msr-24" aria-hidden="true">add_circle</span>유통기한 등록</button>
             </section>
 
             <!-- r113: 홈 [모양 인식] 칸 뺌 (모양 인식은 입고 검수·재고조사 스캔 창 안에서 자동) -->
