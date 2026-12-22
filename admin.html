@@ -7,7 +7,7 @@
     <title>스마트 조사 관리자</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.21-4';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.22-8';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block">
-    <style id="tailwind-prebuilt">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-0{bottom:0}.left-1\/2{left:50%}.left-3{left:.75rem}.top-0{top:0}.top-1\/2{top:50%}.isolate{isolation:isolate}.z-30{z-index:30}.z-\[100\]{z-index:100}.z-\[120\]{z-index:120}.z-\[80\]{z-index:80}.z-\[90\]{z-index:90}.-mx-1{margin-left:-.25rem;margin-right:-.25rem}.mx-auto{margin-left:auto;margin-right:auto}.-ml-2{margin-left:-.5rem}.-mr-1{margin-right:-.25rem}.-mt-1{margin-top:-.25rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.ml-0\.5{margin-left:.125rem}.ml-3{margin-left:.75rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[42\%\]{height:42%}.h-full{height:100%}.max-h-96{max-height:24rem}.max-h-\[92vh\]{max-height:92vh}.max-h-\[96vh\]{max-height:96vh}.min-h-\[1rem\]{min-height:1rem}.min-h-\[50vh\]{min-height:50vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-20{width:5rem}.w-24{width:6rem}.w-32{width:8rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-\[82\%\]{width:82%}.w-\[92\%\]{width:92%}.w-full{width:100%}.min-w-0{min-width:0}.max-w-5xl{max-width:64rem}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-y{resize:vertical}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-y-1\.5{row-gap:.375rem}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-200>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(220 220 230/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-3xl{border-top-left-radius:28px;border-top-right-radius:28px}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(255 202 156/var(--tw-border-opacity,1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(94 205 154/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(53 169 121/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(255 199 192/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(255 159 148/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(239 237 241/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(220 220 230/var(--tw-border-opacity,1))}.border-slate-200\/90{border-color:rgba(220,220,230,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(197 198 208/var(--tw-border-opacity,1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(143 144 154/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(255 227 205/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 244 238/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(227 231 255/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(246 245 255/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(0 83 219/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(143 254 200/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(219 255 232/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(0 108 73/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(255 243 249/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 226 222/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 244 242/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(186 26 26/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(239 237 241/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(251 248 253/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(41 42 45/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.bg-slate-900\/65{background-color:rgba(27,27,31,.65)}.bg-slate-900\/80{background-color:rgba(27,27,31,.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-1{padding:.25rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-7{padding-top:1.75rem;padding-bottom:1.75rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-16{padding-bottom:4rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-6{padding-bottom:1.5rem}.pl-10{padding-left:2.5rem}.pl-2{padding-left:.5rem}.pl-3{padding-left:.75rem}.pr-1{padding-right:.25rem}.pr-3{padding-right:.75rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-sans{font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:500}.font-extrabold{font-weight:600}.font-semibold{font-weight:500}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-amber-700{--tw-text-opacity:1;color:rgb(117 65 0/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(91 49 0/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(60 31 0/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(0 68 183/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(0 52 143/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(0 32 97/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(0 89 59/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(0 69 45/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(0 44 27/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(78 50 76/var(--tw-text-opacity,1))}.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(186 26 26/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(160 0 12/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(126 0 7/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(84 0 3/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(197 198 208/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(105 106 115/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(81 82 90/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(59 59 63/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(41 42 45/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(27 27 31/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-blue-600{accent-color:#0053db}.shadow{--tw-shadow:var(--md-elev-1);--tw-shadow-colored:var(--md-elev-1)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:var(--md-elev-3);--tw-shadow-colored:var(--md-elev-3)}.shadow-xl{--tw-shadow:var(--md-elev-1);--tw-shadow-colored:var(--md-elev-1);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.first\:border-t-0:first-child{border-top-width:0}.last\:border-b-0:last-child{border-bottom-width:0}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(0 68 183/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(0 89 59/var(--tw-bg-opacity,1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(160 0 12/var(--tw-bg-opacity,1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.disabled\:opacity-40:disabled{opacity:.4}.disabled\:opacity-50:disabled{opacity:.5}.disabled\:opacity-60:disabled{opacity:.6}@media (min-width:640px){.sm\:inline{display:inline}.sm\:w-56{width:14rem}.sm\:w-auto{width:auto}.sm\:max-w-md{max-width:28rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:28px}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}}</style>
+    <style id="tailwind-prebuilt">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(52,110,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.collapse{visibility:collapse}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-0{bottom:0}.bottom-2{bottom:.5rem}.left-1\/2{left:50%}.left-2{left:.5rem}.left-3{left:.75rem}.right-2{right:.5rem}.right-3{right:.75rem}.top-0{top:0}.top-1\/2{top:50%}.top-2{top:.5rem}.isolate{isolation:isolate}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-\[100\]{z-index:100}.z-\[120\]{z-index:120}.z-\[80\]{z-index:80}.z-\[90\]{z-index:90}.-mx-1{margin-left:-.25rem;margin-right:-.25rem}.mx-auto{margin-left:auto;margin-right:auto}.-ml-2{margin-left:-.5rem}.-ml-8{margin-left:-2rem}.-mr-1{margin-right:-.25rem}.-mr-1\.5{margin-right:-.375rem}.-mt-1{margin-top:-.25rem}.-mt-8{margin-top:-2rem}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.ml-0\.5{margin-left:.125rem}.ml-3{margin-left:.75rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.block{display:block}.inline-block{display:inline-block}.inline{display:inline}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1/1}.h-0\.5{height:.125rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[46\%\]{height:46%}.max-h-96{max-height:24rem}.max-h-\[92vh\]{max-height:92vh}.min-h-\[50vh\]{min-height:50vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-20{width:5rem}.w-24{width:6rem}.w-32{width:8rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-\[82\%\]{width:82%}.w-\[92\%\]{width:92%}.w-full{width:100%}.min-w-0{min-width:0}.max-w-5xl{max-width:64rem}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize-y{resize:vertical}.resize{resize:both}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-y-1\.5{row-gap:.375rem}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-slate-200>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(220 220 230/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.self-end{align-self:flex-end}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.break-words{overflow-wrap:break-word}.break-all{word-break:break-all}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-t-3xl{border-top-left-radius:28px;border-top-right-radius:28px}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(255 202 156/var(--tw-border-opacity,1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.border-emerald-300{--tw-border-opacity:1;border-color:rgb(94 205 154/var(--tw-border-opacity,1))}.border-emerald-400{--tw-border-opacity:1;border-color:rgb(53 169 121/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(255 199 192/var(--tw-border-opacity,1))}.border-rose-300{--tw-border-opacity:1;border-color:rgb(255 159 148/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(239 237 241/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(220 220 230/var(--tw-border-opacity,1))}.border-slate-200\/90{border-color:rgba(220,220,230,.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(197 198 208/var(--tw-border-opacity,1))}.border-slate-400{--tw-border-opacity:1;border-color:rgb(143 144 154/var(--tw-border-opacity,1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(41 42 45/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(255 227 205/var(--tw-bg-opacity,1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 244 238/var(--tw-bg-opacity,1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(227 231 255/var(--tw-bg-opacity,1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(246 245 255/var(--tw-bg-opacity,1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(0 83 219/var(--tw-bg-opacity,1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(143 254 200/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(219 255 232/var(--tw-bg-opacity,1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(0 108 73/var(--tw-bg-opacity,1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(255 243 249/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 226 222/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 244 242/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(222 55 48/var(--tw-bg-opacity,1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(186 26 26/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(239 237 241/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(251 248 253/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(41 42 45/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.bg-slate-900\/30{background-color:rgba(27,27,31,.3)}.bg-slate-900\/55{background-color:rgba(27,27,31,.55)}.bg-slate-900\/65{background-color:rgba(27,27,31,.65)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(19 19 22/var(--tw-bg-opacity,1))}.bg-slate-950\/70{background-color:rgba(19,19,22,.7)}.bg-slate-950\/75{background-color:rgba(19,19,22,.75)}.bg-slate-950\/80{background-color:rgba(19,19,22,.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/15{background-color:hsla(0,0%,100%,.15)}.p-0{padding:0}.p-1{padding:.25rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-24{padding-top:6rem;padding-bottom:6rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-7{padding-top:1.75rem;padding-bottom:1.75rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-1{padding-bottom:.25rem}.pb-10{padding-bottom:2.5rem}.pb-16{padding-bottom:4rem}.pb-2{padding-bottom:.5rem}.pb-3{padding-bottom:.75rem}.pb-4{padding-bottom:1rem}.pb-5{padding-bottom:1.25rem}.pb-6{padding-bottom:1.5rem}.pl-10{padding-left:2.5rem}.pl-2{padding-left:.5rem}.pl-3{padding-left:.75rem}.pr-1{padding-right:.25rem}.pr-3{padding-right:.75rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.font-sans{font-family:Roboto,-apple-system,BlinkMacSystemFont,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:500}.font-extrabold{font-weight:600}.font-semibold{font-weight:500}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.text-amber-700{--tw-text-opacity:1;color:rgb(117 65 0/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(91 49 0/var(--tw-text-opacity,1))}.text-amber-900{--tw-text-opacity:1;color:rgb(60 31 0/var(--tw-text-opacity,1))}.text-blue-700{--tw-text-opacity:1;color:rgb(0 68 183/var(--tw-text-opacity,1))}.text-blue-800{--tw-text-opacity:1;color:rgb(0 52 143/var(--tw-text-opacity,1))}.text-blue-900{--tw-text-opacity:1;color:rgb(0 32 97/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(94 205 154/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(0 89 59/var(--tw-text-opacity,1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(0 69 45/var(--tw-text-opacity,1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(0 44 27/var(--tw-text-opacity,1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(78 50 76/var(--tw-text-opacity,1))}.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(186 26 26/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(160 0 12/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(126 0 7/var(--tw-text-opacity,1))}.text-rose-900{--tw-text-opacity:1;color:rgb(84 0 3/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(197 198 208/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(143 144 154/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(105 106 115/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(81 82 90/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(59 59 63/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(41 42 45/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(27 27 31/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.accent-blue-600{accent-color:#0053db}.shadow{--tw-shadow:var(--md-elev-1);--tw-shadow-colored:var(--md-elev-1)}.shadow,.shadow-2xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-2xl{--tw-shadow:var(--md-elev-3);--tw-shadow-colored:var(--md-elev-3)}.shadow-xl{--tw-shadow:var(--md-elev-1);--tw-shadow-colored:var(--md-elev-1);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.first\:border-t-0:first-child{border-top-width:0}.last\:border-b-0:last-child{border-bottom-width:0}.hover\:border-blue-300:hover{--tw-border-opacity:1;border-color:rgb(160 182 255/var(--tw-border-opacity,1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(0 68 183/var(--tw-bg-opacity,1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(0 89 59/var(--tw-bg-opacity,1))}.hover\:bg-rose-700:hover{--tw-bg-opacity:1;background-color:rgb(160 0 12/var(--tw-bg-opacity,1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(27 27 31/var(--tw-bg-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.disabled\:opacity-40:disabled{opacity:.4}.disabled\:opacity-50:disabled{opacity:.5}.disabled\:opacity-60:disabled{opacity:.6}@media (min-width:640px){.sm\:inline{display:inline}.sm\:w-56{width:14rem}.sm\:w-auto{width:auto}.sm\:max-w-md{max-width:28rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:rounded-3xl{border-radius:28px}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-7{padding:1.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}}</style>
     <style id="md3-theme">
         /* ==========================================================
            Material Design 3 테마 (시드 색 #2563EB → M3 톤 팔레트)
@@ -615,31 +615,45 @@
         <p data-app-version class="pb-6 text-center text-[11px] font-semibold text-slate-400"></p>
     </div>
 
-    <!-- 바코드 스캔 창 ([바코드 촬영] 버튼으로 인식) -->
-    <div id="scan" class="hidden fixed inset-0 z-[100] bg-slate-900/80 flex items-end sm:items-center justify-center p-0 sm:p-4">
-        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-4 shadow-2xl flex flex-col gap-3 max-h-[96vh] overflow-y-auto">
+    <!-- 바코드 스캔 창 (매장 앱과 같은 카메라: 정사각형 · 비추면 자동 인식) -->
+    <div id="scan" class="hidden fixed inset-0 z-[100] bg-slate-900/30 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl px-4 pt-3 pb-4 shadow-2xl flex flex-col gap-2.5 max-h-[92vh] overflow-y-auto" style="padding-bottom: max(16px, env(safe-area-inset-bottom));">
             <div class="flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                    <h3 id="scan-title" class="text-base font-extrabold text-slate-900">바코드 스캔</h3>
-                    <p class="text-[11px] font-semibold text-slate-500">초록 상자에 바코드를 맞추고 [바코드 촬영]을 눌러 주세요.</p>
+                    <h3 id="scan-title" class="text-base font-extrabold text-slate-900 truncate">바코드 스캔</h3>
+                    <p class="text-[13px] font-semibold text-slate-500 truncate">15~20cm 떨어져서 초록 상자에 비춰 주세요</p>
                 </div>
-                <button type="button" onclick="closeScanner('')" class="w-10 h-10 -mr-1 rounded-full text-slate-600 flex items-center justify-center press-effect shrink-0" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
+                <button type="button" onclick="closeScanner('')" class="w-11 h-11 -mr-1.5 rounded-full text-slate-600 flex items-center justify-center press-effect shrink-0" aria-label="닫기"><span class="msr msr-24" aria-hidden="true">close</span></button>
             </div>
-            <div class="relative w-full rounded-2xl overflow-hidden bg-slate-900" style="aspect-ratio: 4 / 3">
-                <video id="scan-video" playsinline muted autoplay class="absolute inset-0 w-full h-full object-cover"></video>
-                <div class="pointer-events-none absolute inset-0 flex items-center justify-center"><div class="w-[82%] h-[42%] rounded-2xl border-2 border-emerald-400"></div></div>
-                <div id="scan-flash" class="pointer-events-none absolute inset-0 bg-white" style="opacity:0;transition:opacity .2s ease-out"></div>
+            <input id="scan-file" type="file" accept="image/*" class="hidden" onchange="scanFromFile(this)">
+            <div id="scan-cam" onclick="scanTapFocus(event)" class="relative w-full aspect-square bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 flex items-center justify-center">
+                <video id="scan-video" playsinline webkit-playsinline muted autoplay disablepictureinpicture class="absolute bg-slate-950" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;height:100%;max-width:none;object-fit:cover;"></video>
+                <button id="scan-tap-start" type="button" onclick="scanTapToStart()" class="hidden absolute inset-0 z-10 bg-slate-950/70 text-white text-[15px] font-extrabold flex-col items-center justify-center gap-1">
+                    <span class="msr msr-28" aria-hidden="true">touch_app</span>
+                    <span>화면을 탭하면 카메라가 켜집니다</span>
+                    <span class="text-[13px] font-bold text-slate-300">(아이폰 저전력 모드 등에서 자동 재생이 막힌 경우)</span>
+                </button>
+                <div id="scan-flash" class="pointer-events-none absolute inset-0 z-30 bg-white" style="opacity:0;transition:opacity .18s ease-out"></div>
+                <div id="scan-focus-ring" class="pointer-events-none absolute z-20 w-16 h-16 -ml-8 -mt-8 rounded-full border-2 border-white" style="opacity:0;transition:opacity .3s ease-out;left:50%;top:50%"></div>
+                <button id="scan-zoom" type="button" onclick="scanZoomCycle(event)" class="hidden absolute z-20 top-2 right-2 h-11 px-3 rounded-full bg-slate-950/75 text-white text-[15px] font-extrabold items-center gap-1 press-effect" aria-label="카메라 확대"><span class="msr msr-20" aria-hidden="true">zoom_in</span><span id="scan-zoom-tx">2배</span></button>
+                <div id="scan-done" class="hidden pointer-events-none absolute inset-0 z-20 bg-slate-900/55 flex items-center justify-center pb-10"><span class="px-3 py-1.5 rounded-full bg-emerald-600 text-white text-[13px] font-extrabold inline-flex items-center gap-1"><span class="msr msr-18" aria-hidden="true">check_circle</span>인식 완료</span></div>
+                <div id="scan-guide" class="pointer-events-none absolute inset-0 flex items-center justify-center pb-5">
+                    <div class="w-[82%] h-[46%] rounded-xl border-2 border-emerald-400 relative overflow-hidden" style="box-shadow: 0 0 0 9999px rgba(2,6,23,0.45);">
+                        <div class="absolute left-3 right-3 top-1/2 -translate-y-1/2 h-0.5 bg-rose-500" style="box-shadow: 0 0 8px #f43f5e;"></div>
+                    </div>
+                </div>
+                <div class="absolute z-20 bottom-2 left-2 right-2 bg-slate-950/80 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
+                    <span id="scan-status" class="text-[13px] font-extrabold text-emerald-300 truncate">카메라 연결 중...</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="scanRescan(true)" class="h-11 px-3 rounded-lg bg-white/15 text-white text-[13px] font-extrabold press-effect inline-flex items-center gap-1"><span class="msr msr-18" aria-hidden="true">refresh</span>새로고침</button>
+                        <button type="button" onclick="$('scan-file').click()" class="h-11 px-3 rounded-lg bg-white/15 text-white text-[13px] font-extrabold press-effect">앨범</button>
+                    </div>
+                </div>
             </div>
-            <p id="scan-status" class="text-xs font-extrabold text-slate-700 min-h-[1rem]">📡 카메라 켜는 중…</p>
-            <button id="scan-shot" type="button" onclick="scanShot()" class="w-full h-12 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 press-effect disabled:opacity-60"><span class="msr msr-24" aria-hidden="true">photo_camera</span><span id="scan-shot-label">바코드 촬영</span></button>
             <form onsubmit="event.preventDefault(); scanManual()" class="flex gap-2">
                 <input id="scan-manual" type="text" inputmode="numeric" maxlength="32" placeholder="바코드 번호 직접 입력" class="adm-input flex-1 font-mono">
                 <button type="submit" class="h-11 px-4 rounded-xl border border-slate-400 text-slate-800 text-sm font-extrabold press-effect shrink-0">확인</button>
             </form>
-            <label class="h-10 rounded-xl border border-dashed border-slate-400 text-slate-700 text-xs font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer press-effect">
-                <span class="msr msr-18" aria-hidden="true">add_a_photo</span>카메라가 안 켜지면: 사진으로 찍어 인식
-                <input id="scan-file" type="file" accept="image/*" capture="environment" class="hidden" onchange="scanFromFile(this)">
-            </label>
         </div>
     </div>
 
@@ -3295,13 +3309,13 @@ function catDelete(path) {
     });
 }
 
-// ---------- 바코드 스캔 ([바코드 촬영] 버튼으로 인식 · 매장 앱과 같은 방식) ----------
-const SCAN = { stream: null, resolve: null, busy: false, zx: null };
+// ---------- 바코드 스캔 (매장 앱과 같은 카메라: 정사각형 · 비추면 자동 인식 · 확대 · 누르면 초점) ----------
+const SCAN = { stream: null, resolve: null, zx: null, gen: 0, timer: null, raf: 0, busy: false, lastFmt: '', lastWeak: false, focusPt: null, refocusBack: null, coverInit: false, done: false };
 const ZXING_URLS = ['https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js', 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'];
-function loadScriptOnce(src) {
+function loadScriptOnce(src, ms = 10000) {
     return new Promise((resolve, reject) => {
         const s = document.createElement('script');
-        const t = setTimeout(() => { s.remove(); reject(new Error('timeout')); }, 10000);
+        const t = setTimeout(() => { s.remove(); reject(new Error('timeout')); }, ms);
         s.src = src; s.async = true;
         s.onload = () => { clearTimeout(t); resolve(); };
         s.onerror = () => { clearTimeout(t); s.remove(); reject(new Error('load')); };
@@ -3317,93 +3331,465 @@ async function ensureZXing() {
     })();
     return SCAN.zx;
 }
+// 매장 앱과 같은 WebAssembly 인식 엔진 (자바스크립트판보다 빠르고 더 잘 읽음 · 아이폰에서 1순위)
+const ZXW_BASE = APP_CHANNEL === 'staging' ? '../vendor/zxing/' : './vendor/zxing/';
+const ZXW_FORMATS = ['EAN-13', 'EAN-8', 'UPC-A', 'UPC-E', 'Code128', 'Code39', 'ITF'];
+let zxwReady = false, zxwLoading = null;
+async function zxwFetchWasm(url) {
+    try {
+        const c = await caches.open('barcode-wasm-v1');
+        const hit = await c.match(url);
+        if (hit) return await hit.arrayBuffer();
+        const res = await fetch(url, { cache: 'force-cache' });
+        if (res.ok) { c.put(url, res.clone()).catch(() => {}); return await res.arrayBuffer(); }
+    } catch (_) {}
+    const r2 = await fetch(url);
+    if (!r2.ok) throw new Error('wasm ' + r2.status);
+    return await r2.arrayBuffer();
+}
+function ensureZXWasm() {
+    if (zxwReady) return Promise.resolve(window.ZXingWASM);
+    if (!zxwLoading) zxwLoading = (async () => {
+        await loadScriptOnce(new URL(ZXW_BASE + 'reader.js', document.baseURI).href, 12000);
+        if (!window.ZXingWASM || !window.ZXingWASM.readBarcodes) throw new Error('ZXingWASM 없음');
+        const buf = await zxwFetchWasm(new URL(ZXW_BASE + 'zxing_reader.wasm', document.baseURI).href);
+        window.ZXingWASM.setZXingModuleOverrides({ wasmBinary: buf });
+        await window.ZXingWASM.getZXingModule();
+        zxwReady = true;
+        return window.ZXingWASM;
+    })().catch(e => { zxwLoading = null; throw e; });
+    return zxwLoading;
+}
+// 잘못 읽은 번호 거르기 (매장 앱과 같은 검사)
+const bcFmtKey = f => String(f || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+function gtinCheckOk(d) {
+    if (!/^\d{8,18}$/.test(d)) return false;
+    let sum = 0; const n = d.length;
+    for (let i = 0; i < n - 1; i++) { const x = +d[n - 2 - i]; sum += (i % 2 === 0) ? x * 3 : x; }
+    return (10 - sum % 10) % 10 === +d[n - 1];
+}
+function upcEOk(d) {
+    if (!/^[01]\d{7}$/.test(d)) return false;
+    const m = d.slice(1, 7), l = m[5];
+    let mfr;
+    if (l <= '2') mfr = m[0] + m[1] + l + '0000' + m[2] + m[3] + m[4];
+    else if (l === '3') mfr = m[0] + m[1] + m[2] + '00000' + m[3] + m[4];
+    else if (l === '4') mfr = m[0] + m[1] + m[2] + m[3] + '00000' + m[4];
+    else mfr = m[0] + m[1] + m[2] + m[3] + m[4] + '0000' + l;
+    return gtinCheckOk(d[0] + mfr + d[7]);
+}
+function bcHardReject(code, fmt) {
+    const c = String(code || ''), f = bcFmtKey(fmt);
+    if (!c) return '빈 번호';
+    if (/^(qr|qrcode|microqr|rmqrcode|datamatrix|aztec|pdf417|maxicode)$/.test(f)) return '2차원 코드';
+    if (f === 'ean13') return (/^\d{13}$/.test(c) && gtinCheckOk(c)) ? '' : '검사 숫자 틀림';
+    if (f === 'upca') return (/^\d{12,13}$/.test(c) && gtinCheckOk(c)) ? '' : '검사 숫자 틀림';
+    if (f === 'ean8') return (/^\d{8}$/.test(c) && gtinCheckOk(c)) ? '' : '검사 숫자 틀림';
+    if (f === 'upce') return upcEOk(c) ? '' : '검사 숫자 틀림';
+    if (f === 'itf') {
+        if (/^\d{14}$/.test(c) && gtinCheckOk(c)) return '';
+        if (/^\d+$/.test(c) && c.length >= 16 && c.length % 2 === 0 && gtinCheckOk(c.slice(0, 13))) return '';
+        return '박스 바코드 모양 아님';
+    }
+    if (f === 'code39') return c.replace(/[^0-9A-Za-z]/g, '').length >= 6 ? '' : '너무 짧음';
+    if (f === 'code128') return c.replace(/[^0-9A-Za-z]/g, '').length >= 4 ? '' : '너무 짧음';
+    if (!f && /^\d+$/.test(c) && [8, 12, 13, 14].includes(c.length) && !gtinCheckOk(c) && !(c.length === 8 && upcEOk(c))) return '검사 숫자 틀림';
+    return '';
+}
+function bcRepeatsNeeded(code, fmt) {
+    const f = bcFmtKey(fmt);
+    if (SCAN.lastWeak) return 2;
+    if (f === 'code39') return 3;
+    if (f === 'itf' || f === 'upce') return 2;
+    if (f === 'code128' && String(code).length < 8) return 2;
+    return 1;
+}
+function bcNative() {
+    try { return ('BarcodeDetector' in window) ? new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf'] }) : null; } catch (_) { return null; }
+}
+async function bcReadNative(det, canvas) {
+    if (!det) return '';
+    try {
+        for (const c of (await det.detect(canvas)) || []) {
+            const v = c && c.rawValue ? String(c.rawValue).trim() : '';
+            if (v && !bcHardReject(v, c.format)) { SCAN.lastFmt = bcFmtKey(c.format); return v; }
+        }
+    } catch (_) {}
+    return '';
+}
+async function bcWasmOne(canvas, scale, lines) {
+    let c = canvas;
+    if (scale !== 1) {
+        c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(canvas.width * scale)); c.height = Math.max(1, Math.round(canvas.height * scale));
+        const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(canvas, 0, 0, c.width, c.height);
+    }
+    try {
+        const img = c.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, c.width, c.height);
+        const o = { tryHarder: true, tryRotate: true, formats: ['EAN-13', 'EAN-8', 'UPC-A', 'UPC-E'], maxNumberOfSymbols: 1 };
+        if (lines === 1) { o.minLineCount = 1; o.downscaleFactor = 2; }
+        for (const r of (await window.ZXingWASM.readBarcodes(img, o)) || []) {
+            const v = r && r.text ? String(r.text).trim() : '';
+            if (v && !bcHardReject(v, r.format || '')) return { v, fmt: r.format || '' };
+        }
+    } catch (_) {}
+    return null;
+}
+async function bcReadWasm(canvas, opts = {}) {
+    if (!zxwReady || !canvas || !canvas.width || !canvas.height) return '';
+    if (opts.lines === 1) {
+        // 작은·키 작은 바코드: 한 줄 읽기를 세 가지 크기로 → 두 번 이상 같은 번호일 때만
+        const seen = {}; let fails = 0;
+        for (const k of [1, 0.8, 1.25]) {
+            if (k > 1 && canvas.width * k > 2000) continue;
+            const r = await bcWasmOne(canvas, k, 1);
+            if (!r) { if (++fails >= 2) return ''; continue; }
+            seen[r.v] = (seen[r.v] || 0) + 1;
+            if (seen[r.v] >= 2) { SCAN.lastFmt = bcFmtKey(r.fmt); SCAN.lastWeak = true; return r.v; }
+        }
+        return '';
+    }
+    try {
+        const img = canvas.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, canvas.width, canvas.height);
+        for (const r of (await window.ZXingWASM.readBarcodes(img, { tryHarder: true, tryRotate: opts.rotate !== false, formats: ZXW_FORMATS, maxNumberOfSymbols: 1 })) || []) {
+            const v = r && r.text ? String(r.text).trim() : '';
+            if (v && !bcHardReject(v, r.format || '')) { SCAN.lastFmt = bcFmtKey(r.format); return v; }
+        }
+    } catch (_) {}
+    return '';
+}
+let bcZxReader = null;
+async function bcReadZXing(canvas) {
+    const Z = window.ZXing;
+    if (!Z || !canvas || !canvas.width) return '';
+    if (!bcZxReader) {
+        const fm = Z.BarcodeFormat, hints = new Map();
+        hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [fm.EAN_13, fm.EAN_8, fm.UPC_A, fm.UPC_E, fm.CODE_128, fm.CODE_39, fm.ITF]);
+        hints.set(Z.DecodeHintType.TRY_HARDER, true);
+        bcZxReader = new Z.MultiFormatReader(); bcZxReader.setHints(hints);
+    }
+    try {
+        const r = bcZxReader.decodeWithState(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(canvas))));
+        const v = r && r.getText ? String(r.getText()).trim() : '';
+        const fmt = r && r.getBarcodeFormat ? String(Z.BarcodeFormat[r.getBarcodeFormat()] || '') : '';
+        if (v && !bcHardReject(v, fmt)) { SCAN.lastFmt = bcFmtKey(fmt); return v; }
+    } catch (_) {} finally { try { bcZxReader.reset(); } catch (_) {} }
+    return '';
+}
+function bcCut(src, sx, sy, sw, sh, max) {
+    const k = Math.min(1, max / Math.max(sw, sh)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(sw * k)); c.height = Math.max(1, Math.round(sh * k));
+    c.getContext('2d', { willReadFrequently: true }).drawImage(src, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    return c;
+}
+// 사진(앨범)에서 꼼꼼히 찾기
 async function decodeBarcodeFrom(src) {
     const W = src.width, H = src.height;
     if (!W || !H) return '';
-    try {
-        if ('BarcodeDetector' in window) {
-            const det = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf'] });
-            const r = await det.detect(src);
-            if (r && r[0] && r[0].rawValue) return r[0].rawValue.trim();
-        }
-    } catch (_) {}
-    const Z = await ensureZXing().catch(() => null);
-    if (!Z) return '';
-    const fm = Z.BarcodeFormat, hints = new Map();
-    hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [fm.EAN_13, fm.EAN_8, fm.UPC_A, fm.UPC_E, fm.CODE_128, fm.CODE_39, fm.ITF]);
-    hints.set(Z.DecodeHintType.TRY_HARDER, true);
-    const reader = new Z.MultiFormatReader(); reader.setHints(hints);
-    const cut = (sx, sy, sw, sh, max) => {
-        const k = Math.min(1, max / Math.max(sw, sh)), c = document.createElement('canvas');
-        c.width = Math.max(1, Math.round(sw * k)); c.height = Math.max(1, Math.round(sh * k));
-        c.getContext('2d', { willReadFrequently: true }).drawImage(src, sx, sy, sw, sh, 0, 0, c.width, c.height);
-        return c;
-    };
+    SCAN.lastWeak = false;
+    let code = await bcReadNative(bcNative(), src);
+    if (code) return code;
+    await Promise.race([ensureZXWasm().catch(() => {}), new Promise(r => setTimeout(r, 8000))]);
+    if (!zxwReady) await ensureZXing().catch(() => null);
     const cw = Math.floor(W * 0.82), ch = Math.floor(H * 0.46), cx = Math.floor((W - cw) / 2), cy = Math.floor((H - ch) / 2);
-    for (const t of [[cx, cy, cw, ch, 1600], [0, 0, W, H, 1600], [cx, cy, cw, ch, 1000], [0, 0, W, H, 2400]]) {
-        try {
-            const bmp = new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cut(...t))));
-            const r = reader.decodeWithState(bmp);
-            if (r && r.getText) return String(r.getText()).trim();
-        } catch (_) {} finally { try { reader.reset(); } catch (_) {} }
+    for (const t of [[0, 0, W, H, 1600], [cx, cy, cw, ch, 1600], [0, 0, W, H, 2400], [cx, cy, cw, ch, 1000]]) {
+        const c = bcCut(src, ...t);
+        code = zxwReady ? (await bcReadWasm(c, { rotate: true }) || await bcReadWasm(c, { lines: 1 })) : '';
+        if (!code && window.ZXing) code = await bcReadZXing(c);
+        if (code) return code;
         await new Promise(r => setTimeout(r, 0));
     }
     return '';
 }
 function scanStatus(t) { const el = $('scan-status'); if (el) el.textContent = t; }
+const SCAN_READY = '📡 스캔 대기 · 비추면 자동 인식';
+function scanTrack() { try { return SCAN.stream && SCAN.stream.getVideoTracks()[0]; } catch (_) { return null; } }
+function scanOpen() { return !$('scan').classList.contains('hidden'); }
+// 초록 상자(+위아래 여유)가 원본 영상의 어디인지 (영상은 칸에 꽉 차게 가운데 잘라서 보임)
+function scanGuideCrop(W, H) {
+    const fb = { sx: Math.floor(W * 0.09), sy: Math.floor(H * 0.27), sw: Math.max(1, Math.floor(W * 0.82)), sh: Math.max(1, Math.floor(H * 0.46)) };
+    try {
+        const box = $('scan-video').getBoundingClientRect(), r = document.querySelector('#scan-guide > div').getBoundingClientRect();
+        if (!W || !H || !box.width || !box.height || !r.width || !r.height) return fb;
+        const k = Math.max(box.width / W, box.height / H);
+        const offX = (W * k - box.width) / 2, offY = (H * k - box.height) / 2;
+        const padY = r.height * 0.35, padX = r.width * 0.04;
+        const x0 = Math.max(0, (r.left - box.left - padX + offX) / k), x1 = Math.min(W, (r.right - box.left + padX + offX) / k);
+        const y0 = Math.max(0, (r.top - box.top - padY + offY) / k), y1 = Math.min(H, (r.bottom - box.top + padY + offY) / k);
+        if (x1 - x0 < 48 || y1 - y0 < 24) return fb;
+        return { sx: Math.floor(x0), sy: Math.floor(y0), sw: Math.floor(x1 - x0), sh: Math.floor(y1 - y0) };
+    } catch (_) { return fb; }
+}
+function scanSharpness(video, small, sctx) {
+    const gc = scanGuideCrop(video.videoWidth, video.videoHeight);
+    sctx.drawImage(video, gc.sx, gc.sy, gc.sw, gc.sh, 0, 0, small.width, small.height);
+    const d = sctx.getImageData(0, 0, small.width, small.height).data, w = small.width, h = small.height;
+    let sum = 0, n = 0;
+    for (let y = 0; y < h; y += 2) {
+        let prev = -1;
+        for (let x = 0; x < w; x++) {
+            const i = (y * w + x) * 4, g = (d[i] * 3 + d[i + 1] * 6 + d[i + 2]) / 10;
+            if (prev >= 0) { const df = g - prev; sum += df * df; n++; }
+            prev = g;
+        }
+    }
+    return n ? sum / n : 0;
+}
+// 초점 다시 맞추기 (지원하는 폰만 · 아이폰 사파리는 자동 초점)
+function scanRefocus(at) {
+    try {
+        const track = scanTrack();
+        if (!track || !track.applyConstraints || !track.getCapabilities) return;
+        const caps = track.getCapabilities() || {}, modes = Array.isArray(caps.focusMode) ? caps.focusMode : [];
+        if (at && typeof at.x === 'number') SCAN.focusPt = { x: at.x, y: at.y, at: Date.now() };
+        const pt = (at && typeof at.x === 'number') ? at : (SCAN.focusPt && Date.now() - SCAN.focusPt.at < 6000 ? { x: SCAN.focusPt.x, y: SCAN.focusPt.y } : { x: 0.5, y: 0.5 });
+        const adv = {};
+        if (modes.includes('single-shot')) adv.focusMode = 'single-shot';
+        else if (modes.includes('continuous')) adv.focusMode = 'continuous';
+        if ('pointsOfInterest' in caps) adv.pointsOfInterest = [pt];
+        if (Object.keys(adv).length) track.applyConstraints({ advanced: [adv] }).catch(() => {});
+        if (adv.focusMode === 'single-shot' && modes.includes('continuous')) {
+            clearTimeout(SCAN.refocusBack);
+            SCAN.refocusBack = setTimeout(() => { if (scanTrack() === track && track.readyState === 'live') track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {}); }, 1200);
+        }
+    } catch (_) {}
+}
+// 카메라 확대 1배·2배·3배 (매장 앱과 같은 설정을 씀)
+const scanZoom = { caps: null, want: 2 };
+try { const z = Number(localStorage.getItem('bcZoom')); if (z === 1 || z === 2 || z === 3) scanZoom.want = z; } catch (_) {}
+const scanZoomSteps = () => scanZoom.caps ? [1, 2, 3].filter(z => z <= scanZoom.caps.max + 0.01) : [];
+function scanZoomApply(track) {
+    const btn = $('scan-zoom'), steps = scanZoomSteps();
+    btn.classList.toggle('hidden', steps.length < 2); btn.classList.toggle('inline-flex', steps.length >= 2);
+    if (!track || !track.applyConstraints || !steps.length) return;
+    let z = scanZoom.want;
+    if (!steps.includes(z)) z = steps[steps.length - 1];
+    track.applyConstraints({ advanced: [{ zoom: Math.max(scanZoom.caps.min, Math.min(scanZoom.caps.max, z)) }] }).catch(() => {});
+    $('scan-zoom-tx').textContent = z + '배';
+    btn.setAttribute('aria-label', '카메라 확대 ' + z + '배 (누르면 바뀜)');
+}
+function scanZoomCycle(ev) {
+    if (ev) ev.stopPropagation();
+    const steps = scanZoomSteps();
+    if (steps.length < 2) return;
+    const cur = steps.includes(scanZoom.want) ? scanZoom.want : steps[steps.length - 1];
+    scanZoom.want = steps[(steps.indexOf(cur) + 1) % steps.length];
+    try { localStorage.setItem('bcZoom', String(scanZoom.want)); } catch (_) {}
+    scanZoomApply(scanTrack());
+    setTimeout(scanRefocus, 250);
+}
+function scanCamTuning(track) {
+    if (!track || !track.applyConstraints) return;
+    let caps = {};
+    try { caps = track.getCapabilities ? (track.getCapabilities() || {}) : {}; } catch (_) {}
+    const adv = [];
+    if (Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous')) adv.push({ focusMode: 'continuous' });
+    if ('pointsOfInterest' in caps) adv.push({ pointsOfInterest: [{ x: 0.5, y: 0.5 }] });
+    if (adv.length) track.applyConstraints({ advanced: adv }).catch(() => {});
+    scanZoom.caps = (caps.zoom && Number(caps.zoom.max) >= 1.5) ? { min: Number(caps.zoom.min) || 1, max: Number(caps.zoom.max) } : null;
+    scanZoomApply(track);
+}
+// 카메라 화면을 누르면 그 자리에 초점
+function scanTapFocus(ev) {
+    if (!ev || (ev.target && ev.target.closest && ev.target.closest('button'))) return;
+    const box = $('scan-cam'), v = $('scan-video');
+    const r = box.getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top;
+    const ring = $('scan-focus-ring');
+    ring.style.left = px + 'px'; ring.style.top = py + 'px'; ring.style.transition = 'none'; ring.style.opacity = '1';
+    requestAnimationFrame(() => requestAnimationFrame(() => { ring.style.transition = 'opacity .6s ease-out .3s'; ring.style.opacity = '0'; }));
+    let x = 0.5, y = 0.5;
+    const W = v.videoWidth, H = v.videoHeight;
+    if (W && H && r.width && r.height) {
+        const k = Math.max(r.width / W, r.height / H), offX = (W * k - r.width) / 2, offY = (H * k - r.height) / 2;
+        x = Math.min(1, Math.max(0, (px + offX) / (W * k))); y = Math.min(1, Math.max(0, (py + offY) / (H * k)));
+    }
+    scanRefocus({ x, y });
+}
+// 아이폰 사파리 object-fit 대응: 영상을 정사각형 칸에 꽉 채움
+function scanFitCover() {
+    const box = $('scan-cam'), v = $('scan-video');
+    const vw = v.videoWidth, vh = v.videoHeight, bw = box.offsetWidth, bh = box.offsetHeight;
+    if (!vw || !vh || !bw || !bh) return;
+    const s = Math.max(bw / vw, bh / vh);
+    v.style.width = Math.ceil(vw * s) + 'px'; v.style.height = Math.ceil(vh * s) + 'px';
+}
+function scanShowTapStart(show) { const el = $('scan-tap-start'); el.classList.toggle('hidden', !show); el.classList.toggle('flex', show); }
+function scanTapToStart() {
+    const v = $('scan-video');
+    if (!SCAN.stream || !SCAN.stream.active) { scanShowTapStart(false); scanStartCamera(); return; }
+    v.play().then(() => { scanShowTapStart(false); scanStatus('📡 카메라 연결 중...'); if (!SCAN.timer) scanStartLoop(); })
+        .catch(() => scanStatus('⚠️ 카메라 재생 실패 — [새로고침]을 눌러 주세요'));
+}
+function scanStopCamera() {
+    if (SCAN.timer) { clearInterval(SCAN.timer); SCAN.timer = null; }
+    if (SCAN.raf) { cancelAnimationFrame(SCAN.raf); SCAN.raf = 0; }
+    if (SCAN.stream) { try { SCAN.stream.getTracks().forEach(t => t.stop()); } catch (_) {} SCAN.stream = null; }
+    const v = $('scan-video'); if (v) { try { v.pause(); } catch (_) {} v.srcObject = null; }
+    scanShowTapStart(false);
+}
+async function scanStartCamera() {
+    scanStopCamera();
+    const gen = ++SCAN.gen;
+    if (!window.isSecureContext) { scanStatus('⚠️ 카메라는 https 주소에서만 켜집니다 — [앨범]'); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { scanStatus('⚠️ 카메라 미지원 브라우저 — [앨범] 또는 번호 입력'); return; }
+    scanStatus('📡 카메라 연결 중...');
+    try {
+        const st = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } } });
+        if (gen !== SCAN.gen || !scanOpen()) { st.getTracks().forEach(t => t.stop()); return; }
+        SCAN.stream = st;
+        scanCamTuning(st.getVideoTracks()[0]);
+        const v = $('scan-video');
+        v.muted = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+        v.srcObject = st;
+        if (!SCAN.coverInit) {
+            SCAN.coverInit = true;
+            ['loadedmetadata', 'resize', 'playing', 'canplay'].forEach(e => v.addEventListener(e, scanFitCover));
+            window.addEventListener('resize', scanFitCover);
+        }
+        scanFitCover(); [150, 500, 1200].forEach(ms => setTimeout(scanFitCover, ms));
+        scanWatch();
+        scanStartLoop();
+        const res = await Promise.race([v.play().then(() => 'ok').catch(e => (e && e.name) || 'error'), new Promise(r => setTimeout(() => r('pending'), 1500))]);
+        if (res === 'NotAllowedError') { scanShowTapStart(true); scanStatus('👆 화면을 탭하면 카메라가 켜집니다'); }
+    } catch (err) {
+        const n = err && err.name || '';
+        scanStatus(n === 'NotAllowedError' || n === 'SecurityError' ? '⚠️ 카메라 권한 거부됨 — 브라우저 설정에서 허용'
+            : n === 'NotFoundError' || n === 'OverconstrainedError' ? '⚠️ 사용할 카메라가 없음 — [앨범] 또는 번호 입력'
+            : n === 'NotReadableError' || n === 'AbortError' ? '⚠️ 다른 앱이 카메라 사용 중 — 닫고 [새로고침]'
+            : '⚠️ 카메라를 켜지 못함 — [새로고침] 또는 [앨범]');
+    }
+}
+// 카메라 상태 감시: 연결 완료 표시 · 멈추면 다시 재생 · 화면이 안 나오면 탭 안내
+function scanWatch() {
+    const v = $('scan-video'), started = Date.now();
+    let lastTry = 0, stall = false;
+    const tick = () => {
+        if (!scanOpen() || !SCAN.stream) return;
+        const ready = v.readyState >= 2 && v.videoWidth > 0;
+        if (ready && !v.paused && $('scan-status').textContent.includes('연결 중')) scanStatus(SCAN_READY);
+        if (v.paused && Date.now() - lastTry > 1500) {
+            lastTry = Date.now();
+            v.play().then(() => scanShowTapStart(false)).catch(e => { if (e && e.name === 'NotAllowedError') { scanShowTapStart(true); scanStatus('👆 화면을 탭하면 카메라가 켜집니다'); } });
+        }
+        if (!ready && !stall && Date.now() - started > 5000) { stall = true; scanShowTapStart(true); scanStatus('⚠️ 카메라 화면이 안 나옴 — 화면 탭 또는 [새로고침]'); }
+        SCAN.raf = requestAnimationFrame(tick);
+    };
+    SCAN.raf = requestAnimationFrame(tick);
+}
+// 비추면 자동 인식 (매장 앱과 같은 순서: 내장 인식기 → WASM → 자바스크립트판 → 가장 또렷한 장면 다시 읽기)
+function scanStartLoop() {
+    if (SCAN.timer) clearInterval(SCAN.timer);
+    ensureZXWasm().catch(() => {});
+    ensureZXing().catch(() => {});
+    const v = $('scan-video'), native = bcNative();
+    const frame = document.createElement('canvas'), fctx = frame.getContext('2d', { willReadFrequently: true });
+    const crop = document.createElement('canvas'), cctx = crop.getContext('2d', { willReadFrequently: true });
+    const full = document.createElement('canvas'), fullCtx = full.getContext('2d', { willReadFrequently: true });
+    const sharp = document.createElement('canvas'); sharp.width = 320; sharp.height = 90;
+    const sctx = sharp.getContext('2d', { willReadFrequently: true });
+    const best = document.createElement('canvas');
+    const started = Date.now();
+    let busy = false, cycle = 0, bestSharp = -1, lastDeep = Date.now(), lastFocus = Date.now(), weak = { code: '', n: 0, at: 0 };
+    const timer = setInterval(async () => {
+        if (busy || SCAN.done || !v.videoWidth || v.paused || v.readyState < 2 || Date.now() - started < 300) return;
+        busy = true; cycle++;
+        SCAN.lastFmt = ''; SCAN.lastWeak = false;
+        try {
+            if (frame.width !== v.videoWidth || frame.height !== v.videoHeight) { frame.width = v.videoWidth; frame.height = v.videoHeight; }
+            fctx.drawImage(v, 0, 0, frame.width, frame.height);
+            const gc = scanGuideCrop(frame.width, frame.height), k = Math.min(1, 1280 / gc.sw);
+            const cw = Math.round(gc.sw * k), ch = Math.round(gc.sh * k);
+            if (crop.width !== cw || crop.height !== ch) { crop.width = cw; crop.height = ch; }
+            cctx.drawImage(frame, gc.sx, gc.sy, gc.sw, gc.sh, 0, 0, cw, ch);
+            let code = await bcReadNative(native, frame);
+            if (!code && zxwReady) {
+                code = await bcReadWasm(crop, { rotate: true });
+                if (!code && cycle % 2 === 0) {
+                    const s = Math.min(1, 1024 / frame.width), w = Math.round(frame.width * s), h = Math.round(frame.height * s);
+                    if (full.width !== w || full.height !== h) { full.width = w; full.height = h; }
+                    fullCtx.drawImage(frame, 0, 0, w, h);
+                    code = await bcReadWasm(full, { rotate: true });
+                } else if (!code) code = await bcReadWasm(crop, { lines: 1 });
+            }
+            if (!code && !zxwReady && window.ZXing) code = await bcReadZXing(crop);
+            if (!code) {
+                const now = Date.now();
+                try {
+                    const sh = scanSharpness(v, sharp, sctx);
+                    if (sh > bestSharp) { bestSharp = sh; if (best.width !== frame.width || best.height !== frame.height) { best.width = frame.width; best.height = frame.height; } best.getContext('2d').drawImage(frame, 0, 0); }
+                } catch (_) {}
+                if (now - lastDeep > 1200 && bestSharp >= 0) {
+                    // 1.2초 동안 가장 또렷했던 장면을 더 크게 꼼꼼히
+                    lastDeep = now; bestSharp = -1;
+                    const W = best.width, H = best.height, g2 = scanGuideCrop(W, H);
+                    for (const t of [[g2.sx, g2.sy, g2.sw, g2.sh, 1800], [0, 0, W, H, 1600]]) {
+                        const c = bcCut(best, ...t);
+                        if (zxwReady) code = await bcReadWasm(c, { rotate: true }) || await bcReadWasm(c, { lines: 1 });
+                        if (!code && window.ZXing) code = await bcReadZXing(c);
+                        if (code) break;
+                    }
+                }
+                if (!code && now - lastFocus > 2500) { lastFocus = now; scanRefocus(); }
+            }
+            if (code) {
+                const need = bcRepeatsNeeded(code, SCAN.lastFmt);
+                if (need > 1) {
+                    const t = Date.now();
+                    weak = (weak.code === code && t - weak.at < 3000) ? { code, n: weak.n + 1, at: t } : { code, n: 1, at: t };
+                    if (weak.n < need) code = '';
+                }
+            }
+            if (code && SCAN.timer === timer && scanOpen()) scanFound(code);
+        } catch (_) {} finally { busy = false; }
+    }, 130);
+    SCAN.timer = timer;
+}
+let scanAudio = null;
+function scanBeep() {
+    try {
+        scanAudio = scanAudio || new (window.AudioContext || window.webkitAudioContext)();
+        const o = scanAudio.createOscillator(), g = scanAudio.createGain();
+        o.type = 'square'; o.frequency.value = 1760; g.gain.value = 0.06;
+        o.connect(g); g.connect(scanAudio.destination); o.start(); o.stop(scanAudio.currentTime + 0.09);
+    } catch (_) {}
+}
+function scanFound(code) {
+    SCAN.done = true;
+    if (SCAN.timer) { clearInterval(SCAN.timer); SCAN.timer = null; }
+    try { navigator.vibrate && navigator.vibrate(70); } catch (_) {}
+    scanBeep();
+    const f = $('scan-flash'); f.style.transition = 'none'; f.style.opacity = '0.85';
+    requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transition = 'opacity .25s ease-out'; f.style.opacity = '0'; }));
+    $('scan-done').classList.remove('hidden');
+    scanStatus(`✅ 바코드 스캔 완료: ${code}`);
+    setTimeout(() => { if (SCAN.resolve) closeScanner(code); }, 350);
+}
 // 스캔 창을 열고, 인식한 바코드(닫으면 '')를 돌려줌
 function openScanner(title = '바코드 스캔') {
     if (SCAN.resolve) closeScanner('');
     $('scan-title').textContent = title;
     $('scan-manual').value = '';
+    $('scan-done').classList.add('hidden');
+    SCAN.done = false;
     $('scan').classList.remove('hidden');
-    SCAN.busy = false; scanShotBusy(false);
-    ensureZXing().catch(() => {});
-    scanStatus('📡 카메라 켜는 중…');
-    (async () => {
-        try {
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('nocam');
-            const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
-            if ($('scan').classList.contains('hidden')) { st.getTracks().forEach(t => t.stop()); return; }
-            SCAN.stream = st;
-            const v = $('scan-video'); v.srcObject = st;
-            try { await v.play(); } catch (_) {}
-            scanStatus('📸 촬영 대기 — 바코드를 맞추고 [바코드 촬영]');
-        } catch (_) {
-            scanStatus('⚠️ 카메라를 켤 수 없습니다 — 아래 [사진으로 찍어 인식] 또는 번호 입력');
-        }
-    })();
+    scanStartCamera();
     return new Promise(resolve => { SCAN.resolve = resolve; });
 }
 function closeScanner(code) {
-    if (SCAN.stream) { SCAN.stream.getTracks().forEach(t => t.stop()); SCAN.stream = null; }
-    const v = $('scan-video'); if (v) v.srcObject = null;
+    SCAN.gen++;
+    scanStopCamera();
     $('scan').classList.add('hidden');
     const r = SCAN.resolve; SCAN.resolve = null;
     if (r) r(String(code || '').replace(/[^0-9A-Za-z]/g, ''));
 }
-function scanShotBusy(b) {
-    $('scan-shot').disabled = Boolean(b);
-    $('scan-shot-label').textContent = b ? '찾는 중…' : '바코드 촬영';
-}
-async function scanShot() {
-    if (SCAN.busy) return;
+// [새로고침]: 카메라가 멈췄으면 새로 켜고, 아니면 인식을 처음부터
+function scanRescan() {
     const v = $('scan-video');
-    if (!SCAN.stream || !v || !(v.videoWidth > 0)) { $('scan-file').click(); return; }
-    SCAN.busy = true; scanShotBusy(true);
-    const f = $('scan-flash'); f.style.transition = 'none'; f.style.opacity = '0.85';
-    requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transition = 'opacity .25s ease-out'; f.style.opacity = '0'; }));
-    scanStatus('🔍 찍은 화면에서 바코드 찾는 중…');
-    let code = '';
-    try {
-        const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
-        c.getContext('2d', { willReadFrequently: true }).drawImage(v, 0, 0, c.width, c.height);
-        code = await decodeBarcodeFrom(c);
-    } catch (_) {}
-    SCAN.busy = false; scanShotBusy(false);
-    if (!SCAN.resolve) return;
-    if (code) { try { navigator.vibrate && navigator.vibrate(70); } catch (_) {} closeScanner(code); }
-    else scanStatus('⚠️ 바코드를 못 찾음 — 15~20cm 떨어져 다시 [바코드 촬영]');
+    SCAN.done = false; $('scan-done').classList.add('hidden');
+    const t = scanTrack();
+    const healthy = SCAN.stream && SCAN.stream.active && t && t.readyState !== 'ended' && !v.paused && v.readyState >= 2 && v.videoWidth > 0;
+    if (healthy) { scanStatus(SCAN_READY); scanStartLoop(); scanRefocus(); }
+    else scanStartCamera();
 }
 function scanManual() {
     const c = $('scan-manual').value.replace(/[^0-9A-Za-z]/g, '');
@@ -3424,8 +3810,8 @@ async function scanFromFile(inp) {
         URL.revokeObjectURL(url);
         code = await decodeBarcodeFrom(c);
     } catch (_) {}
-    if (code && SCAN.resolve) closeScanner(code);
-    else scanStatus('⚠️ 사진에서 바코드를 못 찾았습니다 — 다시 찍거나 번호를 입력해 주세요');
+    if (code && SCAN.resolve) scanFound(code);
+    else scanStatus('⚠️ 사진에서 바코드를 못 찾음 — 다시 고르거나 번호 입력');
 }
 
 // ---------- 상품 정보 박스(묶음) 바코드 ↔ 낱개 바코드 (productPacks/{박스 바코드}) ----------
