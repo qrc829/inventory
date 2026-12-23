@@ -7,7 +7,7 @@
     <title>스마트 조사 관리자</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.24-3';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.24-4';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -834,7 +834,7 @@ const A = {
 };
 
 const ACTION_LABEL = {
-    store_approve: '매장 승인', store_suspend: '매장 정지', store_unsuspend: '매장 정지 해제', store_rename: '매장명 변경', expiry_edit: '유통기한 수량 고침', task_edit: '근무 할 일 고침', store_code: '매장코드 변경',
+    store_approve: '매장 승인', store_suspend: '매장 정지', store_unsuspend: '매장 정지 해제', store_rename: '매장명 변경', expiry_edit: '유통기한 수량 고침', task_edit: 'To do list 고침', store_code: '매장코드 변경',
     owner_transfer: '점주 변경', member_role: '역할 변경', member_suspend: '계정 정지', member_unsuspend: '계정 정지 해제',
     member_remove: '매장에서 내보내기', audit_force_close: '실사 강제 종료', memo: '관리자 메모', password_reset: '비밀번호 재설정 메일',
     price_edit: '상품 정보 가격 수정',
@@ -1460,7 +1460,7 @@ function renderStoreList() {
 }
 
 // ---------- 매장 상세 ----------
-const STORE_TABS = [['overview', '개요'], ['staff', '직원'], ['stock', '상품'], ['audit', '진행 중 실사'], ['history', '완료 내역'], ['expiry', '유통기한'], ['tasks', '근무 할 일'], ['notices', '공지사항']];
+const STORE_TABS = [['overview', '개요'], ['staff', '직원'], ['stock', '상품'], ['audit', '진행 중 실사'], ['history', '완료 내역'], ['expiry', '유통기한'], ['tasks', 'To do list'], ['notices', '공지사항']];
 function renderStore(storeId, sub) {
     const s = A.storeMap.get(storeId);
     if (!s) {
@@ -2562,7 +2562,7 @@ function renderStoreTaskList(storeId) {
     const c = storeCache(storeId), cfg = c.taskCfg, docs = c.taskDays || [];
     const shifts = (cfg && Array.isArray(cfg.shifts)) ? cfg.shifts : [];
     const nTasks = shifts.reduce((a, sh) => a + (sh.tasks || []).length, 0);
-    if (!nTasks && !docs.length && !isSuper()) { el.innerHTML = emptyBox('이 매장은 아직 근무 할 일을 정하지 않았습니다.', '매장 앱 홈의 [근무 할 일]에서 점주·점장이 파트별 할 일을 정하면 여기에 기록이 보여요.', 'checklist'); return; }
+    if (!nTasks && !docs.length && !isSuper()) { el.innerHTML = emptyBox('이 매장은 아직 To do list를 정하지 않았습니다.', '매장 앱 홈의 [To do list]에서 점주·점장이 파트별 할 일을 정하면 여기에 기록이 보여요.', 'checklist'); return; }
     const today = expYmdA(new Date());
     const byDay = new Map(docs.map(d => [d.date || d.id, d]));
     // 기록이 처음 생긴 날부터 오늘까지 (그 사이 아무도 체크 안 한 날도 보여 줌)
