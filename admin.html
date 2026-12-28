@@ -7,7 +7,7 @@
     <title>스마트 조사 관리자</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.28-4';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.28-5';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -5259,10 +5259,12 @@ function masterOfferCreate(code) {
 
 
 // ---------- 관리자 전용 가격 정보 (productPrices/{바코드}) — 매장 앱에는 보이지 않음 ----------
-// (r164) 온라인 최저가 옆 네이버 쇼핑 검색 링크 — 상품명으로 찾음(브랜드 ')'는 띄어쓰기로), 이름이 없으면 바코드로
+// (r164) 온라인 최저가 옆 네이버 검색 링크 — 상품명으로 찾음(브랜드 ')'는 띄어쓰기로), 이름이 없으면 바코드로
+// (r165) 네이버 쇼핑 검색 주소(search.shopping.naver.com)로 바로 보내면 '외부 접속'으로 막힐 때가 있어
+//        네이버 일반 검색으로 엶 — 결과에 가격비교(쇼핑) 칸이 나오고, 그 안의 [쇼핑] 탭은 네이버 안이라 막히지 않음
 function naverShopUrl(p) {
     const q = String((p && p.name) || '').replace(/[)）]/g, ' ').replace(/\s+/g, ' ').trim() || String((p && p.code) || '');
-    return `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(q)}`;
+    return `https://search.naver.com/search.naver?query=${encodeURIComponent(q)}`;
 }
 function naverShopLink(p) {
     return `<a href="${esc(naverShopUrl(p))}" target="_blank" rel="noopener noreferrer" data-naver-shop class="shrink-0 h-9 px-2.5 rounded-lg bg-[#03C75A] hover:bg-[#02b350] text-white text-xs font-extrabold inline-flex items-center gap-1 press-effect no-underline"><span class="inline-flex items-center justify-center w-4 h-4 rounded-sm bg-white text-[#03C75A] text-[11px] font-black leading-none" aria-hidden="true">N</span>네이버 쇼핑<span class="msr msr-16" aria-hidden="true">open_in_new</span></a>`;
