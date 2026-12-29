@@ -3,6 +3,7 @@
 // - Firebase 프로그램 파일(버전 번호가 붙은 주소)은 한 번 받으면 휴대폰에 저장해서 다시 받지 않음
 // - 전표 인식 엔진 파일(ocr/ort/)도 한 번 받으면 휴대폰에 저장
 // - 앱 화면에 '교차 출처 격리' 표시를 붙여 전표 인식이 코어 여러 개를 쓰게 함 (준비된 화면 파일일 때만)
+// - 아이콘 글꼴(구글 글꼴)도 휴대폰에 저장 (r175)
 // - 그 밖의 요청(데이터·사진·관리자 페이지 등)은 건드리지 않음
 const SCOPE = new URL(self.registration.scope);
 const CACHE = 'app-shell:' + SCOPE.pathname;
@@ -51,6 +52,32 @@ async function sdkCacheFirst(req) {
   return res;
 }
 
+// (r175) 아이콘 글꼴도 휴대폰에 저장: 신호가 약한 창고에서도 화면이 글꼴을 기다리며 멈추지 않게
+//  - 글꼴 주소 안내(fonts.googleapis.com/css2): 저장해 둔 것을 바로 쓰고 뒤에서 새로 받아 둠
+//  - 글꼴 파일(fonts.gstatic.com): 주소에 버전이 붙어 있어 한 번 받으면 다시 받지 않음
+const FONT_CACHE = 'fonts-1';
+const FONT_CSS_RE = /^https:\/\/fonts\.googleapis\.com\/css2\?/;
+const FONT_FILE_RE = /^https:\/\/fonts\.gstatic\.com\//;
+async function fontPut(c, url, res) {
+  if (!res || !res.ok || (res.type !== 'cors' && res.type !== 'basic')) return;
+  try { await c.put(url, res); const keys = await c.keys(); if (keys.length > 30) for (const k of keys.slice(0, keys.length - 30)) await c.delete(k); } catch (_) {}
+}
+async function fontCss(ev) {
+  const req = ev.request; const c = await caches.open(FONT_CACHE);
+  const hit = await c.match(req.url);
+  const net = fetch(req).then(async res => { await fontPut(c, req.url, res.clone()); return res; }, () => null);
+  if (hit) { ev.waitUntil(net); return hit; }
+  return (await net) || Response.error();
+}
+async function fontFile(req) {
+  const c = await caches.open(FONT_CACHE);
+  const hit = await c.match(req.url);
+  if (hit) return hit;
+  const res = await fetch(req);
+  await fontPut(c, req.url, res.clone());
+  return res;
+}
+
 function isAppPage(url) {
   return url.origin === SCOPE.origin && (url.pathname === SCOPE.pathname || url.pathname === SCOPE.pathname + 'index.html');
 }
@@ -96,6 +123,8 @@ self.addEventListener('fetch', ev => {
   const req = ev.request;
   if (req.method !== 'GET') return;
   if (SDK_RE.test(req.url)) { ev.respondWith(sdkCacheFirst(req)); return; }
+  if (FONT_CSS_RE.test(req.url)) { ev.respondWith(fontCss(ev)); return; }
+  if (FONT_FILE_RE.test(req.url)) { ev.respondWith(fontFile(req)); return; }
   const url = new URL(req.url);
   if (isOrtFile(url)) { ev.respondWith(ortCacheFirst(req)); return; }
   if (isMpFile(url)) { ev.respondWith(ortCacheFirst(req, MP_CACHE)); return; }
