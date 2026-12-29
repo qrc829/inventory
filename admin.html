@@ -7,7 +7,7 @@
     <title>스마트 조사 관리자</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2026.12.30-4';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2026.12.30-5';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -66,7 +66,7 @@
             overflow-x: hidden;
             margin: 0;
             padding: 0;
-            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', Roboto, 'Noto Sans KR', 'Malgun Gothic', 'Segoe UI', sans-serif;
             background-color: var(--md-surface);
             color: var(--md-on-surface);
             -webkit-tap-highlight-color: transparent;
@@ -115,7 +115,7 @@
         /* r153: 근무 할 일 */
         .tk-tabs { display: grid; gap: 6px; background: #eef0f5; border-radius: 16px; padding: 4px; }
         .tk-tab { min-height: 52px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: #334155; line-height: 1.15; padding: 4px 2px; }
-        .tk-tab small { font-size: 12px; font-weight: 700; color: #64748b; }
+        .tk-tab small { font-size: 13px; font-weight: 700; color: #64748b; }
         .tk-tab[aria-pressed="true"] { background: #fff; color: #0f172a; box-shadow: 0 1px 3px rgba(15,23,42,.15); }
         .tk-now { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; background: #0047bb; color: #fff; font-size: 11px; font-weight: 800; vertical-align: 1px; }
         .tk-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid #f1f5f9; }
@@ -124,8 +124,8 @@
         .tk-box[aria-pressed="true"] { background: #00714a; border-color: #00714a; }
         .tk-t { display: block; font-size: 16px; font-weight: 800; color: #0f172a; line-height: 1.3; overflow-wrap: anywhere; }
         .tk-row[data-done] .tk-t { color: #64748b; }
-        .tk-s { display: block; font-size: 13px; font-weight: 600; color: #64748b; margin-top: 1px; }
-        .tk-chip { display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 8px; border-radius: 8px; font-size: 12px; font-weight: 800; white-space: nowrap; }
+        .tk-s { display: block; font-size: 15px; font-weight: 600; color: #64748b; margin-top: 1px; }
+        .tk-chip { display: inline-flex; align-items: center; gap: 3px; min-height: 26px; padding: 0 8px; border-radius: 8px; font-size: 13px; font-weight: 800; white-space: nowrap; }
         .tk-day { height: 44px; border-radius: 12px; border: 1px solid #cbd5e1; background: #fff; font-weight: 800; font-size: 15px; color: #1e293b; }
         .tk-day[aria-pressed="true"] { background: #0047bb; border-color: #0047bb; color: #fff; }
         .tk-handle { touch-action: none; cursor: grab; }
@@ -236,7 +236,7 @@
             border: 1px solid var(--md-outline-variant);
             background: var(--md-surface-container-lowest);
             color: var(--md-on-surface-variant);
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 500;
             white-space: nowrap;
             flex-shrink: 0;
@@ -272,7 +272,7 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            font-size: 13px;
+            font-size: 15px;
             font-weight: 500;
             color: var(--md-on-surface);
             background: transparent;
@@ -283,24 +283,24 @@
         .auth-sheet > *, .auth-sheet form > * { flex-shrink: 0; }
         .auth-sheet { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
         .auth-sheet h3 { font-size: 20px; line-height: 1.3; }
-        .auth-sheet .auth-sub { font-size: 14px; line-height: 1.5; color: #475569; margin-top: 4px; font-weight: 600; }
+        .auth-sheet .auth-sub { font-size: 15px; line-height: 1.5; color: #475569; margin-top: 4px; font-weight: 600; }
         .auth-sheet label.block { font-size: 15px; margin-bottom: 6px; color: #1e293b; }
         .auth-sheet input[type="text"], .auth-sheet input[type="email"], .auth-sheet input[type="password"] {
             height: 52px; font-size: 16px !important; border-radius: 14px; background: #fff; border-color: #cbd5e1;
         }
         .auth-sheet input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, .15); }
-        .auth-sheet .auth-hint { font-size: 13px; line-height: 1.5; font-weight: 600; color: #51525a; margin-top: 6px; }
+        .auth-sheet .auth-hint { font-size: 15px; line-height: 1.5; font-weight: 600; color: #51525a; margin-top: 6px; }
         .auth-sheet .auth-code-btn { height: 52px; font-size: 15px; padding: 0 14px; border-radius: 14px; }
         .auth-sheet .auth-submit { min-height: 56px; font-size: 17px; border-radius: 16px; }
         .auth-sheet .md-seg-group { border-radius: 18px; }
         .auth-sheet .md-seg { min-height: 52px; font-size: 15px; font-weight: 800; }
         .auth-sheet .md-seg.auth-role { min-height: 72px; flex-direction: column; gap: 2px; padding: 8px 6px; line-height: 1.25; }
         .auth-role .auth-role-top { display: inline-flex; align-items: center; gap: 4px; font-size: 16px; font-weight: 800; }
-        .auth-role .auth-role-sub { font-size: 13px; font-weight: 600; opacity: .8; }
+        .auth-role .auth-role-sub { font-size: 15px; font-weight: 600; opacity: .8; }
         .auth-role .auth-role-check { display: none; }
         .auth-role.md-seg-selected .auth-role-check { display: inline-block; }
         .md-seg.auth-role.md-seg-selected::before { content: none; display: none; }
-        .auth-sheet .auth-section { font-size: 13px; font-weight: 800; color: #1d4ed8; letter-spacing: .02em; }
+        .auth-sheet .auth-section { font-size: 15px; font-weight: 800; color: #1d4ed8; letter-spacing: .02em; }
         .md-seg.md-seg-selected { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
         .md-seg.md-seg-selected::before {
             content: 'check';
@@ -390,7 +390,7 @@
             border-radius: 4px;
             background: var(--md-inverse-surface);
             color: var(--md-inverse-on-surface);
-            font-size: 14px;
+            font-size: 15px;
             line-height: 20px;
             font-weight: 400;
             text-align: left;
