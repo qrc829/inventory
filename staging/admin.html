@@ -7,7 +7,7 @@
     <title>토리 관리자</title>
     <script>
         // ---------- 배포 단계: 같은 파일이 /staging/ 주소면 "테스트 버전", 아니면 "정식 버전" ----------
-        const APP_VERSION = '2027.01.03-3';   // 배포할 때 버전 번호로 바뀜
+        const APP_VERSION = '2027.01.03-4';   // 배포할 때 버전 번호로 바뀜
         const APP_CHANNEL = /\/staging\//.test(location.pathname) ? 'staging' : 'prod';
         const APP_STORE_PREFIX = APP_CHANNEL === 'staging' ? 'stg_' : '';   // 테스트 버전은 이 기기 설정을 따로 저장
         if (APP_CHANNEL === 'staging') document.title = '[테스트] ' + document.title;
@@ -683,6 +683,8 @@ input[type=checkbox]:focus-visible { outline: 3px solid rgb(var(--b-blue-500)); 
 /* --- 나눠 고르기(segmented control) --- */
 .ws2-flt, .ws2-seg, .ss-seg, .md-seg-group { display: flex; gap: 0; padding: 3px; border: 0; border-radius: 9999px; background: var(--fill); overflow: visible; }
 .ws2-f, .ws2-seg button, .ss-seg button, .md-seg { flex: 1 1 0; min-width: 0; min-height: 40px; height: auto; border: 0 !important; border-radius: 9999px !important; background: transparent; color: rgb(var(--c-slate-900)); font-weight: 500; font-size: calc(15px * var(--ts, 1)); }
+/* 늘린 눌리는 칸은 반드시 그 단추 안에 묶기 — position 이 없으면 창 전체를 덮어 아무것도 안 눌림 */
+.ws2-f, .ws2-seg button, .ss-seg button, .md-seg, .ap-chip, .adm-sub { position: relative; }
 .ws2-f::before, .ss-seg button::before { content: ''; position: absolute; inset: -4px 0; }
 .ws2-f em { font-weight: 400; color: rgb(var(--c-slate-600)); margin-left: 2px; }
 .ws2-f.ws2-f-on, .ws2-seg button[aria-checked="true"], .ss-seg button[aria-selected="true"], .md-seg.md-seg-selected { background: var(--seg-on); color: rgb(var(--c-slate-900)); font-weight: 600; box-shadow: 0 2px 8px rgb(0 0 0 / .1), 0 0 0 .5px rgb(0 0 0 / .04); }
