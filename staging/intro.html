@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>토리 — 작은 글씨 전표 없이 입고 검수</title>
-<meta name="description" content="A4 매입전표의 작은 글씨를 보면서 입고 검수하지 않아도 돼요. 전표를 찍고, 들어온 상품 바코드를 찍으면 차이가 큰 글씨로 보여요.">
+<meta name="description" content="발주한 상품이 도착하면, 전산 재고에 등록하기 전에 발주한 수량만큼 왔는지 휴대폰으로 검수하세요. A4 매입전표의 작은 글씨를 보지 않아도 돼요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="작은 글씨 전표 보면서 검수하지 마세요 — 토리">
-<meta property="og:description" content="전표를 찍고, 바코드를 찍으면 부족·초과·파손이 큰 글씨로 보여요. 휴대폰 하나면 돼요.">
+<meta property="og:description" content="전산에 등록하기 전에, 발주한 만큼 왔는지 휴대폰으로 확인하세요. 전표를 찍고 바코드를 찍으면 부족·초과·파손이 큰 글씨로 보여요.">
 <meta property="og:image" content="https://qrc829.github.io/inventory/intro-og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -89,6 +89,21 @@ section{scroll-margin-top:12px}
 .arrow .ico{width:28px;height:28px}
 .after .row{border:1px solid #c5c6d0}
 .tag{display:inline-block;font-size:13px;font-weight:800;color:#45464f;background:#e9e7ec;border-radius:8px;padding:3px 8px;margin-top:14px}
+
+/* 2-2. 언제 쓰나: 발주 → 도착 → 검수 → 전산 등록 */
+.hero-sub .em{color:#0044b7;font-weight:800}
+.when{list-style:none;margin:30px 0 0;padding:0;position:relative}
+.when::before{content:"";position:absolute;left:21px;top:22px;bottom:22px;width:3px;background:#c5c6d0;border-radius:3px}
+.when li{position:relative;display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:8px 0}
+.when .dot{width:44px;height:44px;border-radius:14px;background:#fff;border:2px solid #c5c6d0;color:#757680;display:grid;place-items:center;z-index:1}
+.when b{display:block;font-size:18px;font-weight:900}
+.when span{display:block;font-size:15px;color:#45464f;font-weight:600;line-height:1.45}
+.when li.me{margin:6px -12px;padding:14px 12px;background:#0044b7;border-radius:20px;color:#fff}
+.when li.me .dot{background:#fff;border-color:#fff;color:#0044b7}
+.when li.me span{color:#dbe1ff}
+.when li.me b em{font-style:normal;font-size:13px;font-weight:900;background:#ffd99a;color:#5a3300;border-radius:8px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.why{margin-top:22px;border:1px solid #ffd99a;background:#fff4e0;border-radius:18px;padding:14px 16px;font-size:16px;line-height:1.6;color:#5a3300;font-weight:600}
+.why b{color:#754100;font-weight:900}
 
 /* 3. 쓰는 법 (파란 구역) */
 .blue{background:#0044b7;color:#fff}
@@ -244,7 +259,7 @@ footer a{color:#fff;text-underline-offset:3px}
       <p class="bubble">몇 번째 줄이었지…?</p>
     </div>
     <h1 id="h-hero">이 작은 글씨를 보면서<span>검수하지 않아도 돼요</span></h1>
-    <p class="hero-sub">A4 매입전표를 찍으면 큰 글씨 검수표가 돼요. 들어온 상품 바코드만 찍으면 무엇이 덜 왔는지 바로 보여요.</p>
+    <p class="hero-sub">발주한 상품이 도착하면, <b class="em">전산에 등록하기 전에</b> 발주한 만큼 왔는지 휴대폰으로 확인하세요. 전표를 찍고 들어온 상품 바코드만 찍으면 무엇이 덜 왔는지 바로 보여요.</p>
     <div class="panel">
       <p class="panel-h"><span>전표를 찍으면 이렇게 · 예시 화면</span><span>16종</span></p>
       <div class="row"><div><b>사이다 제로 355ml</b><i>전표 12 · 들어옴 10</i></div><span class="chip c-short">2개 부족</span></div>
@@ -273,6 +288,20 @@ footer a{color:#fff;text-underline-offset:3px}
       <div class="row" role="listitem"><div><b>삼각김밥 참치마요</b><i>전표 10 · 들어옴 10</i></div><span class="chip c-ok">맞아요</span></div>
     </div>
     <span class="tag">예시 화면이에요. 실제 매장 자료가 아니에요.</span>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="h-when">
+  <div class="wrap">
+    <h2 id="h-when">전산에 올리기 전,<br><span>딱 그 순간에 써요</span></h2>
+    <p class="lead">발주한 물건이 들어오면 전산 재고에 등록하기 전에 발주한 만큼 왔는지 먼저 맞춰 봐야 해요. 토리는 바로 그 단계를 맡아요.</p>
+    <ol class="when">
+      <li><span class="dot"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></span><div><b>발주</b><span>점주가 필요한 상품과 수량을 주문해요.</span></div></li>
+      <li><span class="dot"><svg class="ico" aria-hidden="true"><use href="#i-box"/></svg></span><div><b>물건 도착</b><span>상자와 함께 A4 매입전표가 와요.</span></div></li>
+      <li class="me"><span class="dot"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>입고 검수<em>토리</em></b><span>전표를 찍고 바코드를 찍어, 발주한 만큼 왔는지 확인해요.</span></div></li>
+      <li><span class="dot"><svg class="ico" aria-hidden="true"><use href="#i-doc"/></svg></span><div><b>전산 재고 등록</b><span>확인된 수량으로 등록해요.</span></div></li>
+    </ol>
+    <p class="why">검수 없이 그대로 등록하면 <b>덜 온 물건도 전산에는 들어온 것으로</b> 잡혀요. 나중에 재고조사에서 차이로 나오고, 그때는 거래처에 말하기도 늦어요.</p>
   </div>
 </section>
 
